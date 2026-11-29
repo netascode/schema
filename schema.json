@@ -121824,6 +121824,12 @@
                                         "title": "Name",
                                         "description": "Name (String)"
                                     },
+                                    "key": {
+                                        "type": "string",
+                                        "pattern": "^[^&<>! \"]{1,128}$",
+                                        "title": "Key",
+                                        "description": "Key (String)"
+                                    },
                                     "description": {
                                         "type": "string",
                                         "title": "Description",
@@ -121840,6 +121846,12 @@
                                                     "pattern": "^[^&<>! \"]{1,128}$",
                                                     "title": "Name",
                                                     "description": "Name (String)"
+                                                },
+                                                "key": {
+                                                    "type": "string",
+                                                    "pattern": "^[^&<>! \"]{1,128}$",
+                                                    "title": "Key",
+                                                    "description": "Key (String)"
                                                 },
                                                 "description": {
                                                     "type": "string",
@@ -121858,6 +121870,12 @@
                                                                 "title": "Name",
                                                                 "description": "Name (String)"
                                                             },
+                                                            "key": {
+                                                                "type": "string",
+                                                                "pattern": "^[^&<>! \"]{1,128}$",
+                                                                "title": "Key",
+                                                                "description": "Key (String)"
+                                                            },
                                                             "description": {
                                                                 "type": "string",
                                                                 "title": "Description",
@@ -121938,11 +121956,12 @@
                                                                         }
                                                                     },
                                                                     "required": [
-                                                                        "name"
+                                                                        "name",
+                                                                        "site_id"
                                                                     ]
                                                                 },
                                                                 "title": "Sites",
-                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                                             }
                                                         },
                                                         "required": [
@@ -121950,7 +121969,7 @@
                                                         ]
                                                     },
                                                     "title": "Groups",
-                                                    "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- description\n- sites"
+                                                    "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- sites"
                                                 },
                                                 "regions": {
                                                     "type": "array",
@@ -121964,6 +121983,12 @@
                                                                 "title": "Name",
                                                                 "description": "Name (String)"
                                                             },
+                                                            "key": {
+                                                                "type": "string",
+                                                                "pattern": "^[^&<>! \"]{1,128}$",
+                                                                "title": "Key",
+                                                                "description": "Key (String)"
+                                                            },
                                                             "description": {
                                                                 "type": "string",
                                                                 "title": "Description",
@@ -122044,11 +122069,12 @@
                                                                         }
                                                                     },
                                                                     "required": [
-                                                                        "name"
+                                                                        "name",
+                                                                        "site_id"
                                                                     ]
                                                                 },
                                                                 "title": "Sites",
-                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                                             }
                                                         },
                                                         "required": [
@@ -122056,7 +122082,7 @@
                                                         ]
                                                     },
                                                     "title": "Regions",
-                                                    "description": "Regions (List - Object)\n\nElements:\n- name (required)\n- description\n- sites"
+                                                    "description": "Regions (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- sites"
                                                 },
                                                 "sites": {
                                                     "type": "array",
@@ -122133,11 +122159,12 @@
                                                             }
                                                         },
                                                         "required": [
-                                                            "name"
+                                                            "name",
+                                                            "site_id"
                                                         ]
                                                     },
                                                     "title": "Sites",
-                                                    "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                                    "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                                 }
                                             },
                                             "required": [
@@ -122145,7 +122172,7 @@
                                             ]
                                         },
                                         "title": "Groups",
-                                        "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- description\n- groups\n- regions\n- sites"
+                                        "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- groups\n- regions\n- sites"
                                     },
                                     "regions": {
                                         "type": "array",
@@ -122159,6 +122186,12 @@
                                                     "title": "Name",
                                                     "description": "Name (String)"
                                                 },
+                                                "key": {
+                                                    "type": "string",
+                                                    "pattern": "^[^&<>! \"]{1,128}$",
+                                                    "title": "Key",
+                                                    "description": "Key (String)"
+                                                },
                                                 "description": {
                                                     "type": "string",
                                                     "title": "Description",
@@ -122175,6 +122208,12 @@
                                                                 "pattern": "^[^&<>! \"]{1,128}$",
                                                                 "title": "Name",
                                                                 "description": "Name (String)"
+                                                            },
+                                                            "key": {
+                                                                "type": "string",
+                                                                "pattern": "^[^&<>! \"]{1,128}$",
+                                                                "title": "Key",
+                                                                "description": "Key (String)"
                                                             },
                                                             "description": {
                                                                 "type": "string",
@@ -122256,11 +122295,12 @@
                                                                         }
                                                                     },
                                                                     "required": [
-                                                                        "name"
+                                                                        "name",
+                                                                        "site_id"
                                                                     ]
                                                                 },
                                                                 "title": "Sites",
-                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                                             }
                                                         },
                                                         "required": [
@@ -122268,7 +122308,7 @@
                                                         ]
                                                     },
                                                     "title": "Groups",
-                                                    "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- description\n- sites"
+                                                    "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- sites"
                                                 },
                                                 "sites": {
                                                     "type": "array",
@@ -122345,11 +122385,12 @@
                                                             }
                                                         },
                                                         "required": [
-                                                            "name"
+                                                            "name",
+                                                            "site_id"
                                                         ]
                                                     },
                                                     "title": "Sites",
-                                                    "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                                    "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                                 }
                                             },
                                             "required": [
@@ -122357,7 +122398,7 @@
                                             ]
                                         },
                                         "title": "Regions",
-                                        "description": "Regions (List - Object)\n\nElements:\n- name (required)\n- description\n- groups\n- sites"
+                                        "description": "Regions (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- groups\n- sites"
                                     },
                                     "sites": {
                                         "type": "array",
@@ -122434,11 +122475,12 @@
                                                 }
                                             },
                                             "required": [
-                                                "name"
+                                                "name",
+                                                "site_id"
                                             ]
                                         },
                                         "title": "Sites",
-                                        "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                        "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                     }
                                 },
                                 "required": [
@@ -122446,7 +122488,7 @@
                                 ]
                             },
                             "title": "Groups",
-                            "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- description\n- groups\n- regions\n- sites"
+                            "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- groups\n- regions\n- sites"
                         },
                         "regions": {
                             "type": "array",
@@ -122459,6 +122501,12 @@
                                         "pattern": "^[^&<>! \"]{1,128}$",
                                         "title": "Name",
                                         "description": "Name (String)"
+                                    },
+                                    "key": {
+                                        "type": "string",
+                                        "pattern": "^[^&<>! \"]{1,128}$",
+                                        "title": "Key",
+                                        "description": "Key (String)"
                                     },
                                     "description": {
                                         "type": "string",
@@ -122477,6 +122525,12 @@
                                                     "title": "Name",
                                                     "description": "Name (String)"
                                                 },
+                                                "key": {
+                                                    "type": "string",
+                                                    "pattern": "^[^&<>! \"]{1,128}$",
+                                                    "title": "Key",
+                                                    "description": "Key (String)"
+                                                },
                                                 "description": {
                                                     "type": "string",
                                                     "title": "Description",
@@ -122494,6 +122548,12 @@
                                                                 "title": "Name",
                                                                 "description": "Name (String)"
                                                             },
+                                                            "key": {
+                                                                "type": "string",
+                                                                "pattern": "^[^&<>! \"]{1,128}$",
+                                                                "title": "Key",
+                                                                "description": "Key (String)"
+                                                            },
                                                             "description": {
                                                                 "type": "string",
                                                                 "title": "Description",
@@ -122574,11 +122634,12 @@
                                                                         }
                                                                     },
                                                                     "required": [
-                                                                        "name"
+                                                                        "name",
+                                                                        "site_id"
                                                                     ]
                                                                 },
                                                                 "title": "Sites",
-                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                                             }
                                                         },
                                                         "required": [
@@ -122586,7 +122647,7 @@
                                                         ]
                                                     },
                                                     "title": "Groups",
-                                                    "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- description\n- sites"
+                                                    "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- sites"
                                                 },
                                                 "regions": {
                                                     "type": "array",
@@ -122600,6 +122661,12 @@
                                                                 "title": "Name",
                                                                 "description": "Name (String)"
                                                             },
+                                                            "key": {
+                                                                "type": "string",
+                                                                "pattern": "^[^&<>! \"]{1,128}$",
+                                                                "title": "Key",
+                                                                "description": "Key (String)"
+                                                            },
                                                             "description": {
                                                                 "type": "string",
                                                                 "title": "Description",
@@ -122680,11 +122747,12 @@
                                                                         }
                                                                     },
                                                                     "required": [
-                                                                        "name"
+                                                                        "name",
+                                                                        "site_id"
                                                                     ]
                                                                 },
                                                                 "title": "Sites",
-                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                                                "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                                             }
                                                         },
                                                         "required": [
@@ -122692,7 +122760,7 @@
                                                         ]
                                                     },
                                                     "title": "Regions",
-                                                    "description": "Regions (List - Object)\n\nElements:\n- name (required)\n- description\n- sites"
+                                                    "description": "Regions (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- sites"
                                                 },
                                                 "sites": {
                                                     "type": "array",
@@ -122769,11 +122837,12 @@
                                                             }
                                                         },
                                                         "required": [
-                                                            "name"
+                                                            "name",
+                                                            "site_id"
                                                         ]
                                                     },
                                                     "title": "Sites",
-                                                    "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                                    "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                                 }
                                             },
                                             "required": [
@@ -122781,7 +122850,7 @@
                                             ]
                                         },
                                         "title": "Groups",
-                                        "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- description\n- groups\n- regions\n- sites"
+                                        "description": "Groups (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- groups\n- regions\n- sites"
                                     },
                                     "sites": {
                                         "type": "array",
@@ -122858,11 +122927,12 @@
                                                 }
                                             },
                                             "required": [
-                                                "name"
+                                                "name",
+                                                "site_id"
                                             ]
                                         },
                                         "title": "Sites",
-                                        "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                                        "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                                     }
                                 },
                                 "required": [
@@ -122870,7 +122940,7 @@
                                 ]
                             },
                             "title": "Regions",
-                            "description": "Regions (List - Object)\n\nElements:\n- name (required)\n- description\n- groups\n- sites"
+                            "description": "Regions (List - Object)\n\nElements:\n- name (required)\n- key\n- description\n- groups\n- sites"
                         },
                         "sites": {
                             "type": "array",
@@ -122947,11 +123017,12 @@
                                     }
                                 },
                                 "required": [
-                                    "name"
+                                    "name",
+                                    "site_id"
                                 ]
                             },
                             "title": "Sites",
-                            "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id"
+                            "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- address\n- latitude\n- location\n- longitude\n- site_id (required)"
                         }
                     },
                     "required": [],
