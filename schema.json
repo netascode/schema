@@ -106347,6 +106347,669 @@
                             "title": "Service Profiles",
                             "description": "Service Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- appqoe_features\n- bgp_features\n- dhcp_servers\n- dual_router_ha_features\n- eigrp_features\n- ipv4_acls\n- ipv4_tracker_groups\n- ipv4_trackers\n- ipv6_acls\n- lan_vpns\n- multicast_features\n- object_tracker_groups\n- object_trackers\n- ospf_features\n- ospfv3_ipv4_features\n- ospfv3_ipv6_features\n- route_policies\n- switchport_features"
                         },
+                        "sig_security_profiles": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "pattern": "^[^&<>! \"]{1,128}$",
+                                        "title": "Name",
+                                        "description": "Name (String)"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "title": "Description",
+                                        "description": "Description (String)"
+                                    },
+                                    "sig": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "pattern": "^[^&<>! \"]{1,128}$",
+                                                "title": "Name",
+                                                "description": "Name (String)"
+                                            },
+                                            "description": {
+                                                "type": "string",
+                                                "title": "Description",
+                                                "description": "Description (String)"
+                                            },
+                                            "provider": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "generic",
+                                                    "zscaler",
+                                                    "umbrella"
+                                                ],
+                                                "default": "umbrella",
+                                                "title": "Provider",
+                                                "description": "Provider (String)\n- Default value: umbrella\n- Allowed values: generic, zscaler, umbrella"
+                                            },
+                                            "aup_enabled": {
+                                                "type": "boolean",
+                                                "title": "Aup Enabled",
+                                                "description": "Aup Enabled (Boolean)"
+                                            },
+                                            "aup_timeout": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 180,
+                                                "title": "Aup Timeout",
+                                                "description": "Aup Timeout (Integer)\n- Minimum value: 1\n- Maximum value: 180"
+                                            },
+                                            "auth_required": {
+                                                "type": "boolean",
+                                                "title": "Auth Required",
+                                                "description": "Auth Required (Boolean)"
+                                            },
+                                            "block_internet_until_accepted": {
+                                                "type": "boolean",
+                                                "title": "Block Internet Until Accepted",
+                                                "description": "Block Internet Until Accepted (Boolean)"
+                                            },
+                                            "caution_enabled": {
+                                                "type": "boolean",
+                                                "title": "Caution Enabled",
+                                                "description": "Caution Enabled (Boolean)"
+                                            },
+                                            "display_time_unit": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "MINUTE",
+                                                    "HOUR",
+                                                    "DAY"
+                                                ],
+                                                "title": "Display Time Unit",
+                                                "description": "Display Time Unit (String)\n- Allowed values: MINUTE, HOUR, DAY"
+                                            },
+                                            "firewall_enabled": {
+                                                "type": "boolean",
+                                                "title": "Firewall Enabled",
+                                                "description": "Firewall Enabled (Boolean)"
+                                            },
+                                            "force_ssl_inspection": {
+                                                "type": "boolean",
+                                                "title": "Force Ssl Inspection",
+                                                "description": "Force Ssl Inspection (Boolean)"
+                                            },
+                                            "idle_time": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 99999,
+                                                "title": "Idle Time",
+                                                "description": "Idle Time (Integer)\n- Minimum value: 1\n- Maximum value: 99999"
+                                            },
+                                            "interface_pairs": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "active_interface": {
+                                                            "type": "string",
+                                                            "pattern": "(^ipsec(?:1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)$)|(^gre(?:1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)$)",
+                                                            "title": "Active Interface",
+                                                            "description": "Active Interface (String)"
+                                                        },
+                                                        "active_interface_weight": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "maximum": 255,
+                                                            "default": 1,
+                                                            "title": "Active Interface Weight",
+                                                            "description": "Active Interface Weight (Integer)\n- Default value: 1\n- Minimum value: 1\n- Maximum value: 255"
+                                                        },
+                                                        "backup_interface": {
+                                                            "type": "string",
+                                                            "pattern": "(^ipsec(?:1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)$)|(^gre(?:1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)$)|(^None$)",
+                                                            "title": "Backup Interface",
+                                                            "description": "Backup Interface (String)"
+                                                        },
+                                                        "backup_interface_weight": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "maximum": 255,
+                                                            "default": 1,
+                                                            "title": "Backup Interface Weight",
+                                                            "description": "Backup Interface Weight (Integer)\n- Default value: 1\n- Minimum value: 1\n- Maximum value: 255"
+                                                        }
+                                                    },
+                                                    "required": []
+                                                },
+                                                "title": "Interface Pairs",
+                                                "description": "Interface Pairs (List - Object)\n\nElements:\n- active_interface\n- active_interface_weight\n- backup_interface\n- backup_interface_weight"
+                                            },
+                                            "interfaces": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "dpd_interval": {
+                                                            "type": "integer",
+                                                            "minimum": 10,
+                                                            "maximum": 3600,
+                                                            "title": "Dpd Interval",
+                                                            "description": "Dpd Interval (Integer)\n- Minimum value: 10\n- Maximum value: 3600"
+                                                        },
+                                                        "dpd_interval_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Dpd Interval Variable",
+                                                            "description": "Dpd Interval Variable (String)"
+                                                        },
+                                                        "dpd_retries": {
+                                                            "type": "integer",
+                                                            "minimum": 2,
+                                                            "maximum": 60,
+                                                            "title": "Dpd Retries",
+                                                            "description": "Dpd Retries (Integer)\n- Minimum value: 2\n- Maximum value: 60"
+                                                        },
+                                                        "dpd_retries_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Dpd Retries Variable",
+                                                            "description": "Dpd Retries Variable (String)"
+                                                        },
+                                                        "ike_ciphersuite": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "aes256-cbc-sha1",
+                                                                "aes256-cbc-sha2",
+                                                                "aes128-cbc-sha1",
+                                                                "aes128-cbc-sha2"
+                                                            ],
+                                                            "title": "Ike Ciphersuite",
+                                                            "description": "Ike Ciphersuite (String)\n- Allowed values: aes256-cbc-sha1, aes256-cbc-sha2, aes128-cbc-sha1, aes128-cbc-sha2"
+                                                        },
+                                                        "ike_ciphersuite_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Ike Ciphersuite Variable",
+                                                            "description": "Ike Ciphersuite Variable (String)"
+                                                        },
+                                                        "ike_group": {
+                                                            "type": "integer",
+                                                            "enum": [
+                                                                2,
+                                                                5,
+                                                                14,
+                                                                15,
+                                                                16,
+                                                                19,
+                                                                20,
+                                                                21
+                                                            ],
+                                                            "title": "Ike Group",
+                                                            "description": "Ike Group (Integer)\n- Allowed values: 2, 5, 14, 15, 16, 19, 20, 21"
+                                                        },
+                                                        "ike_group_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Ike Group Variable",
+                                                            "description": "Ike Group Variable (String)"
+                                                        },
+                                                        "ike_local_id": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "maxLength": 256,
+                                                            "title": "Ike Local ID",
+                                                            "description": "Ike Local ID (String)\n- Minimum length: 1\n- Maximum length: 256"
+                                                        },
+                                                        "ike_local_id_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Ike Local ID Variable",
+                                                            "description": "Ike Local ID Variable (String)"
+                                                        },
+                                                        "ike_rekey_interval": {
+                                                            "type": "integer",
+                                                            "minimum": 300,
+                                                            "maximum": 86400,
+                                                            "title": "Ike Rekey Interval",
+                                                            "description": "Ike Rekey Interval (Integer)\n- Minimum value: 300\n- Maximum value: 86400"
+                                                        },
+                                                        "ike_rekey_interval_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Ike Rekey Interval Variable",
+                                                            "description": "Ike Rekey Interval Variable (String)"
+                                                        },
+                                                        "ike_remote_id": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "maxLength": 256,
+                                                            "title": "Ike Remote ID",
+                                                            "description": "Ike Remote ID (String)\n- Minimum length: 1\n- Maximum length: 256"
+                                                        },
+                                                        "ike_remote_id_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Ike Remote ID Variable",
+                                                            "description": "Ike Remote ID Variable (String)"
+                                                        },
+                                                        "interface_description": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "maxLength": 128,
+                                                            "title": "Interface Description",
+                                                            "description": "Interface Description (String)\n- Minimum length: 1\n- Maximum length: 128"
+                                                        },
+                                                        "interface_description_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Interface Description Variable",
+                                                            "description": "Interface Description Variable (String)"
+                                                        },
+                                                        "interface_name": {
+                                                            "type": "string",
+                                                            "pattern": "(^ipsec(?:1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)$)|(^gre(?:1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)$)",
+                                                            "title": "Interface Name",
+                                                            "description": "Interface Name (String)"
+                                                        },
+                                                        "ipsec_ciphersuite": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "aes256-cbc-sha1",
+                                                                "aes256-cbc-sha384",
+                                                                "aes256-cbc-sha256",
+                                                                "aes256-cbc-sha512",
+                                                                "aes256-gcm"
+                                                            ],
+                                                            "title": "Ipsec Ciphersuite",
+                                                            "description": "Ipsec Ciphersuite (String)\n- Allowed values: aes256-cbc-sha1, aes256-cbc-sha384, aes256-cbc-sha256, aes256-cbc-sha512, aes256-gcm"
+                                                        },
+                                                        "ipsec_ciphersuite_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Ipsec Ciphersuite Variable",
+                                                            "description": "Ipsec Ciphersuite Variable (String)"
+                                                        },
+                                                        "ipsec_rekey_interval": {
+                                                            "type": "integer",
+                                                            "minimum": 300,
+                                                            "maximum": 1209600,
+                                                            "title": "Ipsec Rekey Interval",
+                                                            "description": "Ipsec Rekey Interval (Integer)\n- Minimum value: 300\n- Maximum value: 1209600"
+                                                        },
+                                                        "ipsec_rekey_interval_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Ipsec Rekey Interval Variable",
+                                                            "description": "Ipsec Rekey Interval Variable (String)"
+                                                        },
+                                                        "ipsec_replay_window": {
+                                                            "type": "integer",
+                                                            "enum": [
+                                                                64,
+                                                                128,
+                                                                256,
+                                                                512,
+                                                                1024
+                                                            ],
+                                                            "title": "Ipsec Replay Window",
+                                                            "description": "Ipsec Replay Window (Integer)\n- Allowed values: 64, 128, 256, 512, 1024"
+                                                        },
+                                                        "ipsec_replay_window_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Ipsec Replay Window Variable",
+                                                            "description": "Ipsec Replay Window Variable (String)"
+                                                        },
+                                                        "mtu": {
+                                                            "type": "integer",
+                                                            "minimum": 576,
+                                                            "maximum": 2000,
+                                                            "default": 1400,
+                                                            "title": "MTU",
+                                                            "description": "MTU (Integer)\n- Default value: 1400\n- Minimum value: 576\n- Maximum value: 2000"
+                                                        },
+                                                        "mtu_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "MTU Variable",
+                                                            "description": "MTU Variable (String)"
+                                                        },
+                                                        "perfect_forward_secrecy": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "group-2",
+                                                                "group-5",
+                                                                "group-14",
+                                                                "group-15",
+                                                                "group-16",
+                                                                "group-19",
+                                                                "group-20",
+                                                                "group-21",
+                                                                "none"
+                                                            ],
+                                                            "title": "Perfect Forward Secrecy",
+                                                            "description": "Perfect Forward Secrecy (String)\n- Allowed values: group-2, group-5, group-14, group-15, group-16, group-19, group-20, group-21, none"
+                                                        },
+                                                        "perfect_forward_secrecy_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Perfect Forward Secrecy Variable",
+                                                            "description": "Perfect Forward Secrecy Variable (String)"
+                                                        },
+                                                        "pre_shared_secret": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "maxLength": 127,
+                                                            "title": "Pre Shared Secret",
+                                                            "description": "Pre Shared Secret (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                        },
+                                                        "pre_shared_secret_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Pre Shared Secret Variable",
+                                                            "description": "Pre Shared Secret Variable (String)"
+                                                        },
+                                                        "shutdown": {
+                                                            "type": "boolean",
+                                                            "title": "Shutdown",
+                                                            "description": "Shutdown (Boolean)"
+                                                        },
+                                                        "tcp_mss_adjust": {
+                                                            "type": "integer",
+                                                            "minimum": 500,
+                                                            "maximum": 1460,
+                                                            "title": "Tcp Mss Adjust",
+                                                            "description": "Tcp Mss Adjust (Integer)\n- Minimum value: 500\n- Maximum value: 1460"
+                                                        },
+                                                        "tcp_mss_adjust_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Tcp Mss Adjust Variable",
+                                                            "description": "Tcp Mss Adjust Variable (String)"
+                                                        },
+                                                        "track_enable": {
+                                                            "type": "boolean",
+                                                            "title": "Track Enable",
+                                                            "description": "Track Enable (Boolean)"
+                                                        },
+                                                        "tracker": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "maxLength": 128,
+                                                            "title": "Tracker",
+                                                            "description": "Tracker (String)\n- Minimum length: 1\n- Maximum length: 128"
+                                                        },
+                                                        "tunnel_dc_preference": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "primary-dc",
+                                                                "secondary-dc"
+                                                            ],
+                                                            "default": "primary-dc",
+                                                            "title": "Tunnel Dc Preference",
+                                                            "description": "Tunnel Dc Preference (String)\n- Default value: primary-dc\n- Allowed values: primary-dc, secondary-dc"
+                                                        },
+                                                        "tunnel_destination": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 255
+                                                                }
+                                                            ],
+                                                            "title": "Tunnel Destination",
+                                                            "description": "Tunnel Destination (String, String)"
+                                                        },
+                                                        "tunnel_destination_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Tunnel Destination Variable",
+                                                            "description": "Tunnel Destination Variable (String)"
+                                                        },
+                                                        "tunnel_public_ip": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "maxLength": 128,
+                                                            "title": "Tunnel Public IP",
+                                                            "description": "Tunnel Public IP (String)\n- Minimum length: 1\n- Maximum length: 128"
+                                                        },
+                                                        "tunnel_public_ip_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Tunnel Public IP Variable",
+                                                            "description": "Tunnel Public IP Variable (String)"
+                                                        },
+                                                        "tunnel_route_via": {
+                                                            "type": "string",
+                                                            "pattern": "^(ATM|ATM-ACR|AppGigabitEthernet|AppNav-Compress|AppNav-UnCompress|Async|BD-VIF|BDI|CEM|CEM-ACR|Cellular|Dialer|Embedded-Service-Engine|Ethernet|Ethernet-Internal|FastEthernet|FiftyGigabitEthernet|FiveGigabitEthernet|FortyGigabitEthernet|FourHundredGigE|GMPLS|GigabitEthernet|Group-Async|HundredGigE|L2LISP|LISP|Loopback|MFR|Multilink|Port-channel|SM|Serial|Service-Engine|TenGigabitEthernet|Tunnel|TwentyFiveGigE|TwentyFiveGigabitEthernet|TwoGigabitEthernet|TwoHundredGigE|Vif|Virtual-PPP|Virtual-Template|VirtualPortGroup|Vlan|Wlan-GigabitEthernet|nat64|nat66|ntp|nve|ospfv3|overlay|pseudowire|ucse|vasileft|vasiright|vmi)([0-9]*(. ?[1-9][0-9]*)*|[0-9/]+|[0-9]+/[0-9]+/[0-9]+:[0-9]+|[0-9]+/[0-9]+/[0-9]+|[0-9]+/[0-9]+|[0-9]+)$",
+                                                            "title": "Tunnel Route Via",
+                                                            "description": "Tunnel Route Via (String)"
+                                                        },
+                                                        "tunnel_route_via_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Tunnel Route Via Variable",
+                                                            "description": "Tunnel Route Via Variable (String)"
+                                                        },
+                                                        "tunnel_source_interface": {
+                                                            "type": "string",
+                                                            "pattern": "^(ATM|ATM-ACR|AppGigabitEthernet|AppNav-Compress|AppNav-UnCompress|Async|BD-VIF|BDI|CEM|CEM-ACR|Cellular|Dialer|Embedded-Service-Engine|Ethernet|Ethernet-Internal|FastEthernet|FiftyGigabitEthernet|FiveGigabitEthernet|FortyGigabitEthernet|FourHundredGigE|GMPLS|GigabitEthernet|Group-Async|HundredGigE|L2LISP|LISP|Loopback|MFR|Multilink|Port-channel|SM|Serial|Service-Engine|TenGigabitEthernet|Tunnel|TwentyFiveGigE|TwentyFiveGigabitEthernet|TwoGigabitEthernet|TwoHundredGigE|Vif|Virtual-PPP|Virtual-Template|VirtualPortGroup|Vlan|Wlan-GigabitEthernet|nat64|nat66|ntp|nve|ospfv3|overlay|pseudowire|ucse|vasileft|vasiright|vmi)([0-9]*(. ?[1-9][0-9]*)*|[0-9/]+|[0-9]+/[0-9]+/[0-9]+:[0-9]+|[0-9]+/[0-9]+/[0-9]+|[0-9]+/[0-9]+|[0-9]+)$",
+                                                            "title": "Tunnel Source Interface",
+                                                            "description": "Tunnel Source Interface (String)"
+                                                        },
+                                                        "tunnel_source_interface_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Tunnel Source Interface Variable",
+                                                            "description": "Tunnel Source Interface Variable (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "interface_name"
+                                                    ]
+                                                },
+                                                "title": "Interfaces",
+                                                "description": "Interfaces (List - Object)\n\nElements:\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_ciphersuite\n- ike_ciphersuite_variable\n- ike_group\n- ike_group_variable\n- ike_local_id\n- ike_local_id_variable\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_remote_id\n- ike_remote_id_variable\n- interface_description\n- interface_description_variable\n- interface_name (required)\n- ipsec_ciphersuite\n- ipsec_ciphersuite_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- mtu\n- mtu_variable\n- perfect_forward_secrecy\n- perfect_forward_secrecy_variable\n- pre_shared_secret\n- pre_shared_secret_variable\n- shutdown\n- tcp_mss_adjust\n- tcp_mss_adjust_variable\n- track_enable\n- tracker\n- tunnel_dc_preference\n- tunnel_destination\n- tunnel_destination_variable\n- tunnel_public_ip\n- tunnel_public_ip_variable\n- tunnel_route_via\n- tunnel_route_via_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable"
+                                            },
+                                            "ip_enforced_for_known_browsers": {
+                                                "type": "boolean",
+                                                "title": "IP Enforced For Known Browsers",
+                                                "description": "IP Enforced For Known Browsers (Boolean)"
+                                            },
+                                            "ips_control": {
+                                                "type": "boolean",
+                                                "title": "IPs Control",
+                                                "description": "IPs Control (Boolean)"
+                                            },
+                                            "location_name_variable": {
+                                                "type": "string",
+                                                "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                "title": "Location Name Variable",
+                                                "description": "Location Name Variable (String)"
+                                            },
+                                            "refresh_time": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 99999,
+                                                "title": "Refresh Time",
+                                                "description": "Refresh Time (Integer)\n- Minimum value: 1\n- Maximum value: 99999"
+                                            },
+                                            "refresh_time_unit": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "MINUTE",
+                                                    "HOUR",
+                                                    "DAY"
+                                                ],
+                                                "title": "Refresh Time Unit",
+                                                "description": "Refresh Time Unit (String)\n- Allowed values: MINUTE, HOUR, DAY"
+                                            },
+                                            "zscaler_primary_data_center": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 128,
+                                                "title": "Zscaler Primary Data Center",
+                                                "description": "Zscaler Primary Data Center (String)\n- Minimum length: 1\n- Maximum length: 128"
+                                            },
+                                            "zscaler_primary_data_center_variable": {
+                                                "type": "string",
+                                                "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                "title": "Zscaler Primary Data Center Variable",
+                                                "description": "Zscaler Primary Data Center Variable (String)"
+                                            },
+                                            "zscaler_secondary_data_center": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 128,
+                                                "title": "Zscaler Secondary Data Center",
+                                                "description": "Zscaler Secondary Data Center (String)\n- Minimum length: 1\n- Maximum length: 128"
+                                            },
+                                            "zscaler_secondary_data_center_variable": {
+                                                "type": "string",
+                                                "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                "title": "Zscaler Secondary Data Center Variable",
+                                                "description": "Zscaler Secondary Data Center Variable (String)"
+                                            },
+                                            "surrogate_ip": {
+                                                "type": "boolean",
+                                                "title": "Surrogate IP",
+                                                "description": "Surrogate IP (Boolean)"
+                                            },
+                                            "tracker_source_ip": {
+                                                "type": "string",
+                                                "title": "Tracker Source IP",
+                                                "description": "Tracker Source IP (String)\n- IPv4 or IPv6 address"
+                                            },
+                                            "tracker_source_ip_variable": {
+                                                "type": "string",
+                                                "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                "title": "Tracker Source IP Variable",
+                                                "description": "Tracker Source IP Variable (String)"
+                                            },
+                                            "trackers": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "pattern": "^[a-z0-9._-]{1,128}$",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        },
+                                                        "endpoint_api_url": {
+                                                            "type": "string",
+                                                            "pattern": "^http://[^\\s/$.?#].[^\\s]*$",
+                                                            "title": "Endpoint Api Url",
+                                                            "description": "Endpoint Api Url (String)"
+                                                        },
+                                                        "endpoint_api_url_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Endpoint Api Url Variable",
+                                                            "description": "Endpoint Api Url Variable (String)"
+                                                        },
+                                                        "interval": {
+                                                            "type": "integer",
+                                                            "minimum": 20,
+                                                            "maximum": 600,
+                                                            "title": "Interval",
+                                                            "description": "Interval (Integer)\n- Minimum value: 20\n- Maximum value: 600"
+                                                        },
+                                                        "interval_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Interval Variable",
+                                                            "description": "Interval Variable (String)"
+                                                        },
+                                                        "multiplier": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "maximum": 10,
+                                                            "title": "Multiplier",
+                                                            "description": "Multiplier (Integer)\n- Minimum value: 1\n- Maximum value: 10"
+                                                        },
+                                                        "multiplier_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Multiplier Variable",
+                                                            "description": "Multiplier Variable (String)"
+                                                        },
+                                                        "threshold": {
+                                                            "type": "integer",
+                                                            "minimum": 100,
+                                                            "maximum": 1000,
+                                                            "title": "Threshold",
+                                                            "description": "Threshold (Integer)\n- Minimum value: 100\n- Maximum value: 1000"
+                                                        },
+                                                        "threshold_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                            "title": "Threshold Variable",
+                                                            "description": "Threshold Variable (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Trackers",
+                                                "description": "Trackers (List - Object)\n\nElements:\n- name (required)\n- endpoint_api_url\n- endpoint_api_url_variable\n- interval\n- interval_variable\n- multiplier\n- multiplier_variable\n- threshold\n- threshold_variable"
+                                            },
+                                            "umbrella_primary_data_center": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 128,
+                                                "title": "Umbrella Primary Data Center",
+                                                "description": "Umbrella Primary Data Center (String)\n- Minimum length: 1\n- Maximum length: 128"
+                                            },
+                                            "umbrella_primary_data_center_variable": {
+                                                "type": "string",
+                                                "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                "title": "Umbrella Primary Data Center Variable",
+                                                "description": "Umbrella Primary Data Center Variable (String)"
+                                            },
+                                            "umbrella_secondary_data_center": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 128,
+                                                "title": "Umbrella Secondary Data Center",
+                                                "description": "Umbrella Secondary Data Center (String)\n- Minimum length: 1\n- Maximum length: 128"
+                                            },
+                                            "umbrella_secondary_data_center_variable": {
+                                                "type": "string",
+                                                "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
+                                                "title": "Umbrella Secondary Data Center Variable",
+                                                "description": "Umbrella Secondary Data Center Variable (String)"
+                                            },
+                                            "xff_forward_enabled": {
+                                                "type": "boolean",
+                                                "title": "Xff Forward Enabled",
+                                                "description": "Xff Forward Enabled (Boolean)"
+                                            }
+                                        },
+                                        "required": [
+                                            "name",
+                                            "interface_pairs",
+                                            "interfaces"
+                                        ],
+                                        "title": "Sig",
+                                        "description": "Sig (Object)\n\nElements:\n- name (required)\n- description\n- provider\n- aup_enabled\n- aup_timeout\n- auth_required\n- block_internet_until_accepted\n- caution_enabled\n- display_time_unit\n- firewall_enabled\n- force_ssl_inspection\n- idle_time\n- interface_pairs (required)\n- interfaces (required)\n- ip_enforced_for_known_browsers\n- ips_control\n- location_name_variable\n- refresh_time\n- refresh_time_unit\n- zscaler_primary_data_center\n- zscaler_primary_data_center_variable\n- zscaler_secondary_data_center\n- zscaler_secondary_data_center_variable\n- surrogate_ip\n- tracker_source_ip\n- tracker_source_ip_variable\n- trackers\n- umbrella_primary_data_center\n- umbrella_primary_data_center_variable\n- umbrella_secondary_data_center\n- umbrella_secondary_data_center_variable\n- xff_forward_enabled"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "sig"
+                                ]
+                            },
+                            "title": "Sig Security Profiles",
+                            "description": "Sig Security Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- sig (required)"
+                        },
                         "sse_profiles": {
                             "type": "array",
                             "items": {
@@ -121543,7 +122206,7 @@
                     },
                     "required": [],
                     "title": "Feature Profiles",
-                    "description": "Feature Profiles (Object)\n\nElements:\n- application_priority_profiles\n- cli_profiles\n- ngfw_security_profiles\n- other_profiles\n- policy_object_profile\n- service_profiles\n- sse_profiles\n- system_profiles\n- topology_profiles\n- transport_profiles"
+                    "description": "Feature Profiles (Object)\n\nElements:\n- application_priority_profiles\n- cli_profiles\n- ngfw_security_profiles\n- other_profiles\n- policy_object_profile\n- service_profiles\n- sig_security_profiles\n- sse_profiles\n- system_profiles\n- topology_profiles\n- transport_profiles"
                 },
                 "policy_groups": {
                     "type": "array",
@@ -121574,6 +122237,12 @@
                                 "title": "Ngfw Security",
                                 "description": "Ngfw Security (String)"
                             },
+                            "sig_security": {
+                                "type": "string",
+                                "pattern": "^[^&<>! \"]{1,128}$",
+                                "title": "Sig Security",
+                                "description": "Sig Security (String)"
+                            },
                             "sse": {
                                 "type": "string",
                                 "pattern": "^[^&<>! \"]{1,128}$",
@@ -121586,7 +122255,7 @@
                         ]
                     },
                     "title": "Policy Groups",
-                    "description": "Policy Groups (List - Object)\n\nElements:\n- name (required)\n- description\n- application_priority\n- ngfw_security\n- sse"
+                    "description": "Policy Groups (List - Object)\n\nElements:\n- name (required)\n- description\n- application_priority\n- ngfw_security\n- sig_security\n- sse"
                 },
                 "network_hierarchy": {
                     "type": "object",
