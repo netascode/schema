@@ -99422,15 +99422,15 @@
                                                                 "title": "Tcp Mss Variable",
                                                                 "description": "Tcp Mss Variable (String)"
                                                             },
-                                                            "trustsec_enable_enforced_propogation": {
+                                                            "trustsec_enable_enforced_propagation": {
                                                                 "type": "boolean",
-                                                                "title": "Trustsec Enable Enforced Propogation",
-                                                                "description": "Trustsec Enable Enforced Propogation (Boolean)"
+                                                                "title": "Trustsec Enable Enforced Propagation",
+                                                                "description": "Trustsec Enable Enforced Propagation (Boolean)"
                                                             },
-                                                            "trustsec_enable_sgt_propogation": {
+                                                            "trustsec_enable_sgt_propagation": {
                                                                 "type": "boolean",
-                                                                "title": "Trustsec Enable SGT Propogation",
-                                                                "description": "Trustsec Enable SGT Propogation (Boolean)"
+                                                                "title": "Trustsec Enable SGT Propagation",
+                                                                "description": "Trustsec Enable SGT Propagation (Boolean)"
                                                             },
                                                             "trustsec_sgt": {
                                                                 "type": "integer",
@@ -99445,10 +99445,10 @@
                                                                 "title": "Trustsec SGT Variable",
                                                                 "description": "Trustsec SGT Variable (String)"
                                                             },
-                                                            "trustsec_propogate": {
+                                                            "trustsec_propagate": {
                                                                 "type": "boolean",
-                                                                "title": "Trustsec Propogate",
-                                                                "description": "Trustsec Propogate (Boolean)"
+                                                                "title": "Trustsec Propagate",
+                                                                "description": "Trustsec Propagate (Boolean)"
                                                             },
                                                             "trustsec_enforced_sgt": {
                                                                 "type": "integer",
@@ -99485,7 +99485,7 @@
                                                         ]
                                                     },
                                                     "title": "Ethernet Interfaces",
-                                                    "description": "Ethernet Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- arp_entries\n- arp_timeout\n- arp_timeout_variable\n- autonegotiate\n- autonegotiate_variable\n- dhcp_server\n- duplex\n- duplex_variable\n- icmp_redirect_disable\n- icmp_redirect_disable_variable\n- interface_description\n- interface_description_variable\n- interface_mtu\n- interface_mtu_variable\n- interface_name\n- interface_name_variable\n- ip_directed_broadcast\n- ip_directed_broadcast_variable\n- ip_mtu\n- ip_mtu_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_address_type\n- ipv4_address_type_variable\n- ipv4_dhcp_distance\n- ipv4_dhcp_distance_variable\n- ipv4_dhcp_helpers\n- ipv4_dhcp_helpers_variable\n- ipv4_egress_acl\n- ipv4_ingress_acl\n- ipv4_secondary_addresses\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tracker\n- ipv4_tracker_group\n- ipv4_vrrp_groups\n- ipv6_address\n- ipv6_address_variable\n- ipv6_address_type\n- ipv6_address_type_variable\n- ipv6_dhcp_helpers\n- ipv6_egress_acl\n- ipv6_ingress_acl\n- ipv6_dynamic_secondary_addresses\n- ipv6_static_secondary_addresses\n- ipv6_vrrp_groups\n- load_interval\n- load_interval_variable\n- mac_address\n- mac_address_variable\n- media_type\n- media_type_variable\n- port_channel_interface\n- port_channel_lacp_fast_switchover\n- port_channel_lacp_fast_switchover_variable\n- port_channel_lacp_max_bundle\n- port_channel_lacp_max_bundle_variable\n- port_channel_lacp_min_bundle\n- port_channel_lacp_min_bundle_variable\n- port_channel_load_balance\n- port_channel_load_balance_variable\n- port_channel_member_interface\n- port_channel_member_links\n- port_channel_mode\n- port_channel_qos_aggregate\n- port_channel_qos_aggregate_variable\n- port_channel_subinterface\n- port_channel_subinterface_primary_interface_name\n- port_channel_subinterface_primary_interface_name_variable\n- port_channel_subinterface_secondary_interface_name\n- port_channel_subinterface_secondary_interface_name_variable\n- shutdown\n- shutdown_variable\n- speed\n- speed_variable\n- shaping_rate\n- shaping_rate_variable\n- tcp_mss\n- tcp_mss_variable\n- trustsec_enable_enforced_propogation\n- trustsec_enable_sgt_propogation\n- trustsec_sgt\n- trustsec_sgt_variable\n- trustsec_propogate\n- trustsec_enforced_sgt\n- trustsec_enforced_sgt_variable\n- trustsec_trusted\n- xconnect\n- xconnect_variable"
+                                                    "description": "Ethernet Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- arp_entries\n- arp_timeout\n- arp_timeout_variable\n- autonegotiate\n- autonegotiate_variable\n- dhcp_server\n- duplex\n- duplex_variable\n- icmp_redirect_disable\n- icmp_redirect_disable_variable\n- interface_description\n- interface_description_variable\n- interface_mtu\n- interface_mtu_variable\n- interface_name\n- interface_name_variable\n- ip_directed_broadcast\n- ip_directed_broadcast_variable\n- ip_mtu\n- ip_mtu_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_address_type\n- ipv4_address_type_variable\n- ipv4_dhcp_distance\n- ipv4_dhcp_distance_variable\n- ipv4_dhcp_helpers\n- ipv4_dhcp_helpers_variable\n- ipv4_egress_acl\n- ipv4_ingress_acl\n- ipv4_secondary_addresses\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tracker\n- ipv4_tracker_group\n- ipv4_vrrp_groups\n- ipv6_address\n- ipv6_address_variable\n- ipv6_address_type\n- ipv6_address_type_variable\n- ipv6_dhcp_helpers\n- ipv6_egress_acl\n- ipv6_ingress_acl\n- ipv6_dynamic_secondary_addresses\n- ipv6_static_secondary_addresses\n- ipv6_vrrp_groups\n- load_interval\n- load_interval_variable\n- mac_address\n- mac_address_variable\n- media_type\n- media_type_variable\n- port_channel_interface\n- port_channel_lacp_fast_switchover\n- port_channel_lacp_fast_switchover_variable\n- port_channel_lacp_max_bundle\n- port_channel_lacp_max_bundle_variable\n- port_channel_lacp_min_bundle\n- port_channel_lacp_min_bundle_variable\n- port_channel_load_balance\n- port_channel_load_balance_variable\n- port_channel_member_interface\n- port_channel_member_links\n- port_channel_mode\n- port_channel_qos_aggregate\n- port_channel_qos_aggregate_variable\n- port_channel_subinterface\n- port_channel_subinterface_primary_interface_name\n- port_channel_subinterface_primary_interface_name_variable\n- port_channel_subinterface_secondary_interface_name\n- port_channel_subinterface_secondary_interface_name_variable\n- shutdown\n- shutdown_variable\n- speed\n- speed_variable\n- shaping_rate\n- shaping_rate_variable\n- tcp_mss\n- tcp_mss_variable\n- trustsec_enable_enforced_propagation\n- trustsec_enable_sgt_propagation\n- trustsec_sgt\n- trustsec_sgt_variable\n- trustsec_propagate\n- trustsec_enforced_sgt\n- trustsec_enforced_sgt_variable\n- trustsec_trusted\n- xconnect\n- xconnect_variable"
                                                 },
                                                 "gre_interfaces": {
                                                     "type": "array",
