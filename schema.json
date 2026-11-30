@@ -140058,6 +140058,19 @@
                                         "title": "File",
                                         "description": "File (String)"
                                     },
+                                    "templates": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "title": "Templates",
+                                        "description": "Templates (List - String)"
+                                    },
+                                    "variables": {
+                                        "type": "object",
+                                        "title": "Variables",
+                                        "description": "Variables (Object)\n- Map (key-value pairs)"
+                                    },
                                     "configuration": {
                                         "type": "object",
                                         "additionalProperties": false,
@@ -153919,7 +153932,7 @@
                                 ]
                             },
                             "title": "Networks",
-                            "description": "Networks (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- configuration"
+                            "description": "Networks (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- templates\n- variables\n- configuration"
                         },
                         "devices": {
                             "type": "array",
@@ -153945,6 +153958,19 @@
                                         "type": "string",
                                         "title": "File",
                                         "description": "File (String)"
+                                    },
+                                    "templates": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "title": "Templates",
+                                        "description": "Templates (List - String)"
+                                    },
+                                    "variables": {
+                                        "type": "object",
+                                        "title": "Variables",
+                                        "description": "Variables (Object)\n- Map (key-value pairs)"
                                     },
                                     "configuration": {
                                         "type": "object",
@@ -156245,7 +156271,7 @@
                                 ]
                             },
                             "title": "Devices",
-                            "description": "Devices (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- configuration"
+                            "description": "Devices (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- templates\n- variables\n- configuration"
                         }
                     },
                     "required": [],
@@ -187618,6 +187644,11 @@
                                                             "title": "Match Interfaces",
                                                             "description": "Match Interfaces (List - Object)\n\nElements:\n- interface_type (required)\n- interface_id (required)"
                                                         },
+                                                        "match_interface_null0": {
+                                                            "type": "boolean",
+                                                            "title": "Match Interface Null0",
+                                                            "description": "Match Interface Null0 (Boolean)"
+                                                        },
                                                         "match_route_types": {
                                                             "anyOf": [
                                                                 {
@@ -188300,7 +188331,7 @@
                                                     ]
                                                 },
                                                 "title": "Entries",
-                                                "description": "Entries (List - Object)\n\nElements:\n- order (required)\n- action\n- description\n- drop_on_fail_v4\n- drop_on_fail_v6\n- force_order_v4\n- force_order_v6\n- load_share_v4\n- load_share_v6\n- set_default_next_hop_v4\n- set_default_next_hop_v6\n- set_vrf_v4\n- set_vrf_v6\n- verify_availability_v4\n- verify_availability_v6\n- match_ip_address_prefix_list\n- match_ipv6_address_prefix_list\n- match_ip_address\n- match_ipv6_address\n- match_ip_next_hop_prefix_list\n- match_as_path\n- match_as_number_as_path_list\n- match_community\n- match_community_exact_match\n- match_extcommunities\n- match_extcommunity_exact_match\n- match_large_communities\n- match_large_community_exact_match\n- match_tags\n- match_interfaces\n- match_route_types\n- match_evpn_route_types\n- set_community\n- set_community_additive\n- set_community_none\n- set_comm_list\n- set_extcommunity_rt\n- set_extcommunity_rt_additive\n- set_extcommunity_4byteas_generic_transitives\n- set_extcommunity_4byteas_generic_non_transitives\n- set_extcommunity_4byteas_generic_additive\n- set_extcommunity_4byteas_generic_none\n- set_extcommunity_costs\n- set_extcommunity_color\n- set_extcommunity_color_co_flag\n- set_extcommunity_bandwidth\n- set_extcommunity_evpn_rmac\n- set_extcomm_list\n- set_large_communities\n- set_large_community_additive\n- set_large_community_none\n- set_large_community_list\n- set_as_path_prepend\n- set_as_path_prepend_last_as\n- set_origin\n- set_origin_egp_asn\n- set_tag\n- set_weight\n- set_pctag\n- set_local_preference\n- set_metric\n- set_metric_delay\n- set_metric_load\n- set_metric_mtu\n- set_metric_reliability\n- set_metric_type\n- set_path_selection_advertise\n- set_evpn_gateway_ip\n- set_evpn_gateway_ip_type\n- set_ip_next_hop_peer_address\n- set_ip_next_hop_unchanged\n- set_ip_next_hop_redist_unchanged\n- set_ipv6_next_hop_peer_address\n- set_ipv6_next_hop_unchanged\n- set_ipv6_next_hop_redist_unchanged\n- set_ip_next_hops\n- set_ipv6_next_hops\n- set_interface_null0\n- set_vrf"
+                                                "description": "Entries (List - Object)\n\nElements:\n- order (required)\n- action\n- description\n- drop_on_fail_v4\n- drop_on_fail_v6\n- force_order_v4\n- force_order_v6\n- load_share_v4\n- load_share_v6\n- set_default_next_hop_v4\n- set_default_next_hop_v6\n- set_vrf_v4\n- set_vrf_v6\n- verify_availability_v4\n- verify_availability_v6\n- match_ip_address_prefix_list\n- match_ipv6_address_prefix_list\n- match_ip_address\n- match_ipv6_address\n- match_ip_next_hop_prefix_list\n- match_as_path\n- match_as_number_as_path_list\n- match_community\n- match_community_exact_match\n- match_extcommunities\n- match_extcommunity_exact_match\n- match_large_communities\n- match_large_community_exact_match\n- match_tags\n- match_interfaces\n- match_interface_null0\n- match_route_types\n- match_evpn_route_types\n- set_community\n- set_community_additive\n- set_community_none\n- set_comm_list\n- set_extcommunity_rt\n- set_extcommunity_rt_additive\n- set_extcommunity_4byteas_generic_transitives\n- set_extcommunity_4byteas_generic_non_transitives\n- set_extcommunity_4byteas_generic_additive\n- set_extcommunity_4byteas_generic_none\n- set_extcommunity_costs\n- set_extcommunity_color\n- set_extcommunity_color_co_flag\n- set_extcommunity_bandwidth\n- set_extcommunity_evpn_rmac\n- set_extcomm_list\n- set_large_communities\n- set_large_community_additive\n- set_large_community_none\n- set_large_community_list\n- set_as_path_prepend\n- set_as_path_prepend_last_as\n- set_origin\n- set_origin_egp_asn\n- set_tag\n- set_weight\n- set_pctag\n- set_local_preference\n- set_metric\n- set_metric_delay\n- set_metric_load\n- set_metric_mtu\n- set_metric_reliability\n- set_metric_type\n- set_path_selection_advertise\n- set_evpn_gateway_ip\n- set_evpn_gateway_ip_type\n- set_ip_next_hop_peer_address\n- set_ip_next_hop_unchanged\n- set_ip_next_hop_redist_unchanged\n- set_ipv6_next_hop_peer_address\n- set_ipv6_next_hop_unchanged\n- set_ipv6_next_hop_redist_unchanged\n- set_ip_next_hops\n- set_ipv6_next_hops\n- set_interface_null0\n- set_vrf"
                                             }
                                         },
                                         "required": [
@@ -201897,6 +201928,11 @@
                                                             "type": "object",
                                                             "additionalProperties": false,
                                                             "properties": {
+                                                                "null0": {
+                                                                    "type": "boolean",
+                                                                    "title": "Null0",
+                                                                    "description": "Null0 (Boolean)"
+                                                                },
                                                                 "interface_type": {
                                                                     "anyOf": [
                                                                         {
@@ -202000,7 +202036,7 @@
                                                             "required": []
                                                         },
                                                         "title": "Next Hops",
-                                                        "description": "Next Hops (List - Object)\n\nElements:\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
+                                                        "description": "Next Hops (List - Object)\n\nElements:\n- null0\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
                                                     }
                                                 },
                                                 "required": [
@@ -202069,6 +202105,11 @@
                                                             "type": "object",
                                                             "additionalProperties": false,
                                                             "properties": {
+                                                                "null0": {
+                                                                    "type": "boolean",
+                                                                    "title": "Null0",
+                                                                    "description": "Null0 (Boolean)"
+                                                                },
                                                                 "interface_type": {
                                                                     "anyOf": [
                                                                         {
@@ -202172,7 +202213,7 @@
                                                             "required": []
                                                         },
                                                         "title": "Next Hops",
-                                                        "description": "Next Hops (List - Object)\n\nElements:\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
+                                                        "description": "Next Hops (List - Object)\n\nElements:\n- null0\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
                                                     }
                                                 },
                                                 "required": [
@@ -262252,6 +262293,11 @@
                                                                 "title": "Match Interfaces",
                                                                 "description": "Match Interfaces (List - Object)\n\nElements:\n- interface_type (required)\n- interface_id (required)"
                                                             },
+                                                            "match_interface_null0": {
+                                                                "type": "boolean",
+                                                                "title": "Match Interface Null0",
+                                                                "description": "Match Interface Null0 (Boolean)"
+                                                            },
                                                             "match_route_types": {
                                                                 "anyOf": [
                                                                     {
@@ -262934,7 +262980,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- order (required)\n- action\n- description\n- drop_on_fail_v4\n- drop_on_fail_v6\n- force_order_v4\n- force_order_v6\n- load_share_v4\n- load_share_v6\n- set_default_next_hop_v4\n- set_default_next_hop_v6\n- set_vrf_v4\n- set_vrf_v6\n- verify_availability_v4\n- verify_availability_v6\n- match_ip_address_prefix_list\n- match_ipv6_address_prefix_list\n- match_ip_address\n- match_ipv6_address\n- match_ip_next_hop_prefix_list\n- match_as_path\n- match_as_number_as_path_list\n- match_community\n- match_community_exact_match\n- match_extcommunities\n- match_extcommunity_exact_match\n- match_large_communities\n- match_large_community_exact_match\n- match_tags\n- match_interfaces\n- match_route_types\n- match_evpn_route_types\n- set_community\n- set_community_additive\n- set_community_none\n- set_comm_list\n- set_extcommunity_rt\n- set_extcommunity_rt_additive\n- set_extcommunity_4byteas_generic_transitives\n- set_extcommunity_4byteas_generic_non_transitives\n- set_extcommunity_4byteas_generic_additive\n- set_extcommunity_4byteas_generic_none\n- set_extcommunity_costs\n- set_extcommunity_color\n- set_extcommunity_color_co_flag\n- set_extcommunity_bandwidth\n- set_extcommunity_evpn_rmac\n- set_extcomm_list\n- set_large_communities\n- set_large_community_additive\n- set_large_community_none\n- set_large_community_list\n- set_as_path_prepend\n- set_as_path_prepend_last_as\n- set_origin\n- set_origin_egp_asn\n- set_tag\n- set_weight\n- set_pctag\n- set_local_preference\n- set_metric\n- set_metric_delay\n- set_metric_load\n- set_metric_mtu\n- set_metric_reliability\n- set_metric_type\n- set_path_selection_advertise\n- set_evpn_gateway_ip\n- set_evpn_gateway_ip_type\n- set_ip_next_hop_peer_address\n- set_ip_next_hop_unchanged\n- set_ip_next_hop_redist_unchanged\n- set_ipv6_next_hop_peer_address\n- set_ipv6_next_hop_unchanged\n- set_ipv6_next_hop_redist_unchanged\n- set_ip_next_hops\n- set_ipv6_next_hops\n- set_interface_null0\n- set_vrf"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- order (required)\n- action\n- description\n- drop_on_fail_v4\n- drop_on_fail_v6\n- force_order_v4\n- force_order_v6\n- load_share_v4\n- load_share_v6\n- set_default_next_hop_v4\n- set_default_next_hop_v6\n- set_vrf_v4\n- set_vrf_v6\n- verify_availability_v4\n- verify_availability_v6\n- match_ip_address_prefix_list\n- match_ipv6_address_prefix_list\n- match_ip_address\n- match_ipv6_address\n- match_ip_next_hop_prefix_list\n- match_as_path\n- match_as_number_as_path_list\n- match_community\n- match_community_exact_match\n- match_extcommunities\n- match_extcommunity_exact_match\n- match_large_communities\n- match_large_community_exact_match\n- match_tags\n- match_interfaces\n- match_interface_null0\n- match_route_types\n- match_evpn_route_types\n- set_community\n- set_community_additive\n- set_community_none\n- set_comm_list\n- set_extcommunity_rt\n- set_extcommunity_rt_additive\n- set_extcommunity_4byteas_generic_transitives\n- set_extcommunity_4byteas_generic_non_transitives\n- set_extcommunity_4byteas_generic_additive\n- set_extcommunity_4byteas_generic_none\n- set_extcommunity_costs\n- set_extcommunity_color\n- set_extcommunity_color_co_flag\n- set_extcommunity_bandwidth\n- set_extcommunity_evpn_rmac\n- set_extcomm_list\n- set_large_communities\n- set_large_community_additive\n- set_large_community_none\n- set_large_community_list\n- set_as_path_prepend\n- set_as_path_prepend_last_as\n- set_origin\n- set_origin_egp_asn\n- set_tag\n- set_weight\n- set_pctag\n- set_local_preference\n- set_metric\n- set_metric_delay\n- set_metric_load\n- set_metric_mtu\n- set_metric_reliability\n- set_metric_type\n- set_path_selection_advertise\n- set_evpn_gateway_ip\n- set_evpn_gateway_ip_type\n- set_ip_next_hop_peer_address\n- set_ip_next_hop_unchanged\n- set_ip_next_hop_redist_unchanged\n- set_ipv6_next_hop_peer_address\n- set_ipv6_next_hop_unchanged\n- set_ipv6_next_hop_redist_unchanged\n- set_ip_next_hops\n- set_ipv6_next_hops\n- set_interface_null0\n- set_vrf"
                                                 }
                                             },
                                             "required": [
@@ -276531,6 +276577,11 @@
                                                                 "type": "object",
                                                                 "additionalProperties": false,
                                                                 "properties": {
+                                                                    "null0": {
+                                                                        "type": "boolean",
+                                                                        "title": "Null0",
+                                                                        "description": "Null0 (Boolean)"
+                                                                    },
                                                                     "interface_type": {
                                                                         "anyOf": [
                                                                             {
@@ -276634,7 +276685,7 @@
                                                                 "required": []
                                                             },
                                                             "title": "Next Hops",
-                                                            "description": "Next Hops (List - Object)\n\nElements:\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
+                                                            "description": "Next Hops (List - Object)\n\nElements:\n- null0\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
                                                         }
                                                     },
                                                     "required": [
@@ -276703,6 +276754,11 @@
                                                                 "type": "object",
                                                                 "additionalProperties": false,
                                                                 "properties": {
+                                                                    "null0": {
+                                                                        "type": "boolean",
+                                                                        "title": "Null0",
+                                                                        "description": "Null0 (Boolean)"
+                                                                    },
                                                                     "interface_type": {
                                                                         "anyOf": [
                                                                             {
@@ -276806,7 +276862,7 @@
                                                                 "required": []
                                                             },
                                                             "title": "Next Hops",
-                                                            "description": "Next Hops (List - Object)\n\nElements:\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
+                                                            "description": "Next Hops (List - Object)\n\nElements:\n- null0\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
                                                         }
                                                     },
                                                     "required": [
@@ -336919,6 +336975,11 @@
                                                                 "title": "Match Interfaces",
                                                                 "description": "Match Interfaces (List - Object)\n\nElements:\n- interface_type (required)\n- interface_id (required)"
                                                             },
+                                                            "match_interface_null0": {
+                                                                "type": "boolean",
+                                                                "title": "Match Interface Null0",
+                                                                "description": "Match Interface Null0 (Boolean)"
+                                                            },
                                                             "match_route_types": {
                                                                 "anyOf": [
                                                                     {
@@ -337601,7 +337662,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- order (required)\n- action\n- description\n- drop_on_fail_v4\n- drop_on_fail_v6\n- force_order_v4\n- force_order_v6\n- load_share_v4\n- load_share_v6\n- set_default_next_hop_v4\n- set_default_next_hop_v6\n- set_vrf_v4\n- set_vrf_v6\n- verify_availability_v4\n- verify_availability_v6\n- match_ip_address_prefix_list\n- match_ipv6_address_prefix_list\n- match_ip_address\n- match_ipv6_address\n- match_ip_next_hop_prefix_list\n- match_as_path\n- match_as_number_as_path_list\n- match_community\n- match_community_exact_match\n- match_extcommunities\n- match_extcommunity_exact_match\n- match_large_communities\n- match_large_community_exact_match\n- match_tags\n- match_interfaces\n- match_route_types\n- match_evpn_route_types\n- set_community\n- set_community_additive\n- set_community_none\n- set_comm_list\n- set_extcommunity_rt\n- set_extcommunity_rt_additive\n- set_extcommunity_4byteas_generic_transitives\n- set_extcommunity_4byteas_generic_non_transitives\n- set_extcommunity_4byteas_generic_additive\n- set_extcommunity_4byteas_generic_none\n- set_extcommunity_costs\n- set_extcommunity_color\n- set_extcommunity_color_co_flag\n- set_extcommunity_bandwidth\n- set_extcommunity_evpn_rmac\n- set_extcomm_list\n- set_large_communities\n- set_large_community_additive\n- set_large_community_none\n- set_large_community_list\n- set_as_path_prepend\n- set_as_path_prepend_last_as\n- set_origin\n- set_origin_egp_asn\n- set_tag\n- set_weight\n- set_pctag\n- set_local_preference\n- set_metric\n- set_metric_delay\n- set_metric_load\n- set_metric_mtu\n- set_metric_reliability\n- set_metric_type\n- set_path_selection_advertise\n- set_evpn_gateway_ip\n- set_evpn_gateway_ip_type\n- set_ip_next_hop_peer_address\n- set_ip_next_hop_unchanged\n- set_ip_next_hop_redist_unchanged\n- set_ipv6_next_hop_peer_address\n- set_ipv6_next_hop_unchanged\n- set_ipv6_next_hop_redist_unchanged\n- set_ip_next_hops\n- set_ipv6_next_hops\n- set_interface_null0\n- set_vrf"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- order (required)\n- action\n- description\n- drop_on_fail_v4\n- drop_on_fail_v6\n- force_order_v4\n- force_order_v6\n- load_share_v4\n- load_share_v6\n- set_default_next_hop_v4\n- set_default_next_hop_v6\n- set_vrf_v4\n- set_vrf_v6\n- verify_availability_v4\n- verify_availability_v6\n- match_ip_address_prefix_list\n- match_ipv6_address_prefix_list\n- match_ip_address\n- match_ipv6_address\n- match_ip_next_hop_prefix_list\n- match_as_path\n- match_as_number_as_path_list\n- match_community\n- match_community_exact_match\n- match_extcommunities\n- match_extcommunity_exact_match\n- match_large_communities\n- match_large_community_exact_match\n- match_tags\n- match_interfaces\n- match_interface_null0\n- match_route_types\n- match_evpn_route_types\n- set_community\n- set_community_additive\n- set_community_none\n- set_comm_list\n- set_extcommunity_rt\n- set_extcommunity_rt_additive\n- set_extcommunity_4byteas_generic_transitives\n- set_extcommunity_4byteas_generic_non_transitives\n- set_extcommunity_4byteas_generic_additive\n- set_extcommunity_4byteas_generic_none\n- set_extcommunity_costs\n- set_extcommunity_color\n- set_extcommunity_color_co_flag\n- set_extcommunity_bandwidth\n- set_extcommunity_evpn_rmac\n- set_extcomm_list\n- set_large_communities\n- set_large_community_additive\n- set_large_community_none\n- set_large_community_list\n- set_as_path_prepend\n- set_as_path_prepend_last_as\n- set_origin\n- set_origin_egp_asn\n- set_tag\n- set_weight\n- set_pctag\n- set_local_preference\n- set_metric\n- set_metric_delay\n- set_metric_load\n- set_metric_mtu\n- set_metric_reliability\n- set_metric_type\n- set_path_selection_advertise\n- set_evpn_gateway_ip\n- set_evpn_gateway_ip_type\n- set_ip_next_hop_peer_address\n- set_ip_next_hop_unchanged\n- set_ip_next_hop_redist_unchanged\n- set_ipv6_next_hop_peer_address\n- set_ipv6_next_hop_unchanged\n- set_ipv6_next_hop_redist_unchanged\n- set_ip_next_hops\n- set_ipv6_next_hops\n- set_interface_null0\n- set_vrf"
                                                 }
                                             },
                                             "required": [
@@ -351198,6 +351259,11 @@
                                                                 "type": "object",
                                                                 "additionalProperties": false,
                                                                 "properties": {
+                                                                    "null0": {
+                                                                        "type": "boolean",
+                                                                        "title": "Null0",
+                                                                        "description": "Null0 (Boolean)"
+                                                                    },
                                                                     "interface_type": {
                                                                         "anyOf": [
                                                                             {
@@ -351301,7 +351367,7 @@
                                                                 "required": []
                                                             },
                                                             "title": "Next Hops",
-                                                            "description": "Next Hops (List - Object)\n\nElements:\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
+                                                            "description": "Next Hops (List - Object)\n\nElements:\n- null0\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
                                                         }
                                                     },
                                                     "required": [
@@ -351370,6 +351436,11 @@
                                                                 "type": "object",
                                                                 "additionalProperties": false,
                                                                 "properties": {
+                                                                    "null0": {
+                                                                        "type": "boolean",
+                                                                        "title": "Null0",
+                                                                        "description": "Null0 (Boolean)"
+                                                                    },
                                                                     "interface_type": {
                                                                         "anyOf": [
                                                                             {
@@ -351473,7 +351544,7 @@
                                                                 "required": []
                                                             },
                                                             "title": "Next Hops",
-                                                            "description": "Next Hops (List - Object)\n\nElements:\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
+                                                            "description": "Next Hops (List - Object)\n\nElements:\n- null0\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
                                                         }
                                                     },
                                                     "required": [
@@ -421987,6 +422058,11 @@
                                                                 "title": "Match Interfaces",
                                                                 "description": "Match Interfaces (List - Object)\n\nElements:\n- interface_type (required)\n- interface_id (required)"
                                                             },
+                                                            "match_interface_null0": {
+                                                                "type": "boolean",
+                                                                "title": "Match Interface Null0",
+                                                                "description": "Match Interface Null0 (Boolean)"
+                                                            },
                                                             "match_route_types": {
                                                                 "anyOf": [
                                                                     {
@@ -422669,7 +422745,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- order (required)\n- action\n- description\n- drop_on_fail_v4\n- drop_on_fail_v6\n- force_order_v4\n- force_order_v6\n- load_share_v4\n- load_share_v6\n- set_default_next_hop_v4\n- set_default_next_hop_v6\n- set_vrf_v4\n- set_vrf_v6\n- verify_availability_v4\n- verify_availability_v6\n- match_ip_address_prefix_list\n- match_ipv6_address_prefix_list\n- match_ip_address\n- match_ipv6_address\n- match_ip_next_hop_prefix_list\n- match_as_path\n- match_as_number_as_path_list\n- match_community\n- match_community_exact_match\n- match_extcommunities\n- match_extcommunity_exact_match\n- match_large_communities\n- match_large_community_exact_match\n- match_tags\n- match_interfaces\n- match_route_types\n- match_evpn_route_types\n- set_community\n- set_community_additive\n- set_community_none\n- set_comm_list\n- set_extcommunity_rt\n- set_extcommunity_rt_additive\n- set_extcommunity_4byteas_generic_transitives\n- set_extcommunity_4byteas_generic_non_transitives\n- set_extcommunity_4byteas_generic_additive\n- set_extcommunity_4byteas_generic_none\n- set_extcommunity_costs\n- set_extcommunity_color\n- set_extcommunity_color_co_flag\n- set_extcommunity_bandwidth\n- set_extcommunity_evpn_rmac\n- set_extcomm_list\n- set_large_communities\n- set_large_community_additive\n- set_large_community_none\n- set_large_community_list\n- set_as_path_prepend\n- set_as_path_prepend_last_as\n- set_origin\n- set_origin_egp_asn\n- set_tag\n- set_weight\n- set_pctag\n- set_local_preference\n- set_metric\n- set_metric_delay\n- set_metric_load\n- set_metric_mtu\n- set_metric_reliability\n- set_metric_type\n- set_path_selection_advertise\n- set_evpn_gateway_ip\n- set_evpn_gateway_ip_type\n- set_ip_next_hop_peer_address\n- set_ip_next_hop_unchanged\n- set_ip_next_hop_redist_unchanged\n- set_ipv6_next_hop_peer_address\n- set_ipv6_next_hop_unchanged\n- set_ipv6_next_hop_redist_unchanged\n- set_ip_next_hops\n- set_ipv6_next_hops\n- set_interface_null0\n- set_vrf"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- order (required)\n- action\n- description\n- drop_on_fail_v4\n- drop_on_fail_v6\n- force_order_v4\n- force_order_v6\n- load_share_v4\n- load_share_v6\n- set_default_next_hop_v4\n- set_default_next_hop_v6\n- set_vrf_v4\n- set_vrf_v6\n- verify_availability_v4\n- verify_availability_v6\n- match_ip_address_prefix_list\n- match_ipv6_address_prefix_list\n- match_ip_address\n- match_ipv6_address\n- match_ip_next_hop_prefix_list\n- match_as_path\n- match_as_number_as_path_list\n- match_community\n- match_community_exact_match\n- match_extcommunities\n- match_extcommunity_exact_match\n- match_large_communities\n- match_large_community_exact_match\n- match_tags\n- match_interfaces\n- match_interface_null0\n- match_route_types\n- match_evpn_route_types\n- set_community\n- set_community_additive\n- set_community_none\n- set_comm_list\n- set_extcommunity_rt\n- set_extcommunity_rt_additive\n- set_extcommunity_4byteas_generic_transitives\n- set_extcommunity_4byteas_generic_non_transitives\n- set_extcommunity_4byteas_generic_additive\n- set_extcommunity_4byteas_generic_none\n- set_extcommunity_costs\n- set_extcommunity_color\n- set_extcommunity_color_co_flag\n- set_extcommunity_bandwidth\n- set_extcommunity_evpn_rmac\n- set_extcomm_list\n- set_large_communities\n- set_large_community_additive\n- set_large_community_none\n- set_large_community_list\n- set_as_path_prepend\n- set_as_path_prepend_last_as\n- set_origin\n- set_origin_egp_asn\n- set_tag\n- set_weight\n- set_pctag\n- set_local_preference\n- set_metric\n- set_metric_delay\n- set_metric_load\n- set_metric_mtu\n- set_metric_reliability\n- set_metric_type\n- set_path_selection_advertise\n- set_evpn_gateway_ip\n- set_evpn_gateway_ip_type\n- set_ip_next_hop_peer_address\n- set_ip_next_hop_unchanged\n- set_ip_next_hop_redist_unchanged\n- set_ipv6_next_hop_peer_address\n- set_ipv6_next_hop_unchanged\n- set_ipv6_next_hop_redist_unchanged\n- set_ip_next_hops\n- set_ipv6_next_hops\n- set_interface_null0\n- set_vrf"
                                                 }
                                             },
                                             "required": [
@@ -436266,6 +436342,11 @@
                                                                 "type": "object",
                                                                 "additionalProperties": false,
                                                                 "properties": {
+                                                                    "null0": {
+                                                                        "type": "boolean",
+                                                                        "title": "Null0",
+                                                                        "description": "Null0 (Boolean)"
+                                                                    },
                                                                     "interface_type": {
                                                                         "anyOf": [
                                                                             {
@@ -436369,7 +436450,7 @@
                                                                 "required": []
                                                             },
                                                             "title": "Next Hops",
-                                                            "description": "Next Hops (List - Object)\n\nElements:\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
+                                                            "description": "Next Hops (List - Object)\n\nElements:\n- null0\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
                                                         }
                                                     },
                                                     "required": [
@@ -436438,6 +436519,11 @@
                                                                 "type": "object",
                                                                 "additionalProperties": false,
                                                                 "properties": {
+                                                                    "null0": {
+                                                                        "type": "boolean",
+                                                                        "title": "Null0",
+                                                                        "description": "Null0 (Boolean)"
+                                                                    },
                                                                     "interface_type": {
                                                                         "anyOf": [
                                                                             {
@@ -436541,7 +436627,7 @@
                                                                 "required": []
                                                             },
                                                             "title": "Next Hops",
-                                                            "description": "Next Hops (List - Object)\n\nElements:\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
+                                                            "description": "Next Hops (List - Object)\n\nElements:\n- null0\n- interface_type\n- interface_id\n- address\n- vrf\n- track\n- preference\n- tag\n- name"
                                                         }
                                                     },
                                                     "required": [
