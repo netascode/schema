@@ -128886,6 +128886,49 @@
                                                                                             ],
                                                                                             "title": "Port",
                                                                                             "description": "Port (Integer, String)"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "type": "object",
+                                                                                            "additionalProperties": false,
+                                                                                            "properties": {
+                                                                                                "cidr": {
+                                                                                                    "type": "string",
+                                                                                                    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
+                                                                                                    "title": "Cidr",
+                                                                                                    "description": "Cidr (String)"
+                                                                                                },
+                                                                                                "port": {
+                                                                                                    "anyOf": [
+                                                                                                        {
+                                                                                                            "type": "integer",
+                                                                                                            "minimum": 1,
+                                                                                                            "maximum": 65535
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "type": "string"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "title": "Port",
+                                                                                                    "description": "Port (Integer, String)"
+                                                                                                },
+                                                                                                "vlan_id": {
+                                                                                                    "anyOf": [
+                                                                                                        {
+                                                                                                            "type": "integer",
+                                                                                                            "minimum": 1,
+                                                                                                            "maximum": 4094
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "type": "string"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "title": "Vlan ID",
+                                                                                                    "description": "Vlan ID (Integer, String)"
+                                                                                                }
+                                                                                            },
+                                                                                            "required": [],
+                                                                                            "title": "Source",
+                                                                                            "description": "Source (Object)\n\nElements:\n- cidr\n- port\n- vlan_id"
                                                                                         }
                                                                                     },
                                                                                     "required": [
@@ -128893,7 +128936,7 @@
                                                                                     ]
                                                                                 },
                                                                                 "title": "Custom",
-                                                                                "description": "Custom (List - Object)\n\nElements:\n- protocol (required)\n- destination\n- port"
+                                                                                "description": "Custom (List - Object)\n\nElements:\n- protocol (required)\n- destination\n- port\n- source"
                                                                             },
                                                                             "major_applications": {
                                                                                 "type": "array",
@@ -128904,11 +128947,171 @@
                                                                                 },
                                                                                 "title": "Major Applications",
                                                                                 "description": "Major Applications (List - String)"
+                                                                            },
+                                                                            "major_application_rules": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "object",
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "id": {
+                                                                                            "type": "string",
+                                                                                            "minLength": 1,
+                                                                                            "maxLength": 127,
+                                                                                            "title": "ID",
+                                                                                            "description": "ID (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                        },
+                                                                                        "protocol": {
+                                                                                            "type": "string",
+                                                                                            "enum": [
+                                                                                                "any",
+                                                                                                "dns",
+                                                                                                "icmp",
+                                                                                                "tcp",
+                                                                                                "udp"
+                                                                                            ],
+                                                                                            "title": "Protocol",
+                                                                                            "description": "Protocol (String)\n- Allowed values: any, dns, icmp, tcp, udp"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "type": "object",
+                                                                                            "additionalProperties": false,
+                                                                                            "properties": {
+                                                                                                "cidr": {
+                                                                                                    "type": "string",
+                                                                                                    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
+                                                                                                    "title": "Cidr",
+                                                                                                    "description": "Cidr (String)"
+                                                                                                },
+                                                                                                "port": {
+                                                                                                    "anyOf": [
+                                                                                                        {
+                                                                                                            "type": "integer",
+                                                                                                            "minimum": 1,
+                                                                                                            "maximum": 65535
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "type": "string"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "title": "Port",
+                                                                                                    "description": "Port (Integer, String)"
+                                                                                                },
+                                                                                                "vlan_id": {
+                                                                                                    "anyOf": [
+                                                                                                        {
+                                                                                                            "type": "integer",
+                                                                                                            "minimum": 1,
+                                                                                                            "maximum": 4094
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "type": "string"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "title": "Vlan ID",
+                                                                                                    "description": "Vlan ID (Integer, String)"
+                                                                                                }
+                                                                                            },
+                                                                                            "required": [],
+                                                                                            "title": "Source",
+                                                                                            "description": "Source (Object)\n\nElements:\n- cidr\n- port\n- vlan_id"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "id"
+                                                                                    ]
+                                                                                },
+                                                                                "title": "Major Application Rules",
+                                                                                "description": "Major Application Rules (List - Object)\n\nElements:\n- id (required)\n- protocol\n- source"
+                                                                            },
+                                                                            "applications": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "object",
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "id": {
+                                                                                            "type": "string",
+                                                                                            "minLength": 1,
+                                                                                            "maxLength": 127,
+                                                                                            "title": "ID",
+                                                                                            "description": "ID (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                        },
+                                                                                        "name": {
+                                                                                            "type": "string",
+                                                                                            "minLength": 1,
+                                                                                            "maxLength": 127,
+                                                                                            "title": "Name",
+                                                                                            "description": "Name (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                        },
+                                                                                        "protocol": {
+                                                                                            "type": "string",
+                                                                                            "enum": [
+                                                                                                "any",
+                                                                                                "dns",
+                                                                                                "icmp",
+                                                                                                "tcp",
+                                                                                                "udp"
+                                                                                            ],
+                                                                                            "title": "Protocol",
+                                                                                            "description": "Protocol (String)\n- Allowed values: any, dns, icmp, tcp, udp"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "type": "object",
+                                                                                            "additionalProperties": false,
+                                                                                            "properties": {
+                                                                                                "cidr": {
+                                                                                                    "type": "string",
+                                                                                                    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
+                                                                                                    "title": "Cidr",
+                                                                                                    "description": "Cidr (String)"
+                                                                                                },
+                                                                                                "port": {
+                                                                                                    "anyOf": [
+                                                                                                        {
+                                                                                                            "type": "integer",
+                                                                                                            "minimum": 1,
+                                                                                                            "maximum": 65535
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "type": "string"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "title": "Port",
+                                                                                                    "description": "Port (Integer, String)"
+                                                                                                },
+                                                                                                "vlan_id": {
+                                                                                                    "anyOf": [
+                                                                                                        {
+                                                                                                            "type": "integer",
+                                                                                                            "minimum": 1,
+                                                                                                            "maximum": 4094
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "type": "string"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "title": "Vlan ID",
+                                                                                                    "description": "Vlan ID (Integer, String)"
+                                                                                                }
+                                                                                            },
+                                                                                            "required": [],
+                                                                                            "title": "Source",
+                                                                                            "description": "Source (Object)\n\nElements:\n- cidr\n- port\n- vlan_id"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "id",
+                                                                                        "name"
+                                                                                    ]
+                                                                                },
+                                                                                "title": "Applications",
+                                                                                "description": "Applications (List - Object)\n\nElements:\n- id (required)\n- name (required)\n- protocol\n- source"
                                                                             }
                                                                         },
                                                                         "required": [],
                                                                         "title": "VPN Exclusions",
-                                                                        "description": "VPN Exclusions (Object)\n\nElements:\n- custom\n- major_applications"
+                                                                        "description": "VPN Exclusions (Object)\n\nElements:\n- custom\n- major_applications\n- major_application_rules\n- applications"
                                                                     }
                                                                 },
                                                                 "required": [],
@@ -129440,13 +129643,81 @@
                                                                         "type": "boolean",
                                                                         "title": "Subnet Nat",
                                                                         "description": "Subnet Nat (Boolean)"
+                                                                    },
+                                                                    "nat_traversal": {
+                                                                        "type": "object",
+                                                                        "additionalProperties": false,
+                                                                        "properties": {
+                                                                            "mode": {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "automatic",
+                                                                                    "manual"
+                                                                                ],
+                                                                                "title": "Mode",
+                                                                                "description": "Mode (String)\n- Allowed values: automatic, manual"
+                                                                            },
+                                                                            "public_ip": {
+                                                                                "type": "string",
+                                                                                "title": "Public IP",
+                                                                                "description": "Public IP (String)\n- IPv4 or IPv6 address"
+                                                                            },
+                                                                            "public_port": {
+                                                                                "type": "integer",
+                                                                                "minimum": 1024,
+                                                                                "maximum": 65535,
+                                                                                "title": "Public Port",
+                                                                                "description": "Public Port (Integer)\n- Minimum value: 1024\n- Maximum value: 65535"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "mode"
+                                                                        ],
+                                                                        "title": "Nat Traversal",
+                                                                        "description": "Nat Traversal (Object)\n\nElements:\n- mode (required)\n- public_ip\n- public_port"
+                                                                    },
+                                                                    "peer_sgt_capable": {
+                                                                        "type": "boolean",
+                                                                        "title": "Peer SGT Capable",
+                                                                        "description": "Peer SGT Capable (Boolean)"
+                                                                    },
+                                                                    "host_translations": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "object",
+                                                                            "additionalProperties": false,
+                                                                            "properties": {
+                                                                                "name": {
+                                                                                    "type": "string",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 127,
+                                                                                    "title": "Name",
+                                                                                    "description": "Name (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                },
+                                                                                "local_address": {
+                                                                                    "type": "string",
+                                                                                    "title": "Local Address",
+                                                                                    "description": "Local Address (String)\n- IPv4 or IPv6 address"
+                                                                                },
+                                                                                "remote_address": {
+                                                                                    "type": "string",
+                                                                                    "title": "Remote Address",
+                                                                                    "description": "Remote Address (String)\n- IPv4 or IPv6 address"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "name"
+                                                                            ]
+                                                                        },
+                                                                        "title": "Host Translations",
+                                                                        "description": "Host Translations (List - Object)\n\nElements:\n- name (required)\n- local_address\n- remote_address"
                                                                     }
                                                                 },
                                                                 "required": [
                                                                     "mode"
                                                                 ],
                                                                 "title": "VPN Site To Site VPN",
-                                                                "description": "VPN Site To Site VPN (Object)\n\nElements:\n- mode (required)\n- hubs\n- subnets\n- subnet_nat"
+                                                                "description": "VPN Site To Site VPN (Object)\n\nElements:\n- mode (required)\n- hubs\n- subnets\n- subnet_nat\n- nat_traversal\n- peer_sgt_capable\n- host_translations"
                                                             },
                                                             "warm_spare": {
                                                                 "type": "object",
@@ -143461,6 +143732,49 @@
                                                                                     ],
                                                                                     "title": "Port",
                                                                                     "description": "Port (Integer, String)"
+                                                                                },
+                                                                                "source": {
+                                                                                    "type": "object",
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "cidr": {
+                                                                                            "type": "string",
+                                                                                            "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
+                                                                                            "title": "Cidr",
+                                                                                            "description": "Cidr (String)"
+                                                                                        },
+                                                                                        "port": {
+                                                                                            "anyOf": [
+                                                                                                {
+                                                                                                    "type": "integer",
+                                                                                                    "minimum": 1,
+                                                                                                    "maximum": 65535
+                                                                                                },
+                                                                                                {
+                                                                                                    "type": "string"
+                                                                                                }
+                                                                                            ],
+                                                                                            "title": "Port",
+                                                                                            "description": "Port (Integer, String)"
+                                                                                        },
+                                                                                        "vlan_id": {
+                                                                                            "anyOf": [
+                                                                                                {
+                                                                                                    "type": "integer",
+                                                                                                    "minimum": 1,
+                                                                                                    "maximum": 4094
+                                                                                                },
+                                                                                                {
+                                                                                                    "type": "string"
+                                                                                                }
+                                                                                            ],
+                                                                                            "title": "Vlan ID",
+                                                                                            "description": "Vlan ID (Integer, String)"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [],
+                                                                                    "title": "Source",
+                                                                                    "description": "Source (Object)\n\nElements:\n- cidr\n- port\n- vlan_id"
                                                                                 }
                                                                             },
                                                                             "required": [
@@ -143468,7 +143782,7 @@
                                                                             ]
                                                                         },
                                                                         "title": "Custom",
-                                                                        "description": "Custom (List - Object)\n\nElements:\n- protocol (required)\n- destination\n- port"
+                                                                        "description": "Custom (List - Object)\n\nElements:\n- protocol (required)\n- destination\n- port\n- source"
                                                                     },
                                                                     "major_applications": {
                                                                         "type": "array",
@@ -143479,11 +143793,171 @@
                                                                         },
                                                                         "title": "Major Applications",
                                                                         "description": "Major Applications (List - String)"
+                                                                    },
+                                                                    "major_application_rules": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "object",
+                                                                            "additionalProperties": false,
+                                                                            "properties": {
+                                                                                "id": {
+                                                                                    "type": "string",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 127,
+                                                                                    "title": "ID",
+                                                                                    "description": "ID (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                },
+                                                                                "protocol": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "any",
+                                                                                        "dns",
+                                                                                        "icmp",
+                                                                                        "tcp",
+                                                                                        "udp"
+                                                                                    ],
+                                                                                    "title": "Protocol",
+                                                                                    "description": "Protocol (String)\n- Allowed values: any, dns, icmp, tcp, udp"
+                                                                                },
+                                                                                "source": {
+                                                                                    "type": "object",
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "cidr": {
+                                                                                            "type": "string",
+                                                                                            "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
+                                                                                            "title": "Cidr",
+                                                                                            "description": "Cidr (String)"
+                                                                                        },
+                                                                                        "port": {
+                                                                                            "anyOf": [
+                                                                                                {
+                                                                                                    "type": "integer",
+                                                                                                    "minimum": 1,
+                                                                                                    "maximum": 65535
+                                                                                                },
+                                                                                                {
+                                                                                                    "type": "string"
+                                                                                                }
+                                                                                            ],
+                                                                                            "title": "Port",
+                                                                                            "description": "Port (Integer, String)"
+                                                                                        },
+                                                                                        "vlan_id": {
+                                                                                            "anyOf": [
+                                                                                                {
+                                                                                                    "type": "integer",
+                                                                                                    "minimum": 1,
+                                                                                                    "maximum": 4094
+                                                                                                },
+                                                                                                {
+                                                                                                    "type": "string"
+                                                                                                }
+                                                                                            ],
+                                                                                            "title": "Vlan ID",
+                                                                                            "description": "Vlan ID (Integer, String)"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [],
+                                                                                    "title": "Source",
+                                                                                    "description": "Source (Object)\n\nElements:\n- cidr\n- port\n- vlan_id"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "id"
+                                                                            ]
+                                                                        },
+                                                                        "title": "Major Application Rules",
+                                                                        "description": "Major Application Rules (List - Object)\n\nElements:\n- id (required)\n- protocol\n- source"
+                                                                    },
+                                                                    "applications": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "object",
+                                                                            "additionalProperties": false,
+                                                                            "properties": {
+                                                                                "id": {
+                                                                                    "type": "string",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 127,
+                                                                                    "title": "ID",
+                                                                                    "description": "ID (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                },
+                                                                                "name": {
+                                                                                    "type": "string",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 127,
+                                                                                    "title": "Name",
+                                                                                    "description": "Name (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                },
+                                                                                "protocol": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "any",
+                                                                                        "dns",
+                                                                                        "icmp",
+                                                                                        "tcp",
+                                                                                        "udp"
+                                                                                    ],
+                                                                                    "title": "Protocol",
+                                                                                    "description": "Protocol (String)\n- Allowed values: any, dns, icmp, tcp, udp"
+                                                                                },
+                                                                                "source": {
+                                                                                    "type": "object",
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "cidr": {
+                                                                                            "type": "string",
+                                                                                            "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
+                                                                                            "title": "Cidr",
+                                                                                            "description": "Cidr (String)"
+                                                                                        },
+                                                                                        "port": {
+                                                                                            "anyOf": [
+                                                                                                {
+                                                                                                    "type": "integer",
+                                                                                                    "minimum": 1,
+                                                                                                    "maximum": 65535
+                                                                                                },
+                                                                                                {
+                                                                                                    "type": "string"
+                                                                                                }
+                                                                                            ],
+                                                                                            "title": "Port",
+                                                                                            "description": "Port (Integer, String)"
+                                                                                        },
+                                                                                        "vlan_id": {
+                                                                                            "anyOf": [
+                                                                                                {
+                                                                                                    "type": "integer",
+                                                                                                    "minimum": 1,
+                                                                                                    "maximum": 4094
+                                                                                                },
+                                                                                                {
+                                                                                                    "type": "string"
+                                                                                                }
+                                                                                            ],
+                                                                                            "title": "Vlan ID",
+                                                                                            "description": "Vlan ID (Integer, String)"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [],
+                                                                                    "title": "Source",
+                                                                                    "description": "Source (Object)\n\nElements:\n- cidr\n- port\n- vlan_id"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "id",
+                                                                                "name"
+                                                                            ]
+                                                                        },
+                                                                        "title": "Applications",
+                                                                        "description": "Applications (List - Object)\n\nElements:\n- id (required)\n- name (required)\n- protocol\n- source"
                                                                     }
                                                                 },
                                                                 "required": [],
                                                                 "title": "VPN Exclusions",
-                                                                "description": "VPN Exclusions (Object)\n\nElements:\n- custom\n- major_applications"
+                                                                "description": "VPN Exclusions (Object)\n\nElements:\n- custom\n- major_applications\n- major_application_rules\n- applications"
                                                             }
                                                         },
                                                         "required": [],
@@ -144012,13 +144486,81 @@
                                                                 "type": "boolean",
                                                                 "title": "Subnet Nat",
                                                                 "description": "Subnet Nat (Boolean)"
+                                                            },
+                                                            "nat_traversal": {
+                                                                "type": "object",
+                                                                "additionalProperties": false,
+                                                                "properties": {
+                                                                    "mode": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "automatic",
+                                                                            "manual"
+                                                                        ],
+                                                                        "title": "Mode",
+                                                                        "description": "Mode (String)\n- Allowed values: automatic, manual"
+                                                                    },
+                                                                    "public_ip": {
+                                                                        "type": "string",
+                                                                        "title": "Public IP",
+                                                                        "description": "Public IP (String)\n- IPv4 or IPv6 address"
+                                                                    },
+                                                                    "public_port": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1024,
+                                                                        "maximum": 65535,
+                                                                        "title": "Public Port",
+                                                                        "description": "Public Port (Integer)\n- Minimum value: 1024\n- Maximum value: 65535"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "mode"
+                                                                ],
+                                                                "title": "Nat Traversal",
+                                                                "description": "Nat Traversal (Object)\n\nElements:\n- mode (required)\n- public_ip\n- public_port"
+                                                            },
+                                                            "peer_sgt_capable": {
+                                                                "type": "boolean",
+                                                                "title": "Peer SGT Capable",
+                                                                "description": "Peer SGT Capable (Boolean)"
+                                                            },
+                                                            "host_translations": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "additionalProperties": false,
+                                                                    "properties": {
+                                                                        "name": {
+                                                                            "type": "string",
+                                                                            "minLength": 1,
+                                                                            "maxLength": 127,
+                                                                            "title": "Name",
+                                                                            "description": "Name (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                        },
+                                                                        "local_address": {
+                                                                            "type": "string",
+                                                                            "title": "Local Address",
+                                                                            "description": "Local Address (String)\n- IPv4 or IPv6 address"
+                                                                        },
+                                                                        "remote_address": {
+                                                                            "type": "string",
+                                                                            "title": "Remote Address",
+                                                                            "description": "Remote Address (String)\n- IPv4 or IPv6 address"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "name"
+                                                                    ]
+                                                                },
+                                                                "title": "Host Translations",
+                                                                "description": "Host Translations (List - Object)\n\nElements:\n- name (required)\n- local_address\n- remote_address"
                                                             }
                                                         },
                                                         "required": [
                                                             "mode"
                                                         ],
                                                         "title": "VPN Site To Site VPN",
-                                                        "description": "VPN Site To Site VPN (Object)\n\nElements:\n- mode (required)\n- hubs\n- subnets\n- subnet_nat"
+                                                        "description": "VPN Site To Site VPN (Object)\n\nElements:\n- mode (required)\n- hubs\n- subnets\n- subnet_nat\n- nat_traversal\n- peer_sgt_capable\n- host_translations"
                                                     },
                                                     "warm_spare": {
                                                         "type": "object",
