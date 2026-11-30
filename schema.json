@@ -91060,6 +91060,12 @@
                                                 "title": "Account Group Token Variable",
                                                 "description": "Account Group Token Variable (String)"
                                             },
+                                            "account_group_token_version": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "title": "Account Group Token Version",
+                                                "description": "Account Group Token Version (Integer)\n- Minimum value: 1"
+                                            },
                                             "agent_default_gateway": {
                                                 "type": "string",
                                                 "title": "Agent Default Gateway",
@@ -91217,7 +91223,7 @@
                                             "proxy_type"
                                         ],
                                         "title": "Thousandeyes",
-                                        "description": "Thousandeyes (Object)\n\nElements:\n- name\n- description\n- account_group_token\n- account_group_token_variable\n- agent_default_gateway\n- agent_default_gateway_variable\n- hostname\n- hostname_variable\n- management_ip\n- management_ip_variable\n- management_subnet_mask\n- management_subnet_mask_variable\n- name_server_ip\n- name_server_ip_variable\n- pac_proxy_url\n- pac_proxy_url_variable\n- proxy_type (required)\n- static_proxy_host\n- static_proxy_host_variable\n- static_proxy_port\n- static_proxy_port_variable\n- vpn_id\n- vpn_id_variable"
+                                        "description": "Thousandeyes (Object)\n\nElements:\n- name\n- description\n- account_group_token\n- account_group_token_variable\n- account_group_token_version\n- agent_default_gateway\n- agent_default_gateway_variable\n- hostname\n- hostname_variable\n- management_ip\n- management_ip_variable\n- management_subnet_mask\n- management_subnet_mask_variable\n- name_server_ip\n- name_server_ip_variable\n- pac_proxy_url\n- pac_proxy_url_variable\n- proxy_type (required)\n- static_proxy_host\n- static_proxy_host_variable\n- static_proxy_port\n- static_proxy_port_variable\n- vpn_id\n- vpn_id_variable"
                                     },
                                     "trustsec": {
                                         "type": "object",
@@ -91260,6 +91266,12 @@
                                                 "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
                                                 "title": "Device Password Variable",
                                                 "description": "Device Password Variable (String)"
+                                            },
+                                            "device_password_version": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "title": "Device Password Version",
+                                                "description": "Device Password Version (Integer)\n- Minimum value: 1"
                                             },
                                             "device_sgt": {
                                                 "type": "integer",
@@ -91441,6 +91453,12 @@
                                                 "title": "Sxp Default Password Variable",
                                                 "description": "Sxp Default Password Variable (String)"
                                             },
+                                            "sxp_default_password_version": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "title": "Sxp Default Password Version",
+                                                "description": "Sxp Default Password Version (Integer)\n- Minimum value: 1"
+                                            },
                                             "sxp_key_chain": {
                                                 "type": "string",
                                                 "maxLength": 256,
@@ -91502,7 +91520,7 @@
                                         },
                                         "required": [],
                                         "title": "Trustsec",
-                                        "description": "Trustsec (Object)\n\nElements:\n- name\n- description\n- device_id\n- device_id_variable\n- device_password\n- device_password_variable\n- device_sgt\n- device_sgt_variable\n- enable_enforcement\n- enable_enforcement_variable\n- enable_sxp\n- listener_hold_time_max\n- listener_hold_time_max_variable\n- listener_hold_time_min\n- listener_hold_time_min_variable\n- speaker_hold_time\n- speaker_hold_time_variable\n- sxp_connections\n- sxp_default_password\n- sxp_default_password_variable\n- sxp_key_chain\n- sxp_key_chain_variable\n- sxp_log_binding_changes\n- sxp_log_binding_changes_variable\n- sxp_reconciliation_period\n- sxp_reconciliation_period_variable\n- sxp_retry_period\n- sxp_retry_period_variable\n- sxp_source_ip\n- sxp_source_ip_variable"
+                                        "description": "Trustsec (Object)\n\nElements:\n- name\n- description\n- device_id\n- device_id_variable\n- device_password\n- device_password_variable\n- device_password_version\n- device_sgt\n- device_sgt_variable\n- enable_enforcement\n- enable_enforcement_variable\n- enable_sxp\n- listener_hold_time_max\n- listener_hold_time_max_variable\n- listener_hold_time_min\n- listener_hold_time_min_variable\n- speaker_hold_time\n- speaker_hold_time_variable\n- sxp_connections\n- sxp_default_password\n- sxp_default_password_variable\n- sxp_default_password_version\n- sxp_key_chain\n- sxp_key_chain_variable\n- sxp_log_binding_changes\n- sxp_log_binding_changes_variable\n- sxp_reconciliation_period\n- sxp_reconciliation_period_variable\n- sxp_retry_period\n- sxp_retry_period_variable\n- sxp_source_ip\n- sxp_source_ip_variable"
                                     },
                                     "ucse": {
                                         "type": "object",
@@ -95954,6 +95972,12 @@
                                                                 "title": "Password Variable",
                                                                 "description": "Password Variable (String)"
                                                             },
+                                                            "password_version": {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "title": "Password Version",
+                                                                "description": "Password Version (Integer)\n- Minimum value: 1"
+                                                            },
                                                             "remote_as": {
                                                                 "anyOf": [
                                                                     {
@@ -96029,7 +96053,7 @@
                                                         "required": []
                                                     },
                                                     "title": "Ipv4 Neighbors",
-                                                    "description": "Ipv4 Neighbors (List - Object)\n\nElements:\n- address\n- address_variable\n- address_families\n- allowas_in_number\n- allowas_in_number_variable\n- as_override\n- as_override_variable\n- description\n- description_variable\n- ebgp_multihop\n- ebgp_multihop_variable\n- hold_time\n- hold_time_variable\n- keepalive_time\n- keepalive_time_variable\n- local_as\n- local_as_variable\n- next_hop_self\n- next_hop_self_variable\n- password\n- password_variable\n- remote_as\n- remote_as_variable\n- send_community\n- send_community_variable\n- send_extended_community\n- send_extended_community_variable\n- send_label\n- shutdown\n- shutdown_variable\n- source_interface\n- source_interface_variable"
+                                                    "description": "Ipv4 Neighbors (List - Object)\n\nElements:\n- address\n- address_variable\n- address_families\n- allowas_in_number\n- allowas_in_number_variable\n- as_override\n- as_override_variable\n- description\n- description_variable\n- ebgp_multihop\n- ebgp_multihop_variable\n- hold_time\n- hold_time_variable\n- keepalive_time\n- keepalive_time_variable\n- local_as\n- local_as_variable\n- next_hop_self\n- next_hop_self_variable\n- password\n- password_variable\n- password_version\n- remote_as\n- remote_as_variable\n- send_community\n- send_community_variable\n- send_extended_community\n- send_extended_community_variable\n- send_label\n- shutdown\n- shutdown_variable\n- source_interface\n- source_interface_variable"
                                                 },
                                                 "ipv4_networks": {
                                                     "type": "array",
@@ -96487,6 +96511,12 @@
                                                                 "title": "Password Variable",
                                                                 "description": "Password Variable (String)"
                                                             },
+                                                            "password_version": {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "title": "Password Version",
+                                                                "description": "Password Version (Integer)\n- Minimum value: 1"
+                                                            },
                                                             "remote_as": {
                                                                 "anyOf": [
                                                                     {
@@ -96557,7 +96587,7 @@
                                                         "required": []
                                                     },
                                                     "title": "IPv6 Neighbors",
-                                                    "description": "IPv6 Neighbors (List - Object)\n\nElements:\n- address\n- address_variable\n- address_families\n- allowas_in_number\n- allowas_in_number_variable\n- as_override\n- as_override_variable\n- description\n- description_variable\n- ebgp_multihop\n- ebgp_multihop_variable\n- hold_time\n- hold_time_variable\n- keepalive_time\n- keepalive_time_variable\n- local_as\n- local_as_variable\n- next_hop_self\n- next_hop_self_variable\n- password\n- password_variable\n- remote_as\n- remote_as_variable\n- send_community\n- send_community_variable\n- send_extended_community\n- send_extended_community_variable\n- shutdown\n- shutdown_variable\n- source_interface\n- source_interface_variable"
+                                                    "description": "IPv6 Neighbors (List - Object)\n\nElements:\n- address\n- address_variable\n- address_families\n- allowas_in_number\n- allowas_in_number_variable\n- as_override\n- as_override_variable\n- description\n- description_variable\n- ebgp_multihop\n- ebgp_multihop_variable\n- hold_time\n- hold_time_variable\n- keepalive_time\n- keepalive_time_variable\n- local_as\n- local_as_variable\n- next_hop_self\n- next_hop_self_variable\n- password\n- password_variable\n- password_version\n- remote_as\n- remote_as_variable\n- send_community\n- send_community_variable\n- send_extended_community\n- send_extended_community_variable\n- shutdown\n- shutdown_variable\n- source_interface\n- source_interface_variable"
                                                 },
                                                 "ipv6_networks": {
                                                     "type": "array",
@@ -97191,6 +97221,12 @@
                                                     "title": "Hmac Authentication Key Variable",
                                                     "description": "Hmac Authentication Key Variable (String)"
                                                 },
+                                                "hmac_authentication_key_version": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "title": "Hmac Authentication Key Version",
+                                                    "description": "Hmac Authentication Key Version (Integer)\n- Minimum value: 1"
+                                                },
                                                 "hold_time": {
                                                     "type": "integer",
                                                     "maximum": 65535,
@@ -97338,12 +97374,18 @@
                                                                 "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
                                                                 "title": "Key String Variable",
                                                                 "description": "Key String Variable (String)"
+                                                            },
+                                                            "key_string_version": {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "title": "Key String Version",
+                                                                "description": "Key String Version (Integer)\n- Minimum value: 1"
                                                             }
                                                         },
                                                         "required": []
                                                     },
                                                     "title": "MD5 Keys",
-                                                    "description": "MD5 Keys (List - Object)\n\nElements:\n- key_id\n- key_id_variable\n- key_string\n- key_string_variable"
+                                                    "description": "MD5 Keys (List - Object)\n\nElements:\n- key_id\n- key_id_variable\n- key_string\n- key_string_variable\n- key_string_version"
                                                 },
                                                 "networks": {
                                                     "type": "array",
@@ -97466,7 +97508,7 @@
                                             ]
                                         },
                                         "title": "Eigrp Features",
-                                        "description": "Eigrp Features (List - Object)\n\nElements:\n- name (required)\n- description\n- autonomous_system_id (required)\n- autonomous_system_id_variable\n- authentication_type\n- authentication_type_variable\n- filter\n- filter_variable\n- hello_interval\n- hello_interval_variable\n- hmac_authentication_key\n- hmac_authentication_key_variable\n- hold_time\n- hold_time_variable\n- interfaces\n- md5_keys\n- networks (required)\n- redistributes\n- route_policy"
+                                        "description": "Eigrp Features (List - Object)\n\nElements:\n- name (required)\n- description\n- autonomous_system_id (required)\n- autonomous_system_id_variable\n- authentication_type\n- authentication_type_variable\n- filter\n- filter_variable\n- hello_interval\n- hello_interval_variable\n- hmac_authentication_key\n- hmac_authentication_key_variable\n- hmac_authentication_key_version\n- hold_time\n- hold_time_variable\n- interfaces\n- md5_keys\n- networks (required)\n- redistributes\n- route_policy"
                                     },
                                     "ipv4_acls": {
                                         "type": "array",
@@ -99884,6 +99926,12 @@
                                                                 "title": "Preshared Key For Ike Variable",
                                                                 "description": "Preshared Key For Ike Variable (String)"
                                                             },
+                                                            "preshared_key_for_ike_version": {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "title": "Preshared Key For Ike Version",
+                                                                "description": "Preshared Key For Ike Version (Integer)\n- Minimum value: 1"
+                                                            },
                                                             "shutdown": {
                                                                 "type": "boolean",
                                                                 "title": "Shutdown",
@@ -99998,7 +100046,7 @@
                                                         ]
                                                     },
                                                     "title": "Gre Interfaces",
-                                                    "description": "Gre Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- application_tunnel_type\n- application_tunnel_type_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_cipher_suite\n- ike_cipher_suite_variable\n- ike_diffie_hellman_group\n- ike_diffie_hellman_group_variable\n- ike_id_for_local_endpoint\n- ike_id_for_local_endpoint_variable\n- ike_id_for_remote_endpoint\n- ike_id_for_remote_endpoint_variable\n- ike_integrity_protocol\n- ike_integrity_protocol_variable\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_version\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_mtu\n- ipv4_mtu_variable\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tcp_mss\n- ipv4_tcp_mss_variable\n- ipv6_address\n- ipv6_address_variable\n- ipv6_mtu\n- ipv6_mtu_variable\n- ipv6_tcp_mss\n- ipv6_tcp_mss_variable\n- ipsec_cipher_suite\n- ipsec_cipher_suite_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- perfect_forward_secrecy\n- perfect_forward_secrecy_variable\n- preshared_key_for_ike\n- preshared_key_for_ike_variable\n- shutdown\n- shutdown_variable\n- tunnel_destination_ipv4_address\n- tunnel_destination_ipv4_address_variable\n- tunnel_destination_ipv6_address\n- tunnel_destination_ipv6_address_variable\n- tunnel_mode\n- tunnel_route_via_loopback\n- tunnel_route_via_loopback_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable\n- tunnel_source_interface_loopback\n- tunnel_source_interface_loopback_variable\n- tunnel_source_ipv4_address\n- tunnel_source_ipv4_address_variable\n- tunnel_source_ipv6_address\n- tunnel_source_ipv6_address_variable\n- tunnel_protection"
+                                                    "description": "Gre Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- application_tunnel_type\n- application_tunnel_type_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_cipher_suite\n- ike_cipher_suite_variable\n- ike_diffie_hellman_group\n- ike_diffie_hellman_group_variable\n- ike_id_for_local_endpoint\n- ike_id_for_local_endpoint_variable\n- ike_id_for_remote_endpoint\n- ike_id_for_remote_endpoint_variable\n- ike_integrity_protocol\n- ike_integrity_protocol_variable\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_version\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_mtu\n- ipv4_mtu_variable\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tcp_mss\n- ipv4_tcp_mss_variable\n- ipv6_address\n- ipv6_address_variable\n- ipv6_mtu\n- ipv6_mtu_variable\n- ipv6_tcp_mss\n- ipv6_tcp_mss_variable\n- ipsec_cipher_suite\n- ipsec_cipher_suite_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- perfect_forward_secrecy\n- perfect_forward_secrecy_variable\n- preshared_key_for_ike\n- preshared_key_for_ike_variable\n- preshared_key_for_ike_version\n- shutdown\n- shutdown_variable\n- tunnel_destination_ipv4_address\n- tunnel_destination_ipv4_address_variable\n- tunnel_destination_ipv6_address\n- tunnel_destination_ipv6_address_variable\n- tunnel_mode\n- tunnel_route_via_loopback\n- tunnel_route_via_loopback_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable\n- tunnel_source_interface_loopback\n- tunnel_source_interface_loopback_variable\n- tunnel_source_ipv4_address\n- tunnel_source_ipv4_address_variable\n- tunnel_source_ipv6_address\n- tunnel_source_ipv6_address_variable\n- tunnel_protection"
                                                 },
                                                 "gre_routes": {
                                                     "type": "array",
@@ -100271,6 +100319,12 @@
                                                                 "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
                                                                 "title": "Ike Preshared Key Variable",
                                                                 "description": "Ike Preshared Key Variable (String)"
+                                                            },
+                                                            "ike_preshared_key_version": {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "title": "Ike Preshared Key Version",
+                                                                "description": "Ike Preshared Key Version (Integer)\n- Minimum value: 1"
                                                             },
                                                             "ike_rekey_interval": {
                                                                 "type": "integer",
@@ -100629,7 +100683,7 @@
                                                         ]
                                                     },
                                                     "title": "Ipsec Interfaces",
-                                                    "description": "Ipsec Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- application_tunnel_type\n- application_tunnel_type_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_cipher_suite\n- ike_cipher_suite_variable\n- ike_diffie_hellman_group\n- ike_diffie_hellman_group_variable\n- ike_integrity_protocol\n- ike_integrity_protocol_variable\n- ike_local_endpoint_id\n- ike_local_endpoint_id_variable\n- ike_preshared_key\n- ike_preshared_key_variable\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_remote_endpoint_id\n- ike_remote_endpoint_id_variable\n- ike_version\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ipsec_cipher_suite\n- ipsec_cipher_suite_variable\n- ipsec_perfect_forward_secrecy\n- ipsec_perfect_forward_secrecy_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_mtu\n- ipv4_mtu_variable\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tcp_mss\n- ipv4_tcp_mss_variable\n- ipv6_address\n- ipv6_address_variable\n- ipv6_mtu\n- ipv6_mtu_variable\n- ipv6_tcp_mss\n- ipv6_tcp_mss_variable\n- shutdown\n- shutdown_variable\n- tracker_id\n- tracker_id_variable\n- tunnel_destination_ipv4_address\n- tunnel_destination_ipv4_address_variable\n- tunnel_destination_ipv6_address\n- tunnel_destination_ipv6_address_variable\n- tunnel_mode\n- tunnel_route_via\n- tunnel_route_via_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable\n- tunnel_source_ipv4_address\n- tunnel_source_ipv4_address_variable\n- tunnel_source_ipv6_address\n- tunnel_source_ipv6_address_variable"
+                                                    "description": "Ipsec Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- application_tunnel_type\n- application_tunnel_type_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_cipher_suite\n- ike_cipher_suite_variable\n- ike_diffie_hellman_group\n- ike_diffie_hellman_group_variable\n- ike_integrity_protocol\n- ike_integrity_protocol_variable\n- ike_local_endpoint_id\n- ike_local_endpoint_id_variable\n- ike_preshared_key\n- ike_preshared_key_variable\n- ike_preshared_key_version\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_remote_endpoint_id\n- ike_remote_endpoint_id_variable\n- ike_version\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ipsec_cipher_suite\n- ipsec_cipher_suite_variable\n- ipsec_perfect_forward_secrecy\n- ipsec_perfect_forward_secrecy_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_mtu\n- ipv4_mtu_variable\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tcp_mss\n- ipv4_tcp_mss_variable\n- ipv6_address\n- ipv6_address_variable\n- ipv6_mtu\n- ipv6_mtu_variable\n- ipv6_tcp_mss\n- ipv6_tcp_mss_variable\n- shutdown\n- shutdown_variable\n- tracker_id\n- tracker_id_variable\n- tunnel_destination_ipv4_address\n- tunnel_destination_ipv4_address_variable\n- tunnel_destination_ipv6_address\n- tunnel_destination_ipv6_address_variable\n- tunnel_mode\n- tunnel_route_via\n- tunnel_route_via_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable\n- tunnel_source_ipv4_address\n- tunnel_source_ipv4_address_variable\n- tunnel_source_ipv6_address\n- tunnel_source_ipv6_address_variable"
                                                 },
                                                 "ipsec_routes": {
                                                     "type": "array",
@@ -103445,6 +103499,12 @@
                                                                             "title": "Peer Authentication Password Variable",
                                                                             "description": "Peer Authentication Password Variable (String)"
                                                                         },
+                                                                        "peer_authentication_password_version": {
+                                                                            "type": "integer",
+                                                                            "minimum": 1,
+                                                                            "title": "Peer Authentication Password Version",
+                                                                            "description": "Peer Authentication Password Version (Integer)\n- Minimum value: 1"
+                                                                        },
                                                                         "peer_ip": {
                                                                             "type": "string",
                                                                             "title": "Peer IP",
@@ -103492,7 +103552,7 @@
                                                                     "required": []
                                                                 },
                                                                 "title": "Peers",
-                                                                "description": "Peers (List - Object)\n\nElements:\n- connection_source_interface\n- connection_source_interface_variable\n- default_peer\n- keepalive_hold_time\n- keepalive_hold_time_variable\n- keepalive_interval\n- keepalive_interval_variable\n- peer_authentication_password\n- peer_authentication_password_variable\n- peer_ip\n- peer_ip_variable\n- prefix_list\n- remote_as\n- remote_as_variable\n- sa_limit\n- sa_limit_variable"
+                                                                "description": "Peers (List - Object)\n\nElements:\n- connection_source_interface\n- connection_source_interface_variable\n- default_peer\n- keepalive_hold_time\n- keepalive_hold_time_variable\n- keepalive_interval\n- keepalive_interval_variable\n- peer_authentication_password\n- peer_authentication_password_variable\n- peer_authentication_password_version\n- peer_ip\n- peer_ip_variable\n- prefix_list\n- remote_as\n- remote_as_variable\n- sa_limit\n- sa_limit_variable"
                                                             }
                                                         },
                                                         "required": []
@@ -104066,6 +104126,12 @@
                                                                             "title": "Authentication Message Digest Key Variable",
                                                                             "description": "Authentication Message Digest Key Variable (String)"
                                                                         },
+                                                                        "authentication_message_digest_key_version": {
+                                                                            "type": "integer",
+                                                                            "minimum": 1,
+                                                                            "title": "Authentication Message Digest Key Version",
+                                                                            "description": "Authentication Message Digest Key Version (Integer)\n- Minimum value: 1"
+                                                                        },
                                                                         "authentication_message_digest_key_id": {
                                                                             "type": "integer",
                                                                             "minimum": 1,
@@ -104189,7 +104255,7 @@
                                                                     "required": []
                                                                 },
                                                                 "title": "Interfaces",
-                                                                "description": "Interfaces (List - Object)\n\nElements:\n- name\n- name_variable\n- authentication_message_digest_key\n- authentication_message_digest_key_variable\n- authentication_message_digest_key_id\n- authentication_message_digest_key_id_variable\n- authentication_type\n- authentication_type_variable\n- cost\n- cost_variable\n- hello_interval\n- hello_interval_variable\n- dead_interval\n- dead_interval_variable\n- designated_router_priority\n- designated_router_priority_variable\n- lsa_retransmit_interval\n- lsa_retransmit_interval_variable\n- network_type\n- network_type_variable\n- passive\n- passive_variable"
+                                                                "description": "Interfaces (List - Object)\n\nElements:\n- name\n- name_variable\n- authentication_message_digest_key\n- authentication_message_digest_key_variable\n- authentication_message_digest_key_version\n- authentication_message_digest_key_id\n- authentication_message_digest_key_id_variable\n- authentication_type\n- authentication_type_variable\n- cost\n- cost_variable\n- hello_interval\n- hello_interval_variable\n- dead_interval\n- dead_interval_variable\n- designated_router_priority\n- designated_router_priority_variable\n- lsa_retransmit_interval\n- lsa_retransmit_interval_variable\n- network_type\n- network_type_variable\n- passive\n- passive_variable"
                                                             },
                                                             "no_summary": {
                                                                 "type": "boolean",
@@ -104643,6 +104709,12 @@
                                                                             "title": "Authentication Ipsec Key Variable",
                                                                             "description": "Authentication Ipsec Key Variable (String)"
                                                                         },
+                                                                        "authentication_ipsec_key_version": {
+                                                                            "type": "integer",
+                                                                            "minimum": 1,
+                                                                            "title": "Authentication Ipsec Key Version",
+                                                                            "description": "Authentication Ipsec Key Version (Integer)\n- Minimum value: 1"
+                                                                        },
                                                                         "cost": {
                                                                             "type": "integer",
                                                                             "minimum": 1,
@@ -104727,7 +104799,7 @@
                                                                     "required": []
                                                                 },
                                                                 "title": "Interfaces",
-                                                                "description": "Interfaces (List - Object)\n\nElements:\n- name\n- name_variable\n- authentication_type\n- authentication_ipsec_spi\n- authentication_ipsec_spi_variable\n- authentication_ipsec_key\n- authentication_ipsec_key_variable\n- cost\n- cost_variable\n- dead_interval\n- dead_interval_variable\n- hello_interval\n- hello_interval_variable\n- lsa_retransmit_interval\n- lsa_retransmit_interval_variable\n- network_type\n- network_type_variable\n- passive\n- passive_variable"
+                                                                "description": "Interfaces (List - Object)\n\nElements:\n- name\n- name_variable\n- authentication_type\n- authentication_ipsec_spi\n- authentication_ipsec_spi_variable\n- authentication_ipsec_key\n- authentication_ipsec_key_variable\n- authentication_ipsec_key_version\n- cost\n- cost_variable\n- dead_interval\n- dead_interval_variable\n- hello_interval\n- hello_interval_variable\n- lsa_retransmit_interval\n- lsa_retransmit_interval_variable\n- network_type\n- network_type_variable\n- passive\n- passive_variable"
                                                             },
                                                             "no_summary": {
                                                                 "type": "boolean",
@@ -105230,6 +105302,12 @@
                                                                             "title": "Authentication Ipsec Key Variable",
                                                                             "description": "Authentication Ipsec Key Variable (String)"
                                                                         },
+                                                                        "authentication_ipsec_key_version": {
+                                                                            "type": "integer",
+                                                                            "minimum": 1,
+                                                                            "title": "Authentication Ipsec Key Version",
+                                                                            "description": "Authentication Ipsec Key Version (Integer)\n- Minimum value: 1"
+                                                                        },
                                                                         "cost": {
                                                                             "type": "integer",
                                                                             "minimum": 1,
@@ -105314,7 +105392,7 @@
                                                                     "required": []
                                                                 },
                                                                 "title": "Interfaces",
-                                                                "description": "Interfaces (List - Object)\n\nElements:\n- name\n- name_variable\n- authentication_type\n- authentication_type_variable\n- authentication_ipsec_spi\n- authentication_ipsec_spi_variable\n- authentication_ipsec_key\n- authentication_ipsec_key_variable\n- cost\n- cost_variable\n- hello_interval\n- hello_interval_variable\n- dead_interval\n- dead_interval_variable\n- lsa_retransmit_interval\n- lsa_retransmit_interval_variable\n- network_type\n- network_type_variable\n- passive\n- passive_variable"
+                                                                "description": "Interfaces (List - Object)\n\nElements:\n- name\n- name_variable\n- authentication_type\n- authentication_type_variable\n- authentication_ipsec_spi\n- authentication_ipsec_spi_variable\n- authentication_ipsec_key\n- authentication_ipsec_key_variable\n- authentication_ipsec_key_version\n- cost\n- cost_variable\n- hello_interval\n- hello_interval_variable\n- dead_interval\n- dead_interval_variable\n- lsa_retransmit_interval\n- lsa_retransmit_interval_variable\n- network_type\n- network_type_variable\n- passive\n- passive_variable"
                                                             },
                                                             "no_summary": {
                                                                 "type": "boolean",
@@ -108739,6 +108817,12 @@
                                                                         "title": "Key Variable",
                                                                         "description": "Key Variable (String)"
                                                                     },
+                                                                    "key_version": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "title": "Key Version",
+                                                                        "description": "Key Version (Integer)\n- Minimum value: 1"
+                                                                    },
                                                                     "key_type": {
                                                                         "type": "string",
                                                                         "enum": [
@@ -108786,7 +108870,7 @@
                                                                 ]
                                                             },
                                                             "title": "Servers",
-                                                            "description": "Servers (List - Object)\n\nElements:\n- accounting_port\n- accounting_port_variable\n- address (required)\n- authentication_port\n- authentication_port_variable\n- key\n- key_variable\n- key_type\n- key_type_variable\n- retransmit\n- retransmit_variable\n- timeout\n- timeout_variable"
+                                                            "description": "Servers (List - Object)\n\nElements:\n- accounting_port\n- accounting_port_variable\n- address (required)\n- authentication_port\n- authentication_port_variable\n- key\n- key_variable\n- key_version\n- key_type\n- key_type_variable\n- retransmit\n- retransmit_variable\n- timeout\n- timeout_variable"
                                                         },
                                                         "source_interface": {
                                                             "type": "string",
@@ -108856,6 +108940,12 @@
                                                                         "title": "Key Variable",
                                                                         "description": "Key Variable (String)"
                                                                     },
+                                                                    "key_version": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "title": "Key Version",
+                                                                        "description": "Key Version (Integer)\n- Minimum value: 1"
+                                                                    },
                                                                     "port": {
                                                                         "type": "integer",
                                                                         "minimum": 1,
@@ -108888,7 +108978,7 @@
                                                                 ]
                                                             },
                                                             "title": "Servers",
-                                                            "description": "Servers (List - Object)\n\nElements:\n- address (required)\n- key\n- key_variable\n- port\n- port_variable\n- timeout\n- timeout_variable"
+                                                            "description": "Servers (List - Object)\n\nElements:\n- address (required)\n- key\n- key_variable\n- key_version\n- port\n- port_variable\n- timeout\n- timeout_variable"
                                                         },
                                                         "source_interface": {
                                                             "type": "string",
@@ -108972,6 +109062,12 @@
                                                             "title": "Password Variable",
                                                             "description": "Password Variable (String)"
                                                         },
+                                                        "password_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Password Version",
+                                                            "description": "Password Version (Integer)\n- Minimum value: 1"
+                                                        },
                                                         "privilege": {
                                                             "type": "integer",
                                                             "enum": [
@@ -109015,7 +109111,7 @@
                                                     "required": []
                                                 },
                                                 "title": "Users",
-                                                "description": "Users (List - Object)\n\nElements:\n- name\n- name_variable\n- password\n- password_variable\n- privilege\n- privilege_variable\n- public_key_chains"
+                                                "description": "Users (List - Object)\n\nElements:\n- name\n- name_variable\n- password\n- password_variable\n- password_version\n- privilege\n- privilege_variable\n- public_key_chains"
                                             }
                                         },
                                         "required": [
@@ -111268,6 +111364,12 @@
                                                             "title": "Cmac Aes128 Value Variable",
                                                             "description": "Cmac Aes128 Value Variable (String)"
                                                         },
+                                                        "cmac_aes128_value_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Cmac Aes128 Value Version",
+                                                            "description": "Cmac Aes128 Value Version (Integer)\n- Minimum value: 1"
+                                                        },
                                                         "hmac_sha2_value": {
                                                             "type": "string",
                                                             "pattern": "^\\S{1,32}$",
@@ -111280,6 +111382,12 @@
                                                             "title": "Hmac Sha2 Value Variable",
                                                             "description": "Hmac Sha2 Value Variable (String)"
                                                         },
+                                                        "hmac_sha2_value_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Hmac Sha2 Value Version",
+                                                            "description": "Hmac Sha2 Value Version (Integer)\n- Minimum value: 1"
+                                                        },
                                                         "md5_value": {
                                                             "type": "string",
                                                             "minLength": 1,
@@ -111291,12 +111399,18 @@
                                                             "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
                                                             "title": "MD5 Value Variable",
                                                             "description": "MD5 Value Variable (String)"
+                                                        },
+                                                        "md5_value_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "MD5 Value Version",
+                                                            "description": "MD5 Value Version (Integer)\n- Minimum value: 1"
                                                         }
                                                     },
                                                     "required": []
                                                 },
                                                 "title": "Authentication Keys",
-                                                "description": "Authentication Keys (List - Object)\n\nElements:\n- id\n- id_variable\n- cmac_aes128_value\n- cmac_aes128_value_variable\n- hmac_sha2_value\n- hmac_sha2_value_variable\n- md5_value\n- md5_value_variable"
+                                                "description": "Authentication Keys (List - Object)\n\nElements:\n- id\n- id_variable\n- cmac_aes128_value\n- cmac_aes128_value_variable\n- cmac_aes128_value_version\n- hmac_sha2_value\n- hmac_sha2_value_variable\n- hmac_sha2_value_version\n- md5_value\n- md5_value_variable\n- md5_value_version"
                                             },
                                             "authoritative_ntp_server": {
                                                 "type": "boolean",
@@ -112170,6 +112284,12 @@
                                                             "title": "Key String Variable",
                                                             "description": "Key String Variable (String)"
                                                         },
+                                                        "key_string_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Key String Version",
+                                                            "description": "Key String Version (Integer)\n- Minimum value: 1"
+                                                        },
                                                         "receiver_id": {
                                                             "type": "integer",
                                                             "maximum": 255,
@@ -112237,7 +112357,7 @@
                                                     ]
                                                 },
                                                 "title": "Keys",
-                                                "description": "Keys (List - Object)\n\nElements:\n- id (required)\n- accept_ao_mismatch\n- accept_ao_mismatch_variable\n- accept_life_time_duration\n- accept_life_time_exact\n- accept_life_time_infinite\n- accept_life_time_local\n- accept_life_time_local_variable\n- accept_life_time_start_epoch (required)\n- crypto_algorithm (required)\n- include_tcp_options\n- include_tcp_options_variable\n- key_chain_name (required)\n- key_string\n- key_string_variable\n- receiver_id\n- receiver_id_variable\n- send_id\n- send_id_variable\n- send_life_time_duration\n- send_life_time_exact\n- send_life_time_infinite\n- send_life_time_local\n- send_life_time_local_variable\n- send_life_time_start_epoch (required)"
+                                                "description": "Keys (List - Object)\n\nElements:\n- id (required)\n- accept_ao_mismatch\n- accept_ao_mismatch_variable\n- accept_life_time_duration\n- accept_life_time_exact\n- accept_life_time_infinite\n- accept_life_time_local\n- accept_life_time_local_variable\n- accept_life_time_start_epoch (required)\n- crypto_algorithm (required)\n- include_tcp_options\n- include_tcp_options_variable\n- key_chain_name (required)\n- key_string\n- key_string_variable\n- key_string_version\n- receiver_id\n- receiver_id_variable\n- send_id\n- send_id_variable\n- send_life_time_duration\n- send_life_time_exact\n- send_life_time_infinite\n- send_life_time_local\n- send_life_time_local_variable\n- send_life_time_start_epoch (required)"
                                             },
                                             "rekey_time": {
                                                 "type": "integer",
@@ -112306,6 +112426,12 @@
                                                             "title": "Name Variable",
                                                             "description": "Name Variable (String)"
                                                         },
+                                                        "name_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Name Version",
+                                                            "description": "Name Version (Integer)\n- Minimum value: 1"
+                                                        },
                                                         "user_label": {
                                                             "type": "string",
                                                             "title": "User Label",
@@ -112330,7 +112456,7 @@
                                                     ]
                                                 },
                                                 "title": "Communities",
-                                                "description": "Communities (List - Object)\n\nElements:\n- authorization\n- authorization_variable\n- name\n- name_variable\n- user_label (required)\n- view\n- view_variable"
+                                                "description": "Communities (List - Object)\n\nElements:\n- authorization\n- authorization_variable\n- name\n- name_variable\n- name_version\n- user_label (required)\n- view\n- view_variable"
                                             },
                                             "contact_person": {
                                                 "type": "string",
@@ -112511,6 +112637,12 @@
                                                             "title": "Authentication Password Variable",
                                                             "description": "Authentication Password Variable (String)"
                                                         },
+                                                        "authentication_password_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Authentication Password Version",
+                                                            "description": "Authentication Password Version (Integer)\n- Minimum value: 1"
+                                                        },
                                                         "authentication_protocol": {
                                                             "type": "string",
                                                             "enum": [
@@ -112559,6 +112691,12 @@
                                                             "title": "Privacy Password Variable",
                                                             "description": "Privacy Password Variable (String)"
                                                         },
+                                                        "privacy_password_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Privacy Password Version",
+                                                            "description": "Privacy Password Version (Integer)\n- Minimum value: 1"
+                                                        },
                                                         "privacy_protocol": {
                                                             "type": "string",
                                                             "enum": [
@@ -112580,7 +112718,7 @@
                                                     ]
                                                 },
                                                 "title": "Users",
-                                                "description": "Users (List - Object)\n\nElements:\n- authentication_password\n- authentication_password_variable\n- authentication_protocol\n- authentication_protocol_variable\n- group\n- group_variable\n- name (required)\n- privacy_password\n- privacy_password_variable\n- privacy_protocol\n- privacy_protocol_variable"
+                                                "description": "Users (List - Object)\n\nElements:\n- authentication_password\n- authentication_password_variable\n- authentication_password_version\n- authentication_protocol\n- authentication_protocol_variable\n- group\n- group_variable\n- name (required)\n- privacy_password\n- privacy_password_variable\n- privacy_password_version\n- privacy_protocol\n- privacy_protocol_variable"
                                             },
                                             "views": {
                                                 "type": "array",
@@ -113961,6 +114099,12 @@
                                                                 "title": "Password Variable",
                                                                 "description": "Password Variable (String)"
                                                             },
+                                                            "password_version": {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "title": "Password Version",
+                                                                "description": "Password Version (Integer)\n- Minimum value: 1"
+                                                            },
                                                             "remote_as": {
                                                                 "anyOf": [
                                                                     {
@@ -114047,7 +114191,7 @@
                                                         "required": []
                                                     },
                                                     "title": "Ipv4 Neighbors",
-                                                    "description": "Ipv4 Neighbors (List - Object)\n\nElements:\n- address\n- address_variable\n- address_families\n- allowas_in_number\n- allowas_in_number_variable\n- as_override\n- as_override_variable\n- description\n- description_variable\n- ebgp_multihop\n- ebgp_multihop_variable\n- hold_time\n- hold_time_variable\n- keepalive_time\n- keepalive_time_variable\n- local_as\n- local_as_variable\n- next_hop_self\n- next_hop_self_variable\n- password\n- password_variable\n- remote_as\n- remote_as_variable\n- send_community\n- send_community_variable\n- send_extended_community\n- send_extended_community_variable\n- send_label\n- send_label_explicit_null\n- send_label_explicit_null_variable\n- shutdown\n- shutdown_variable\n- source_interface\n- source_interface_variable"
+                                                    "description": "Ipv4 Neighbors (List - Object)\n\nElements:\n- address\n- address_variable\n- address_families\n- allowas_in_number\n- allowas_in_number_variable\n- as_override\n- as_override_variable\n- description\n- description_variable\n- ebgp_multihop\n- ebgp_multihop_variable\n- hold_time\n- hold_time_variable\n- keepalive_time\n- keepalive_time_variable\n- local_as\n- local_as_variable\n- next_hop_self\n- next_hop_self_variable\n- password\n- password_variable\n- password_version\n- remote_as\n- remote_as_variable\n- send_community\n- send_community_variable\n- send_extended_community\n- send_extended_community_variable\n- send_label\n- send_label_explicit_null\n- send_label_explicit_null_variable\n- shutdown\n- shutdown_variable\n- source_interface\n- source_interface_variable"
                                                 },
                                                 "ipv4_networks": {
                                                     "type": "array",
@@ -114492,6 +114636,12 @@
                                                                 "title": "Password Variable",
                                                                 "description": "Password Variable (String)"
                                                             },
+                                                            "password_version": {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "title": "Password Version",
+                                                                "description": "Password Version (Integer)\n- Minimum value: 1"
+                                                            },
                                                             "remote_as": {
                                                                 "anyOf": [
                                                                     {
@@ -114562,7 +114712,7 @@
                                                         "required": []
                                                     },
                                                     "title": "IPv6 Neighbors",
-                                                    "description": "IPv6 Neighbors (List - Object)\n\nElements:\n- address\n- address_variable\n- address_families\n- allowas_in_number\n- allowas_in_number_variable\n- as_override\n- as_override_variable\n- description\n- description_variable\n- ebgp_multihop\n- ebgp_multihop_variable\n- hold_time\n- hold_time_variable\n- keepalive_time\n- keepalive_time_variable\n- local_as\n- local_as_variable\n- next_hop_self\n- next_hop_self_variable\n- password\n- password_variable\n- remote_as\n- remote_as_variable\n- send_community\n- send_community_variable\n- send_extended_community\n- send_extended_community_variable\n- shutdown\n- shutdown_variable\n- source_interface\n- source_interface_variable"
+                                                    "description": "IPv6 Neighbors (List - Object)\n\nElements:\n- address\n- address_variable\n- address_families\n- allowas_in_number\n- allowas_in_number_variable\n- as_override\n- as_override_variable\n- description\n- description_variable\n- ebgp_multihop\n- ebgp_multihop_variable\n- hold_time\n- hold_time_variable\n- keepalive_time\n- keepalive_time_variable\n- local_as\n- local_as_variable\n- next_hop_self\n- next_hop_self_variable\n- password\n- password_variable\n- password_version\n- remote_as\n- remote_as_variable\n- send_community\n- send_community_variable\n- send_extended_community\n- send_extended_community_variable\n- shutdown\n- shutdown_variable\n- source_interface\n- source_interface_variable"
                                                 },
                                                 "ipv6_networks": {
                                                     "type": "array",
@@ -114990,6 +115140,12 @@
                                                     "title": "Profile Password Variable",
                                                     "description": "Profile Password Variable (String)"
                                                 },
+                                                "profile_password_version": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "title": "Profile Password Version",
+                                                    "description": "Profile Password Version (Integer)\n- Minimum value: 1"
+                                                },
                                                 "slice_type": {
                                                     "type": "integer",
                                                     "enum": [
@@ -115024,7 +115180,7 @@
                                             ]
                                         },
                                         "title": "Cellular Profiles",
-                                        "description": "Cellular Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- access_point_name\n- access_point_name_variable\n- authentication_enable\n- authentication_type\n- authentication_type_variable\n- no_overwrite\n- no_overwrite_variable\n- packet_data_network_type\n- packet_data_network_type_variable\n- profile_id\n- profile_id_variable\n- profile_username\n- profile_username_variable\n- profile_password\n- profile_password_variable\n- slice_type\n- slice_type_variable\n- slice_differentiator\n- slice_differentiator_variable"
+                                        "description": "Cellular Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- access_point_name\n- access_point_name_variable\n- authentication_enable\n- authentication_type\n- authentication_type_variable\n- no_overwrite\n- no_overwrite_variable\n- packet_data_network_type\n- packet_data_network_type_variable\n- profile_id\n- profile_id_variable\n- profile_username\n- profile_username_variable\n- profile_password\n- profile_password_variable\n- profile_password_version\n- slice_type\n- slice_type_variable\n- slice_differentiator\n- slice_differentiator_variable"
                                     },
                                     "gps_features": {
                                         "type": "array",
@@ -117032,6 +117188,12 @@
                                                                             "title": "Authentication Message Digest Key Variable",
                                                                             "description": "Authentication Message Digest Key Variable (String)"
                                                                         },
+                                                                        "authentication_message_digest_key_version": {
+                                                                            "type": "integer",
+                                                                            "minimum": 1,
+                                                                            "title": "Authentication Message Digest Key Version",
+                                                                            "description": "Authentication Message Digest Key Version (Integer)\n- Minimum value: 1"
+                                                                        },
                                                                         "authentication_message_digest_key_id": {
                                                                             "type": "integer",
                                                                             "minimum": 1,
@@ -117155,7 +117317,7 @@
                                                                     "required": []
                                                                 },
                                                                 "title": "Interfaces",
-                                                                "description": "Interfaces (List - Object)\n\nElements:\n- name\n- name_variable\n- authentication_message_digest_key\n- authentication_message_digest_key_variable\n- authentication_message_digest_key_id\n- authentication_message_digest_key_id_variable\n- authentication_type\n- authentication_type_variable\n- cost\n- cost_variable\n- hello_interval\n- hello_interval_variable\n- dead_interval\n- dead_interval_variable\n- designated_router_priority\n- designated_router_priority_variable\n- lsa_retransmit_interval\n- lsa_retransmit_interval_variable\n- network_type\n- network_type_variable\n- passive\n- passive_variable"
+                                                                "description": "Interfaces (List - Object)\n\nElements:\n- name\n- name_variable\n- authentication_message_digest_key\n- authentication_message_digest_key_variable\n- authentication_message_digest_key_version\n- authentication_message_digest_key_id\n- authentication_message_digest_key_id_variable\n- authentication_type\n- authentication_type_variable\n- cost\n- cost_variable\n- hello_interval\n- hello_interval_variable\n- dead_interval\n- dead_interval_variable\n- designated_router_priority\n- designated_router_priority_variable\n- lsa_retransmit_interval\n- lsa_retransmit_interval_variable\n- network_type\n- network_type_variable\n- passive\n- passive_variable"
                                                             },
                                                             "no_summary": {
                                                                 "type": "boolean",
@@ -121186,6 +121348,12 @@
                                                             "title": "Preshared Key For Ike Variable",
                                                             "description": "Preshared Key For Ike Variable (String)"
                                                         },
+                                                        "preshared_key_for_ike_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Preshared Key For Ike Version",
+                                                            "description": "Preshared Key For Ike Version (Integer)\n- Minimum value: 1"
+                                                        },
                                                         "shutdown": {
                                                             "type": "boolean",
                                                             "title": "Shutdown",
@@ -121300,7 +121468,7 @@
                                                     ]
                                                 },
                                                 "title": "Gre Interfaces",
-                                                "description": "Gre Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- application_tunnel_type\n- application_tunnel_type_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_cipher_suite\n- ike_cipher_suite_variable\n- ike_diffie_hellman_group\n- ike_diffie_hellman_group_variable\n- ike_id_for_local_endpoint\n- ike_id_for_local_endpoint_variable\n- ike_id_for_remote_endpoint\n- ike_id_for_remote_endpoint_variable\n- ike_integrity_protocol\n- ike_integrity_protocol_variable\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_version\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ipsec_cipher_suite\n- ipsec_cipher_suite_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_mtu\n- ipv4_mtu_variable\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tcp_mss\n- ipv4_tcp_mss_variable\n- ipv4_tracker\n- ipv6_address\n- ipv6_address_variable\n- ipv6_mtu\n- ipv6_mtu_variable\n- ipv6_tcp_mss\n- ipv6_tcp_mss_variable\n- multiplexing\n- multiplexing_variable\n- perfect_forward_secrecy\n- perfect_forward_secrecy_variable\n- preshared_key_for_ike\n- preshared_key_for_ike_variable\n- shutdown\n- shutdown_variable\n- tunnel_destination_ipv4_address\n- tunnel_destination_ipv4_address_variable\n- tunnel_destination_ipv6_address\n- tunnel_destination_ipv6_address_variable\n- tunnel_mode\n- tunnel_protection\n- tunnel_route_via_loopback\n- tunnel_route_via_loopback_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable\n- tunnel_source_interface_loopback\n- tunnel_source_interface_loopback_variable\n- tunnel_source_ipv4_address\n- tunnel_source_ipv4_address_variable\n- tunnel_source_ipv6_address\n- tunnel_source_ipv6_address_variable"
+                                                "description": "Gre Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- application_tunnel_type\n- application_tunnel_type_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_cipher_suite\n- ike_cipher_suite_variable\n- ike_diffie_hellman_group\n- ike_diffie_hellman_group_variable\n- ike_id_for_local_endpoint\n- ike_id_for_local_endpoint_variable\n- ike_id_for_remote_endpoint\n- ike_id_for_remote_endpoint_variable\n- ike_integrity_protocol\n- ike_integrity_protocol_variable\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_version\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ipsec_cipher_suite\n- ipsec_cipher_suite_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_mtu\n- ipv4_mtu_variable\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tcp_mss\n- ipv4_tcp_mss_variable\n- ipv4_tracker\n- ipv6_address\n- ipv6_address_variable\n- ipv6_mtu\n- ipv6_mtu_variable\n- ipv6_tcp_mss\n- ipv6_tcp_mss_variable\n- multiplexing\n- multiplexing_variable\n- perfect_forward_secrecy\n- perfect_forward_secrecy_variable\n- preshared_key_for_ike\n- preshared_key_for_ike_variable\n- preshared_key_for_ike_version\n- shutdown\n- shutdown_variable\n- tunnel_destination_ipv4_address\n- tunnel_destination_ipv4_address_variable\n- tunnel_destination_ipv6_address\n- tunnel_destination_ipv6_address_variable\n- tunnel_mode\n- tunnel_protection\n- tunnel_route_via_loopback\n- tunnel_route_via_loopback_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable\n- tunnel_source_interface_loopback\n- tunnel_source_interface_loopback_variable\n- tunnel_source_ipv4_address\n- tunnel_source_ipv4_address_variable\n- tunnel_source_ipv6_address\n- tunnel_source_ipv6_address_variable"
                                             },
                                             "host_mappings": {
                                                 "type": "array",
@@ -121489,6 +121657,12 @@
                                                             "pattern": "^[./\\[\\]a-zA-Z0-9_-]{1,128}$",
                                                             "title": "Ike Preshared Key Variable",
                                                             "description": "Ike Preshared Key Variable (String)"
+                                                        },
+                                                        "ike_preshared_key_version": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "title": "Ike Preshared Key Version",
+                                                            "description": "Ike Preshared Key Version (Integer)\n- Minimum value: 1"
                                                         },
                                                         "ike_rekey_interval": {
                                                             "type": "integer",
@@ -121853,7 +122027,7 @@
                                                     ]
                                                 },
                                                 "title": "Ipsec Interfaces",
-                                                "description": "Ipsec Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- application_tunnel_type\n- application_tunnel_type_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_cipher_suite\n- ike_cipher_suite_variable\n- ike_diffie_hellman_group\n- ike_diffie_hellman_group_variable\n- ike_integrity_protocol\n- ike_integrity_protocol_variable\n- ike_local_endpoint_id\n- ike_local_endpoint_id_variable\n- ike_preshared_key\n- ike_preshared_key_variable\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_remote_endpoint_id\n- ike_remote_endpoint_id_variable\n- ike_version\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ipsec_cipher_suite\n- ipsec_cipher_suite_variable\n- ipsec_perfect_forward_secrecy\n- ipsec_perfect_forward_secrecy_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_mtu\n- ipv4_mtu_variable\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tcp_mss\n- ipv4_tcp_mss_variable\n- ipv4_tracker\n- ipv6_address\n- ipv6_address_variable\n- ipv6_mtu\n- ipv6_mtu_variable\n- ipv6_tcp_mss\n- ipv6_tcp_mss_variable\n- multiplexing\n- multiplexing_variable\n- shutdown\n- shutdown_variable\n- tunnel_destination_ipv4_address\n- tunnel_destination_ipv4_address_variable\n- tunnel_destination_ipv6_address\n- tunnel_destination_ipv6_address_variable\n- tunnel_mode\n- tunnel_route_via\n- tunnel_route_via_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable\n- tunnel_source_ipv4_address\n- tunnel_source_ipv4_address_variable\n- tunnel_source_ipv6_address\n- tunnel_source_ipv6_address_variable"
+                                                "description": "Ipsec Interfaces (List - Object)\n\nElements:\n- name (required)\n- description\n- application_tunnel_type\n- application_tunnel_type_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- dpd_interval\n- dpd_interval_variable\n- dpd_retries\n- dpd_retries_variable\n- ike_cipher_suite\n- ike_cipher_suite_variable\n- ike_diffie_hellman_group\n- ike_diffie_hellman_group_variable\n- ike_integrity_protocol\n- ike_integrity_protocol_variable\n- ike_local_endpoint_id\n- ike_local_endpoint_id_variable\n- ike_preshared_key\n- ike_preshared_key_variable\n- ike_preshared_key_version\n- ike_rekey_interval\n- ike_rekey_interval_variable\n- ike_remote_endpoint_id\n- ike_remote_endpoint_id_variable\n- ike_version\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ipsec_cipher_suite\n- ipsec_cipher_suite_variable\n- ipsec_perfect_forward_secrecy\n- ipsec_perfect_forward_secrecy_variable\n- ipsec_rekey_interval\n- ipsec_rekey_interval_variable\n- ipsec_replay_window\n- ipsec_replay_window_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_mtu\n- ipv4_mtu_variable\n- ipv4_subnet_mask\n- ipv4_subnet_mask_variable\n- ipv4_tcp_mss\n- ipv4_tcp_mss_variable\n- ipv4_tracker\n- ipv6_address\n- ipv6_address_variable\n- ipv6_mtu\n- ipv6_mtu_variable\n- ipv6_tcp_mss\n- ipv6_tcp_mss_variable\n- multiplexing\n- multiplexing_variable\n- shutdown\n- shutdown_variable\n- tunnel_destination_ipv4_address\n- tunnel_destination_ipv4_address_variable\n- tunnel_destination_ipv6_address\n- tunnel_destination_ipv6_address_variable\n- tunnel_mode\n- tunnel_route_via\n- tunnel_route_via_variable\n- tunnel_source_interface\n- tunnel_source_interface_variable\n- tunnel_source_ipv4_address\n- tunnel_source_ipv4_address_variable\n- tunnel_source_ipv6_address\n- tunnel_source_ipv6_address_variable"
                                             },
                                             "ipv4_primary_dns_address": {
                                                 "type": "string",
@@ -123711,12 +123885,24 @@
                                     "title": "Cisco Sse Auth Key",
                                     "description": "Cisco Sse Auth Key (String)"
                                 },
+                                "cisco_sse_auth_key_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Cisco Sse Auth Key Version",
+                                    "description": "Cisco Sse Auth Key Version (Integer)\n- Minimum value: 1"
+                                },
                                 "cisco_sse_auth_secret": {
                                     "type": "string",
                                     "minLength": 1,
                                     "maxLength": 128,
                                     "title": "Cisco Sse Auth Secret",
                                     "description": "Cisco Sse Auth Secret (String)\n- Minimum length: 1\n- Maximum length: 128"
+                                },
+                                "cisco_sse_auth_secret_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Cisco Sse Auth Secret Version",
+                                    "description": "Cisco Sse Auth Secret Version (Integer)\n- Minimum value: 1"
                                 },
                                 "cisco_sse_context_sharing": {
                                     "type": "boolean",
@@ -123734,6 +123920,12 @@
                                     "title": "Umbrella Auth Key V2",
                                     "description": "Umbrella Auth Key V2 (String)"
                                 },
+                                "umbrella_auth_key_v2_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Umbrella Auth Key V2 Version",
+                                    "description": "Umbrella Auth Key V2 Version (Integer)\n- Minimum value: 1"
+                                },
                                 "umbrella_auth_secret_v2": {
                                     "type": "string",
                                     "minLength": 1,
@@ -123741,15 +123933,33 @@
                                     "title": "Umbrella Auth Secret V2",
                                     "description": "Umbrella Auth Secret V2 (String)\n- Minimum length: 1\n- Maximum length: 128"
                                 },
+                                "umbrella_auth_secret_v2_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Umbrella Auth Secret V2 Version",
+                                    "description": "Umbrella Auth Secret V2 Version (Integer)\n- Minimum value: 1"
+                                },
                                 "umbrella_dns_auth_key": {
                                     "type": "string",
                                     "title": "Umbrella DNS Auth Key",
                                     "description": "Umbrella DNS Auth Key (String)"
                                 },
+                                "umbrella_dns_auth_key_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Umbrella DNS Auth Key Version",
+                                    "description": "Umbrella DNS Auth Key Version (Integer)\n- Minimum value: 1"
+                                },
                                 "umbrella_dns_auth_secret": {
                                     "type": "string",
                                     "title": "Umbrella DNS Auth Secret",
                                     "description": "Umbrella DNS Auth Secret (String)"
+                                },
+                                "umbrella_dns_auth_secret_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Umbrella DNS Auth Secret Version",
+                                    "description": "Umbrella DNS Auth Secret Version (Integer)\n- Minimum value: 1"
                                 },
                                 "umbrella_org_id": {
                                     "type": "string",
@@ -123762,10 +123972,22 @@
                                     "title": "Umbrella Sig Auth Key",
                                     "description": "Umbrella Sig Auth Key (String)"
                                 },
+                                "umbrella_sig_auth_key_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Umbrella Sig Auth Key Version",
+                                    "description": "Umbrella Sig Auth Key Version (Integer)\n- Minimum value: 1"
+                                },
                                 "umbrella_sig_auth_secret": {
                                     "type": "string",
                                     "title": "Umbrella Sig Auth Secret",
                                     "description": "Umbrella Sig Auth Secret (String)"
+                                },
+                                "umbrella_sig_auth_secret_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Umbrella Sig Auth Secret Version",
+                                    "description": "Umbrella Sig Auth Secret Version (Integer)\n- Minimum value: 1"
                                 },
                                 "zscaler_organization": {
                                     "type": "string",
@@ -123782,10 +124004,22 @@
                                     "title": "Zscaler Partner Key",
                                     "description": "Zscaler Partner Key (String)"
                                 },
+                                "zscaler_partner_key_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Zscaler Partner Key Version",
+                                    "description": "Zscaler Partner Key Version (Integer)\n- Minimum value: 1"
+                                },
                                 "zscaler_password": {
                                     "type": "string",
                                     "title": "Zscaler Password",
                                     "description": "Zscaler Password (String)"
+                                },
+                                "zscaler_password_version": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "title": "Zscaler Password Version",
+                                    "description": "Zscaler Password Version (Integer)\n- Minimum value: 1"
                                 },
                                 "zscaler_username": {
                                     "type": "string",
@@ -123795,7 +124029,7 @@
                             },
                             "required": [],
                             "title": "Cloud Provider Settings",
-                            "description": "Cloud Provider Settings (Object)\n\nElements:\n- cisco_sse_auth_key\n- cisco_sse_auth_secret\n- cisco_sse_context_sharing\n- cisco_sse_org_id\n- umbrella_auth_key_v2\n- umbrella_auth_secret_v2\n- umbrella_dns_auth_key\n- umbrella_dns_auth_secret\n- umbrella_org_id\n- umbrella_sig_auth_key\n- umbrella_sig_auth_secret\n- zscaler_organization\n- zscaler_partner_base_uri\n- zscaler_partner_key\n- zscaler_password\n- zscaler_username"
+                            "description": "Cloud Provider Settings (Object)\n\nElements:\n- cisco_sse_auth_key\n- cisco_sse_auth_key_version\n- cisco_sse_auth_secret\n- cisco_sse_auth_secret_version\n- cisco_sse_context_sharing\n- cisco_sse_org_id\n- umbrella_auth_key_v2\n- umbrella_auth_key_v2_version\n- umbrella_auth_secret_v2\n- umbrella_auth_secret_v2_version\n- umbrella_dns_auth_key\n- umbrella_dns_auth_key_version\n- umbrella_dns_auth_secret\n- umbrella_dns_auth_secret_version\n- umbrella_org_id\n- umbrella_sig_auth_key\n- umbrella_sig_auth_key_version\n- umbrella_sig_auth_secret\n- umbrella_sig_auth_secret_version\n- zscaler_organization\n- zscaler_partner_base_uri\n- zscaler_partner_key\n- zscaler_partner_key_version\n- zscaler_password\n- zscaler_password_version\n- zscaler_username"
                         },
                         "wan_edge_list": {
                             "type": "object",
