@@ -167687,6 +167687,11 @@
                             "title": "Variables",
                             "description": "Variables (Object)\n- Map (key-value pairs)"
                         },
+                        "variable_schema": {
+                            "type": "object",
+                            "title": "Variable Schema",
+                            "description": "Variable Schema (Object)\n- Map (key-value pairs)"
+                        },
                         "configuration": {
                             "type": "object",
                             "additionalProperties": false,
@@ -242299,7 +242304,7 @@
                     },
                     "required": [],
                     "title": "Global",
-                    "description": "Global (Object)\n\nElements:\n- variables\n- configuration\n- templates"
+                    "description": "Global (Object)\n\nElements:\n- variables\n- variable_schema\n- configuration\n- templates"
                 },
                 "devices": {
                     "type": "array",
@@ -317018,6 +317023,11 @@
                                 "title": "Variables",
                                 "description": "Variables (Object)\n- Map (key-value pairs)"
                             },
+                            "variable_schema": {
+                                "type": "object",
+                                "title": "Variable Schema",
+                                "description": "Variable Schema (Object)\n- Map (key-value pairs)"
+                            },
                             "configuration": {
                                 "type": "object",
                                 "additionalProperties": false,
@@ -391633,7 +391643,7 @@
                         ]
                     },
                     "title": "Device Groups",
-                    "description": "Device Groups (List - Object)\n\nElements:\n- name (required)\n- devices\n- variables\n- configuration\n- templates"
+                    "description": "Device Groups (List - Object)\n\nElements:\n- name (required)\n- devices\n- variables\n- variable_schema\n- configuration\n- templates"
                 },
                 "interface_groups": {
                     "type": "array",
@@ -402100,6 +402110,16 @@
                                 "type": "string",
                                 "title": "Content",
                                 "description": "Content (String)"
+                            },
+                            "variables": {
+                                "type": "object",
+                                "title": "Variables",
+                                "description": "Variables (Object)\n- Map (key-value pairs)"
+                            },
+                            "variable_schema": {
+                                "type": "object",
+                                "title": "Variable Schema",
+                                "description": "Variable Schema (Object)\n- Map (key-value pairs)"
                             },
                             "configuration": {
                                 "type": "object",
@@ -476709,7 +476729,7 @@
                         ]
                     },
                     "title": "Templates",
-                    "description": "Templates (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- stage\n- order\n- content\n- configuration"
+                    "description": "Templates (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- stage\n- order\n- content\n- variables\n- variable_schema\n- configuration"
                 },
                 "template_instances": {
                     "type": "array",
