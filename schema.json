@@ -483108,6 +483108,11 @@
                                         "title": "Access Point",
                                         "description": "Access Point (Object)\n\nElements:\n- configuration\n- manage_hostname"
                                     },
+                                    "planned_access_point": {
+                                        "type": "string",
+                                        "title": "Planned Access Point",
+                                        "description": "Planned Access Point (String)"
+                                    },
                                     "wireless_management": {
                                         "type": "object",
                                         "additionalProperties": false,
@@ -483497,7 +483502,7 @@
                                 ]
                             },
                             "title": "Devices",
-                            "description": "Devices (List - Object)\n\nElements:\n- name (required)\n- fqdn_name\n- device_ip\n- pid\n- serial_number\n- state\n- device_role\n- role_source\n- clean_up_config\n- site (required)\n- type\n- rf_profile\n- access_point\n- wireless_management\n- image_name\n- image_id\n- image_skip\n- interfaces\n- enable_wireless\n- enable_rolling_ap_upgrade\n- ap_reboot_percentage\n- primary_managed_ap_locations\n- secondary_managed_ap_locations\n- managed_ap_locations\n- anchor_managed_ap_locations\n- stack\n- svl\n- port_channels\n- tags\n- rma"
+                            "description": "Devices (List - Object)\n\nElements:\n- name (required)\n- fqdn_name\n- device_ip\n- pid\n- serial_number\n- state\n- device_role\n- role_source\n- clean_up_config\n- site (required)\n- type\n- rf_profile\n- access_point\n- planned_access_point\n- wireless_management\n- image_name\n- image_id\n- image_skip\n- interfaces\n- enable_wireless\n- enable_rolling_ap_upgrade\n- ap_reboot_percentage\n- primary_managed_ap_locations\n- secondary_managed_ap_locations\n- managed_ap_locations\n- anchor_managed_ap_locations\n- stack\n- svl\n- port_channels\n- tags\n- rma"
                         },
                         "discovery": {
                             "type": "array",
