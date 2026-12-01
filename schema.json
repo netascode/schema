@@ -158264,6 +158264,12 @@
                                     "title": "Nxapi Https Port",
                                     "description": "Nxapi Https Port (Integer)\n- Default value: 443"
                                 },
+                                "enable_pvlan": {
+                                    "type": "boolean",
+                                    "default": "false",
+                                    "title": "Enable Pvlan",
+                                    "description": "Enable Pvlan (Boolean)\n- Default value: false"
+                                },
                                 "auth_proto": {
                                     "type": "string",
                                     "enum": [
@@ -158673,7 +158679,7 @@
                                 "spine_bgp_asn"
                             ],
                             "title": "Ebgp",
-                            "description": "Ebgp (Object)\n\nElements:\n- spine_bgp_asn (required)\n- super_spine_bgp_asn\n- bgp_asn_mode\n- leaf_bgp_asn\n- border_bgp_asn\n- leaf_same_bgp_asn\n- bgp_asn_auto_allocation\n- anycast_gateway_mac\n- overlay_mode\n- greenfield_cleanup\n- layer2_vni_range\n- layer3_vni_range\n- layer2_vlan_range\n- layer3_vlan_range\n- enable_l3_vni_no_vlan\n- multisite_site_id\n- vpc\n- ptp\n- snmp_server_host_trap\n- enable_nxapi_http\n- nxapi_http_port\n- enable_nxapi_https\n- nxapi_https_port\n- auth_proto\n- dns_servers\n- ntp_servers\n- syslog_servers\n- netflow\n- bootstrap\n- aaa_freeform\n- banner_freeform\n- leaf_pre_interface_freeform\n- leaf_post_interface_freeform\n- spine_pre_interface_freeform\n- spine_post_interface_freeform\n- tor_pre_interface_freeform\n- tor_post_interface_freeform\n- intra_fabric_link_freeform"
+                            "description": "Ebgp (Object)\n\nElements:\n- spine_bgp_asn (required)\n- super_spine_bgp_asn\n- bgp_asn_mode\n- leaf_bgp_asn\n- border_bgp_asn\n- leaf_same_bgp_asn\n- bgp_asn_auto_allocation\n- anycast_gateway_mac\n- overlay_mode\n- greenfield_cleanup\n- layer2_vni_range\n- layer3_vni_range\n- layer2_vlan_range\n- layer3_vlan_range\n- enable_l3_vni_no_vlan\n- multisite_site_id\n- vpc\n- ptp\n- snmp_server_host_trap\n- enable_nxapi_http\n- nxapi_http_port\n- enable_nxapi_https\n- nxapi_https_port\n- enable_pvlan\n- auth_proto\n- dns_servers\n- ntp_servers\n- syslog_servers\n- netflow\n- bootstrap\n- aaa_freeform\n- banner_freeform\n- leaf_pre_interface_freeform\n- leaf_post_interface_freeform\n- spine_pre_interface_freeform\n- spine_post_interface_freeform\n- tor_pre_interface_freeform\n- tor_post_interface_freeform\n- intra_fabric_link_freeform"
                         },
                         "ibgp": {
                             "type": "object",
@@ -159014,6 +159020,12 @@
                                     "default": 443,
                                     "title": "Nxapi Https Port",
                                     "description": "Nxapi Https Port (Integer)\n- Default value: 443"
+                                },
+                                "enable_pvlan": {
+                                    "type": "boolean",
+                                    "default": "false",
+                                    "title": "Enable Pvlan",
+                                    "description": "Enable Pvlan (Boolean)\n- Default value: false"
                                 },
                                 "spanning_tree": {
                                     "type": "object",
@@ -159588,7 +159600,7 @@
                                 "bgp_asn"
                             ],
                             "title": "Ibgp",
-                            "description": "Ibgp (Object)\n\nElements:\n- bgp_asn (required)\n- route_reflectors\n- anycast_gateway_mac\n- overlay_mode\n- greenfield_cleanup\n- layer2_vni_range\n- layer3_vni_range\n- layer2_vlan_range\n- layer3_vlan_range\n- enable_l3_vni_no_vlan\n- multisite_site_id\n- vpc\n- ptp\n- snmp_server_host_trap\n- enable_nxapi_http\n- nxapi_http_port\n- enable_nxapi_https\n- nxapi_https_port\n- spanning_tree\n- auth_proto\n- dns_servers\n- ntp_servers\n- syslog_servers\n- netflow\n- bootstrap\n- tcam_allocation\n- spine_ibgp_peer_template_freeform\n- leaf_ibgp_peer_template_freeform\n- aaa_freeform\n- banner_freeform\n- leaf_pre_interface_freeform\n- leaf_post_interface_freeform\n- spine_pre_interface_freeform\n- spine_post_interface_freeform\n- tor_pre_interface_freeform\n- tor_post_interface_freeform\n- intra_fabric_link_freeform\n- mpls_handoff\n- heartbeat_interval\n- enable_ngoam"
+                            "description": "Ibgp (Object)\n\nElements:\n- bgp_asn (required)\n- route_reflectors\n- anycast_gateway_mac\n- overlay_mode\n- greenfield_cleanup\n- layer2_vni_range\n- layer3_vni_range\n- layer2_vlan_range\n- layer3_vlan_range\n- enable_l3_vni_no_vlan\n- multisite_site_id\n- vpc\n- ptp\n- snmp_server_host_trap\n- enable_nxapi_http\n- nxapi_http_port\n- enable_nxapi_https\n- nxapi_https_port\n- enable_pvlan\n- spanning_tree\n- auth_proto\n- dns_servers\n- ntp_servers\n- syslog_servers\n- netflow\n- bootstrap\n- tcam_allocation\n- spine_ibgp_peer_template_freeform\n- leaf_ibgp_peer_template_freeform\n- aaa_freeform\n- banner_freeform\n- leaf_pre_interface_freeform\n- leaf_post_interface_freeform\n- spine_pre_interface_freeform\n- spine_post_interface_freeform\n- tor_pre_interface_freeform\n- tor_post_interface_freeform\n- intra_fabric_link_freeform\n- mpls_handoff\n- heartbeat_interval\n- enable_ngoam"
                         },
                         "external": {
                             "type": "object",
@@ -163045,6 +163057,21 @@
                                         "title": "Vlan ID",
                                         "description": "Vlan ID (Integer)\n- Minimum value: 1\n- Maximum value: 4094"
                                     },
+                                    "pvlan_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "primary",
+                                            "isolated",
+                                            "community"
+                                        ],
+                                        "title": "Pvlan Type",
+                                        "description": "Pvlan Type (String)\n- Allowed values: primary, isolated, community"
+                                    },
+                                    "pvlan_primary": {
+                                        "type": "string",
+                                        "title": "Pvlan Primary",
+                                        "description": "Pvlan Primary (String)"
+                                    },
                                     "vlan_name": {
                                         "type": "string",
                                         "title": "Vlan Name",
@@ -163235,7 +163262,7 @@
                                 ]
                             },
                             "title": "Networks",
-                            "description": "Networks (List - Object)\n\nElements:\n- name (required)\n- is_l2_only\n- vrf_name\n- net_id\n- vlan_id\n- vlan_name\n- int_desc\n- gw_ip_address\n- gw_ipv6_address\n- ipv4_acl_in\n- secondary_ip_addresses\n- mtu_l3intf\n- l3gw_on_border\n- route_tag\n- multicast_group_address\n- arp_suppress\n- route_target_both\n- dhcp_loopback_id\n- dhcp_servers\n- netflow_enable\n- vlan_netflow_monitor\n- trm_enable\n- xconnect\n- network_attach_group\n- switch_attach_overrides"
+                            "description": "Networks (List - Object)\n\nElements:\n- name (required)\n- is_l2_only\n- vrf_name\n- net_id\n- vlan_id\n- pvlan_type\n- pvlan_primary\n- vlan_name\n- int_desc\n- gw_ip_address\n- gw_ipv6_address\n- ipv4_acl_in\n- secondary_ip_addresses\n- mtu_l3intf\n- l3gw_on_border\n- route_tag\n- multicast_group_address\n- arp_suppress\n- route_target_both\n- dhcp_loopback_id\n- dhcp_servers\n- netflow_enable\n- vlan_netflow_monitor\n- trm_enable\n- xconnect\n- network_attach_group\n- switch_attach_overrides"
                         },
                         "vrf_attach_groups": {
                             "type": "array",
