@@ -478961,10 +478961,20 @@
                                             "title": "Name",
                                             "description": "Name (String)"
                                         },
+                                        "description": {
+                                            "type": "string",
+                                            "title": "Description",
+                                            "description": "Description (String)"
+                                        },
                                         "vni": {
                                             "type": "integer",
                                             "title": "Vni",
                                             "description": "Vni (Integer)"
+                                        },
+                                        "vrf": {
+                                            "type": "string",
+                                            "title": "VRF",
+                                            "description": "VRF (String)"
                                         },
                                         "svi": {
                                             "type": "object",
@@ -479048,7 +479058,7 @@
                                     ]
                                 },
                                 "title": "Vnis",
-                                "description": "Vnis (List - Object)\n\nElements:\n- name (required)\n- vni\n- svi\n- members"
+                                "description": "Vnis (List - Object)\n\nElements:\n- name (required)\n- description\n- vni\n- vrf\n- svi\n- members"
                             }
                         },
                         "required": [
