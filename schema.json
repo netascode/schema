@@ -6020,6 +6020,89 @@
                                                 },
                                                 "title": "Fault Severity Policies",
                                                 "description": "Fault Severity Policies (List - Object)\n\nElements:\n- class (required)\n- faults"
+                                            },
+                                            "syslog_message_policy": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "description": {
+                                                        "type": "string",
+                                                        "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                        "title": "Description",
+                                                        "description": "Description (String)"
+                                                    },
+                                                    "legacy_message_handling": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "drop",
+                                                            "forward",
+                                                            "event_record"
+                                                        ],
+                                                        "title": "Legacy Message Handling",
+                                                        "description": "Legacy Message Handling (String)\n- Allowed values: drop, forward, event_record"
+                                                    },
+                                                    "facility_filters": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "facility": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auth",
+                                                                        "authpriv",
+                                                                        "cron",
+                                                                        "daemon",
+                                                                        "default",
+                                                                        "ftp",
+                                                                        "kern",
+                                                                        "lpr",
+                                                                        "mail",
+                                                                        "news",
+                                                                        "syslog",
+                                                                        "user",
+                                                                        "uucp",
+                                                                        "local0",
+                                                                        "local1",
+                                                                        "local2",
+                                                                        "local3",
+                                                                        "local4",
+                                                                        "local5",
+                                                                        "local6",
+                                                                        "local7"
+                                                                    ],
+                                                                    "title": "Facility",
+                                                                    "description": "Facility (String)\n- Allowed values: auth, authpriv, cron, daemon, default, ftp, kern, lpr, mail, news, syslog, user, uucp, local0, local1, local2, local3, local4, local5, local6, local7"
+                                                                },
+                                                                "minimum_severity": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "emergencies",
+                                                                        "alerts",
+                                                                        "critical",
+                                                                        "errors",
+                                                                        "warnings",
+                                                                        "notifications",
+                                                                        "information",
+                                                                        "debugging"
+                                                                    ],
+                                                                    "title": "Minimum Severity",
+                                                                    "description": "Minimum Severity (String)\n- Allowed values: emergencies, alerts, critical, errors, warnings, notifications, information, debugging"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "facility",
+                                                                "minimum_severity"
+                                                            ]
+                                                        },
+                                                        "title": "Facility Filters",
+                                                        "description": "Facility Filters (List - Object)\n\nElements:\n- facility (required)\n- minimum_severity (required)"
+                                                    }
+                                                },
+                                                "required": [],
+                                                "title": "Syslog Message Policy",
+                                                "description": "Syslog Message Policy (Object)\n\nElements:\n- description\n- legacy_message_handling\n- facility_filters"
                                             }
                                         },
                                         "required": [
@@ -6027,7 +6110,7 @@
                                         ]
                                     },
                                     "title": "Policies",
-                                    "description": "Policies (List - Object)\n\nElements:\n- name (required)\n- description\n- snmp_traps\n- syslogs\n- tacacs\n- fault_severity_policies"
+                                    "description": "Policies (List - Object)\n\nElements:\n- name (required)\n- description\n- snmp_traps\n- syslogs\n- tacacs\n- fault_severity_policies\n- syslog_message_policy"
                                 }
                             },
                             "required": [],
