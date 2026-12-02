@@ -30686,6 +30686,11 @@
                                                                                 "default": "false",
                                                                                 "title": "Primary",
                                                                                 "description": "Primary (Boolean)\n- Default value: false"
+                                                                            },
+                                                                            "ip_dataplane_learning": {
+                                                                                "type": "boolean",
+                                                                                "title": "IP Dataplane Learning",
+                                                                                "description": "IP Dataplane Learning (Boolean)"
                                                                             }
                                                                         },
                                                                         "required": [
@@ -30693,7 +30698,7 @@
                                                                         ]
                                                                     },
                                                                     "title": "Subnets",
-                                                                    "description": "Subnets (List - Object)\n\nElements:\n- ip (required)\n- scope\n- shared\n- no_default_gateway\n- primary"
+                                                                    "description": "Subnets (List - Object)\n\nElements:\n- ip (required)\n- scope\n- shared\n- no_default_gateway\n- primary\n- ip_dataplane_learning"
                                                                 },
                                                                 "contracts": {
                                                                     "type": "object",
@@ -31108,6 +31113,11 @@
                                                                                             "default": "false",
                                                                                             "title": "Primary",
                                                                                             "description": "Primary (Boolean)\n- Default value: false"
+                                                                                        },
+                                                                                        "ip_dataplane_learning": {
+                                                                                            "type": "boolean",
+                                                                                            "title": "IP Dataplane Learning",
+                                                                                            "description": "IP Dataplane Learning (Boolean)"
                                                                                         }
                                                                                     },
                                                                                     "required": [
@@ -31115,7 +31125,7 @@
                                                                                     ]
                                                                                 },
                                                                                 "title": "Subnets",
-                                                                                "description": "Subnets (List - Object)\n\nElements:\n- ip (required)\n- description\n- scope\n- shared\n- no_default_gateway\n- primary"
+                                                                                "description": "Subnets (List - Object)\n\nElements:\n- ip (required)\n- description\n- scope\n- shared\n- no_default_gateway\n- primary\n- ip_dataplane_learning"
                                                                             },
                                                                             "selectors": {
                                                                                 "type": "array",
@@ -31609,6 +31619,11 @@
                                                                     "default": "false",
                                                                     "title": "Primary",
                                                                     "description": "Primary (Boolean)\n- Default value: false"
+                                                                },
+                                                                "ip_dataplane_learning": {
+                                                                    "type": "boolean",
+                                                                    "title": "IP Dataplane Learning",
+                                                                    "description": "IP Dataplane Learning (Boolean)"
                                                                 }
                                                             },
                                                             "required": [
@@ -31616,7 +31631,7 @@
                                                             ]
                                                         },
                                                         "title": "Subnets",
-                                                        "description": "Subnets (List - Object)\n\nElements:\n- ip (required)\n- scope\n- shared\n- no_default_gateway\n- querier\n- primary"
+                                                        "description": "Subnets (List - Object)\n\nElements:\n- ip (required)\n- scope\n- shared\n- no_default_gateway\n- querier\n- primary\n- ip_dataplane_learning"
                                                     },
                                                     "sites": {
                                                         "type": "array",
@@ -31679,6 +31694,11 @@
                                                                                 "default": "false",
                                                                                 "title": "Primary",
                                                                                 "description": "Primary (Boolean)\n- Default value: false"
+                                                                            },
+                                                                            "ip_dataplane_learning": {
+                                                                                "type": "boolean",
+                                                                                "title": "IP Dataplane Learning",
+                                                                                "description": "IP Dataplane Learning (Boolean)"
                                                                             }
                                                                         },
                                                                         "required": [
@@ -31686,7 +31706,7 @@
                                                                         ]
                                                                     },
                                                                     "title": "Subnets",
-                                                                    "description": "Subnets (List - Object)\n\nElements:\n- ip (required)\n- scope\n- shared\n- no_default_gateway\n- querier\n- primary"
+                                                                    "description": "Subnets (List - Object)\n\nElements:\n- ip (required)\n- scope\n- shared\n- no_default_gateway\n- querier\n- primary\n- ip_dataplane_learning"
                                                                 },
                                                                 "l3outs": {
                                                                     "type": "array",
@@ -483897,7 +483917,8 @@
                                                             "EDGE_NODE",
                                                             "WIRELESS_CONTROLLER_NODE",
                                                             "EMBEDDED_WIRELESS_CONTROLLER_NODE",
-                                                            "EXTENDED_NODE"
+                                                            "EXTENDED_NODE",
+                                                            "POLICY_EXTENDED_NODE"
                                                         ]
                                                     },
                                                     "title": "Fabric Roles",
