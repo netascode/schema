@@ -186603,6 +186603,20 @@
                                                             "title": "Mask",
                                                             "description": "Mask (String, String)"
                                                         },
+                                                        "eq": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Eq",
+                                                            "description": "Eq (Integer, String)"
+                                                        },
                                                         "ge": {
                                                             "anyOf": [
                                                                 {
@@ -186637,7 +186651,7 @@
                                                     ]
                                                 },
                                                 "title": "Entries",
-                                                "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- ge\n- le"
+                                                "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- eq\n- ge\n- le"
                                             }
                                         },
                                         "required": [
@@ -186734,6 +186748,20 @@
                                                             "title": "Mask",
                                                             "description": "Mask (Integer, String)"
                                                         },
+                                                        "eq": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 128
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Eq",
+                                                            "description": "Eq (Integer, String)"
+                                                        },
                                                         "ge": {
                                                             "anyOf": [
                                                                 {
@@ -186768,7 +186796,7 @@
                                                     ]
                                                 },
                                                 "title": "Entries",
-                                                "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- ge\n- le"
+                                                "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- eq\n- ge\n- le"
                                             }
                                         },
                                         "required": [
@@ -261252,6 +261280,20 @@
                                                                 "title": "Mask",
                                                                 "description": "Mask (String, String)"
                                                             },
+                                                            "eq": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "maximum": 32
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Eq",
+                                                                "description": "Eq (Integer, String)"
+                                                            },
                                                             "ge": {
                                                                 "anyOf": [
                                                                     {
@@ -261286,7 +261328,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- ge\n- le"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- eq\n- ge\n- le"
                                                 }
                                             },
                                             "required": [
@@ -261383,6 +261425,20 @@
                                                                 "title": "Mask",
                                                                 "description": "Mask (Integer, String)"
                                                             },
+                                                            "eq": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "maximum": 128
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Eq",
+                                                                "description": "Eq (Integer, String)"
+                                                            },
                                                             "ge": {
                                                                 "anyOf": [
                                                                     {
@@ -261417,7 +261473,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- ge\n- le"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- eq\n- ge\n- le"
                                                 }
                                             },
                                             "required": [
@@ -335939,6 +335995,20 @@
                                                                 "title": "Mask",
                                                                 "description": "Mask (String, String)"
                                                             },
+                                                            "eq": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "maximum": 32
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Eq",
+                                                                "description": "Eq (Integer, String)"
+                                                            },
                                                             "ge": {
                                                                 "anyOf": [
                                                                     {
@@ -335973,7 +336043,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- ge\n- le"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- eq\n- ge\n- le"
                                                 }
                                             },
                                             "required": [
@@ -336070,6 +336140,20 @@
                                                                 "title": "Mask",
                                                                 "description": "Mask (Integer, String)"
                                                             },
+                                                            "eq": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "maximum": 128
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Eq",
+                                                                "description": "Eq (Integer, String)"
+                                                            },
                                                             "ge": {
                                                                 "anyOf": [
                                                                     {
@@ -336104,7 +336188,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- ge\n- le"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- eq\n- ge\n- le"
                                                 }
                                             },
                                             "required": [
@@ -421032,6 +421116,20 @@
                                                                 "title": "Mask",
                                                                 "description": "Mask (String, String)"
                                                             },
+                                                            "eq": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "maximum": 32
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Eq",
+                                                                "description": "Eq (Integer, String)"
+                                                            },
                                                             "ge": {
                                                                 "anyOf": [
                                                                     {
@@ -421066,7 +421164,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- ge\n- le"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- eq\n- ge\n- le"
                                                 }
                                             },
                                             "required": [
@@ -421163,6 +421261,20 @@
                                                                 "title": "Mask",
                                                                 "description": "Mask (Integer, String)"
                                                             },
+                                                            "eq": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "maximum": 128
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Eq",
+                                                                "description": "Eq (Integer, String)"
+                                                            },
                                                             "ge": {
                                                                 "anyOf": [
                                                                     {
@@ -421197,7 +421309,7 @@
                                                         ]
                                                     },
                                                     "title": "Entries",
-                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- ge\n- le"
+                                                    "description": "Entries (List - Object)\n\nElements:\n- seq (required)\n- action\n- prefix\n- mask\n- eq\n- ge\n- le"
                                                 }
                                             },
                                             "required": [
