@@ -69860,6 +69860,1105 @@
                             "title": "Ethernet Interface Templates",
                             "description": "Ethernet Interface Templates (List - Object)\n\nElements:\n- name (required)\n- description (required)\n- device_types\n- adaptive_qos\n- adaptive_qos_period\n- adaptive_qos_period_variable\n- adaptive_qos_shaping_rate_downstream\n- adaptive_qos_shaping_rate_upstream\n- arp_timeout\n- arp_timeout_variable\n- autonegotiate\n- autonegotiate_variable\n- bandwidth_auto_detect\n- bandwidth_auto_detect_variable\n- bandwidth_downstream\n- bandwidth_downstream_variable\n- bandwidth_upstream\n- bandwidth_upstream_variable\n- block_non_source_ip\n- block_non_source_ip_variable\n- dhcp_distance\n- dhcp_distance_variable\n- duplex\n- duplex_variable\n- enable_sgt\n- gre_tunnel_source_ip\n- gre_tunnel_source_ip_variable\n- gre_tunnel_xconnect\n- gre_tunnel_xconnect_variable\n- icmp_redirect_disable\n- icmp_redirect_disable_variable\n- interface_description\n- interface_description_variable\n- interface_name\n- interface_name_variable\n- ip_directed_broadcast\n- ip_directed_broadcast_variable\n- ip_mtu\n- ip_mtu_variable\n- iperf_server\n- iperf_server_variable\n- ipv4_egress_access_list\n- ipv4_egress_access_list_variable\n- ipv4_ingress_access_list\n- ipv4_ingress_access_list_variable\n- ipv4_address\n- ipv4_address_variable\n- ipv4_address_dhcp\n- ipv4_dhcp_helpers\n- ipv4_dhcp_helpers_variable\n- ipv4_nat\n- ipv4_nat_inside_source_loopback_interface\n- ipv4_nat_inside_source_loopback_interface_variable\n- ipv4_nat_overload\n- ipv4_nat_overload_variable\n- ipv4_nat_pool_prefix_length\n- ipv4_nat_pool_prefix_length_variable\n- ipv4_nat_pool_range_end\n- ipv4_nat_pool_range_end_variable\n- ipv4_nat_pool_range_start\n- ipv4_nat_pool_range_start_variable\n- ipv4_nat_tcp_timeout\n- ipv4_nat_tcp_timeout_variable\n- ipv4_nat_type\n- ipv4_nat_type_variable\n- ipv4_nat_udp_timeout\n- ipv4_nat_udp_timeout_variable\n- ipv4_port_forwarding_rules\n- ipv4_secondary_addresses\n- ipv4_static_nat_rules\n- ipv4_vrrp_groups\n- ipv6_egress_access_list\n- ipv6_egress_access_list_variable\n- ipv6_ingress_access_list\n- ipv6_ingress_access_list_variable\n- ipv6_address\n- ipv6_address_variable\n- ipv6_dhcp_helpers\n- ipv6_nat\n- ipv6_nat_type\n- ipv6_port_forwarding_rules\n- ipv6_secondary_addresses\n- ipv6_static_nat_rules\n- ipv6_vrrp_groups\n- load_interval\n- load_interval_variable\n- mac_address\n- mac_address_variable\n- media_type\n- media_type_variable\n- mtu\n- mtu_variable\n- rewrite_rule\n- rewrite_rule_variable\n- shaping_rate\n- shaping_rate_variable\n- shutdown\n- shutdown_variable\n- static_arps\n- static_sgt\n- static_sgt_variable\n- sgt_enforcement\n- sgt_enforcement_tag\n- sgt_enforcement_tag_variable\n- sgt_propagation\n- sgt_trusted\n- speed\n- speed_variable\n- tcp_mss\n- tcp_mss_variable\n- tloc_extension\n- tloc_extension_variable\n- tracker\n- tracker_variable\n- tunnel_interface\n- qos_map\n- qos_map_variable\n- vpn_qos_map\n- vpn_qos_map_variable"
                         },
+                        "ethernet_pppoe_interface_templates": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "pattern": "^[^<>!&\" ]{1,128}$",
+                                        "title": "Name",
+                                        "description": "Name (String)"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "title": "Description",
+                                        "description": "Description (String)"
+                                    },
+                                    "device_types": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "ASR-1001-HX",
+                                                "ASR-1001-X",
+                                                "ASR-1002-HX",
+                                                "ASR-1002-X",
+                                                "ASR-1006-X",
+                                                "C1101-4P",
+                                                "C1101-4PLTEP",
+                                                "C1101-4PLTEPW",
+                                                "C1109-2PLTEGB",
+                                                "C1109-2PLTEUS",
+                                                "C1109-2PLTEVZ",
+                                                "C1109-4PLTE2P",
+                                                "C1109-4PLTE2PW",
+                                                "C1111-4P",
+                                                "C1111-4PLTEEA",
+                                                "C1111-4PLTELA",
+                                                "C1111-4PW",
+                                                "C1111-8P",
+                                                "C1111-8PLTEEA",
+                                                "C1111-8PLTEEAW",
+                                                "C1111-8PLTELA",
+                                                "C1111-8PLTELAW",
+                                                "C1111-8PW",
+                                                "C1111X-8P",
+                                                "C1112-8P",
+                                                "C1112-8PLTEEA",
+                                                "C1112-8PLTEEAWE",
+                                                "C1112-8PWE",
+                                                "C1113-8P",
+                                                "C1113-8PLTEEA",
+                                                "C1113-8PLTEEAW",
+                                                "C1113-8PLTELA",
+                                                "C1113-8PLTELAWZ",
+                                                "C1113-8PLTEW",
+                                                "C1113-8PM",
+                                                "C1113-8PMLTEEA",
+                                                "C1113-8PMWE",
+                                                "C1113-8PW",
+                                                "C1116-4P",
+                                                "C1116-4PLTEEA",
+                                                "C1116-4PLTEEAWE",
+                                                "C1116-4PWE",
+                                                "C1117-4P",
+                                                "C1117-4PLTEEA",
+                                                "C1117-4PLTEEAW",
+                                                "C1117-4PLTELA",
+                                                "C1117-4PLTELAWZ",
+                                                "C1117-4PM",
+                                                "C1117-4PMLTEEA",
+                                                "C1117-4PMLTEEAWE",
+                                                "C1117-4PMWE",
+                                                "C1117-4PW",
+                                                "C1118-8P",
+                                                "C1121-4P",
+                                                "C1121-4PLTEP",
+                                                "C1121-8P",
+                                                "C1121-8PLTEP",
+                                                "C1121-8PLTEPW",
+                                                "C1121X-8P",
+                                                "C1121X-8PLTEP",
+                                                "C1121X-8PLTEPW",
+                                                "C1126-8PLTEP",
+                                                "C1126X-8PLTEP",
+                                                "C1127-8PLTEP",
+                                                "C1127-8PMLTEP",
+                                                "C1127X-8PLTEP",
+                                                "C1127X-8PMLTEP",
+                                                "C1128-8PLTEP",
+                                                "C1131-8PLTEPW",
+                                                "C1131-8PW",
+                                                "C1131X-8PLTEPW",
+                                                "C1131X-8PW",
+                                                "C1161-8P",
+                                                "C1161-8PLTEP",
+                                                "C1161X-8P",
+                                                "C1161X-8PLTEP",
+                                                "C8000V",
+                                                "C8200-1N-4T",
+                                                "C8200L-1N-4T",
+                                                "C8300-1N1S-4T2X",
+                                                "C8300-1N1S-6T",
+                                                "C8300-2N2S-4T2X",
+                                                "C8300-2N2S-6T",
+                                                "C8500-12X",
+                                                "C8500-12X4QC",
+                                                "C8500-20X6C",
+                                                "C8500L-8S4X",
+                                                "IR-1101",
+                                                "IR-1821",
+                                                "IR-1831",
+                                                "IR-1833",
+                                                "IR-1835",
+                                                "IR-8140H",
+                                                "IR-8140H-P",
+                                                "IR-8340",
+                                                "ISR-4221",
+                                                "ISR-4221X",
+                                                "ISR-4321",
+                                                "ISR-4331",
+                                                "ISR-4351",
+                                                "ISR-4431",
+                                                "ISR-4451-X",
+                                                "ISR-4461",
+                                                "ISR1100-4G-XE",
+                                                "ISR1100-4GLTEGB-XE",
+                                                "ISR1100-4GLTENA-XE",
+                                                "ISR1100-6G-XE",
+                                                "ISR1100X-4G-XE",
+                                                "ISR1100X-6G-XE"
+                                            ]
+                                        },
+                                        "title": "Device Types",
+                                        "description": "Device Types (List - String)"
+                                    },
+                                    "access_lists": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "direction": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "in",
+                                                        "out"
+                                                    ],
+                                                    "title": "Direction",
+                                                    "description": "Direction (String)\n- Allowed values: in, out"
+                                                },
+                                                "acl_name": {
+                                                    "type": "string",
+                                                    "title": "ACL Name",
+                                                    "description": "ACL Name (String)"
+                                                },
+                                                "acl_name_variable": {
+                                                    "type": "string",
+                                                    "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                    "title": "ACL Name Variable",
+                                                    "description": "ACL Name Variable (String)"
+                                                }
+                                            },
+                                            "required": [
+                                                "direction"
+                                            ]
+                                        },
+                                        "title": "Access Lists",
+                                        "description": "Access Lists (List - Object)\n\nElements:\n- direction (required)\n- acl_name\n- acl_name_variable"
+                                    },
+                                    "bandwidth_downstream": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 2147483647,
+                                        "title": "Bandwidth Downstream",
+                                        "description": "Bandwidth Downstream (Integer)\n- Minimum value: 1\n- Maximum value: 2147483647"
+                                    },
+                                    "bandwidth_downstream_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Bandwidth Downstream Variable",
+                                        "description": "Bandwidth Downstream Variable (String)"
+                                    },
+                                    "bandwidth_upstream": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 2147483647,
+                                        "title": "Bandwidth Upstream",
+                                        "description": "Bandwidth Upstream (Integer)\n- Minimum value: 1\n- Maximum value: 2147483647"
+                                    },
+                                    "bandwidth_upstream_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Bandwidth Upstream Variable",
+                                        "description": "Bandwidth Upstream Variable (String)"
+                                    },
+                                    "chap_hostname": {
+                                        "type": "string",
+                                        "title": "CHAP Hostname",
+                                        "description": "CHAP Hostname (String)"
+                                    },
+                                    "chap_hostname_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "CHAP Hostname Variable",
+                                        "description": "CHAP Hostname Variable (String)"
+                                    },
+                                    "chap_ppp_auth_password": {
+                                        "type": "string",
+                                        "title": "CHAP Ppp Auth Password",
+                                        "description": "CHAP Ppp Auth Password (String)"
+                                    },
+                                    "chap_ppp_auth_password_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "CHAP Ppp Auth Password Variable",
+                                        "description": "CHAP Ppp Auth Password Variable (String)"
+                                    },
+                                    "dialer_ip_mtu": {
+                                        "type": "integer",
+                                        "minimum": 576,
+                                        "maximum": 2000,
+                                        "title": "Dialer IP MTU",
+                                        "description": "Dialer IP MTU (Integer)\n- Minimum value: 576\n- Maximum value: 2000"
+                                    },
+                                    "dialer_ip_mtu_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Dialer IP MTU Variable",
+                                        "description": "Dialer IP MTU Variable (String)"
+                                    },
+                                    "dialer_pool_number": {
+                                        "type": "integer",
+                                        "minimum": 100,
+                                        "maximum": 255,
+                                        "title": "Dialer Pool Number",
+                                        "description": "Dialer Pool Number (Integer)\n- Minimum value: 100\n- Maximum value: 255"
+                                    },
+                                    "dialer_pool_number_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Dialer Pool Number Variable",
+                                        "description": "Dialer Pool Number Variable (String)"
+                                    },
+                                    "dialer_tcp_mss": {
+                                        "type": "integer",
+                                        "minimum": 552,
+                                        "maximum": 1960,
+                                        "title": "Dialer Tcp Mss",
+                                        "description": "Dialer Tcp Mss (Integer)\n- Minimum value: 552\n- Maximum value: 1960"
+                                    },
+                                    "dialer_tcp_mss_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Dialer Tcp Mss Variable",
+                                        "description": "Dialer Tcp Mss Variable (String)"
+                                    },
+                                    "encap": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 4094,
+                                        "title": "Encap",
+                                        "description": "Encap (Integer)\n- Minimum value: 1\n- Maximum value: 4094"
+                                    },
+                                    "encap_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Encap Variable",
+                                        "description": "Encap Variable (String)"
+                                    },
+                                    "ethernet_interface_name": {
+                                        "type": "string",
+                                        "title": "Ethernet Interface Name",
+                                        "description": "Ethernet Interface Name (String)"
+                                    },
+                                    "ethernet_interface_name_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Ethernet Interface Name Variable",
+                                        "description": "Ethernet Interface Name Variable (String)"
+                                    },
+                                    "interface_description": {
+                                        "type": "string",
+                                        "title": "Interface Description",
+                                        "description": "Interface Description (String)"
+                                    },
+                                    "interface_description_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Interface Description Variable",
+                                        "description": "Interface Description Variable (String)"
+                                    },
+                                    "ip_directed_broadcast": {
+                                        "type": "boolean",
+                                        "title": "IP Directed Broadcast",
+                                        "description": "IP Directed Broadcast (Boolean)"
+                                    },
+                                    "ip_directed_broadcast_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "IP Directed Broadcast Variable",
+                                        "description": "IP Directed Broadcast Variable (String)"
+                                    },
+                                    "nat": {
+                                        "type": "boolean",
+                                        "title": "Nat",
+                                        "description": "Nat (Boolean)"
+                                    },
+                                    "nat_tcp_timeout": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 8947,
+                                        "title": "Nat Tcp Timeout",
+                                        "description": "Nat Tcp Timeout (Integer)\n- Minimum value: 1\n- Maximum value: 8947"
+                                    },
+                                    "nat_tcp_timeout_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Nat Tcp Timeout Variable",
+                                        "description": "Nat Tcp Timeout Variable (String)"
+                                    },
+                                    "nat_udp_timeout": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 8947,
+                                        "title": "Nat Udp Timeout",
+                                        "description": "Nat Udp Timeout (Integer)\n- Minimum value: 1\n- Maximum value: 8947"
+                                    },
+                                    "nat_udp_timeout_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Nat Udp Timeout Variable",
+                                        "description": "Nat Udp Timeout Variable (String)"
+                                    },
+                                    "pap_ppp_auth_password": {
+                                        "type": "string",
+                                        "title": "PAP Ppp Auth Password",
+                                        "description": "PAP Ppp Auth Password (String)"
+                                    },
+                                    "pap_ppp_auth_password_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "PAP Ppp Auth Password Variable",
+                                        "description": "PAP Ppp Auth Password Variable (String)"
+                                    },
+                                    "pap_username": {
+                                        "type": "string",
+                                        "title": "PAP Username",
+                                        "description": "PAP Username (String)"
+                                    },
+                                    "pap_username_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "PAP Username Variable",
+                                        "description": "PAP Username Variable (String)"
+                                    },
+                                    "policers": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "direction": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "in",
+                                                        "out"
+                                                    ],
+                                                    "title": "Direction",
+                                                    "description": "Direction (String)\n- Allowed values: in, out"
+                                                },
+                                                "policer_name": {
+                                                    "type": "string",
+                                                    "title": "Policer Name",
+                                                    "description": "Policer Name (String)"
+                                                }
+                                            },
+                                            "required": [
+                                                "direction",
+                                                "policer_name"
+                                            ]
+                                        },
+                                        "title": "Policers",
+                                        "description": "Policers (List - Object)\n\nElements:\n- direction (required)\n- policer_name (required)"
+                                    },
+                                    "ppp_authentication_protocol": {
+                                        "type": "string",
+                                        "enum": [
+                                            "chap",
+                                            "pap",
+                                            "chap_and_pap"
+                                        ],
+                                        "title": "Ppp Authentication Protocol",
+                                        "description": "Ppp Authentication Protocol (String)\n- Allowed values: chap, pap, chap_and_pap"
+                                    },
+                                    "ppp_authentication_protocol_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Ppp Authentication Protocol Variable",
+                                        "description": "Ppp Authentication Protocol Variable (String)"
+                                    },
+                                    "ppp_authentication_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "unidirectional",
+                                            "bidirectional"
+                                        ],
+                                        "title": "Ppp Authentication Type",
+                                        "description": "Ppp Authentication Type (String)\n- Allowed values: unidirectional, bidirectional"
+                                    },
+                                    "ppp_maximum_payload": {
+                                        "type": "integer",
+                                        "minimum": 64,
+                                        "maximum": 1792,
+                                        "title": "Ppp Maximum Payload",
+                                        "description": "Ppp Maximum Payload (Integer)\n- Minimum value: 64\n- Maximum value: 1792"
+                                    },
+                                    "ppp_maximum_payload_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Ppp Maximum Payload Variable",
+                                        "description": "Ppp Maximum Payload Variable (String)"
+                                    },
+                                    "qos_adaptive_period": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 720,
+                                        "title": "QoS Adaptive Period",
+                                        "description": "QoS Adaptive Period (Integer)\n- Minimum value: 1\n- Maximum value: 720"
+                                    },
+                                    "qos_adaptive_period_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "QoS Adaptive Period Variable",
+                                        "description": "QoS Adaptive Period Variable (String)"
+                                    },
+                                    "qos_adaptive_shaping_rate_downstream": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "default": {
+                                                "type": "integer",
+                                                "minimum": 8,
+                                                "maximum": 100000000,
+                                                "title": "Default",
+                                                "description": "Default (Integer)\n- Minimum value: 8\n- Maximum value: 100000000"
+                                            },
+                                            "default_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Default Variable",
+                                                "description": "Default Variable (String)"
+                                            },
+                                            "maximum": {
+                                                "type": "integer",
+                                                "minimum": 8,
+                                                "maximum": 100000000,
+                                                "title": "Maximum",
+                                                "description": "Maximum (Integer)\n- Minimum value: 8\n- Maximum value: 100000000"
+                                            },
+                                            "maximum_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Maximum Variable",
+                                                "description": "Maximum Variable (String)"
+                                            },
+                                            "minimum": {
+                                                "type": "integer",
+                                                "minimum": 8,
+                                                "maximum": 100000000,
+                                                "title": "Minimum",
+                                                "description": "Minimum (Integer)\n- Minimum value: 8\n- Maximum value: 100000000"
+                                            },
+                                            "minimum_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Minimum Variable",
+                                                "description": "Minimum Variable (String)"
+                                            }
+                                        },
+                                        "required": [],
+                                        "title": "QoS Adaptive Shaping Rate Downstream",
+                                        "description": "QoS Adaptive Shaping Rate Downstream (Object)\n\nElements:\n- default\n- default_variable\n- maximum\n- maximum_variable\n- minimum\n- minimum_variable"
+                                    },
+                                    "qos_adaptive_shaping_rate_upstream": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "default": {
+                                                "type": "integer",
+                                                "minimum": 8,
+                                                "maximum": 100000000,
+                                                "title": "Default",
+                                                "description": "Default (Integer)\n- Minimum value: 8\n- Maximum value: 100000000"
+                                            },
+                                            "default_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Default Variable",
+                                                "description": "Default Variable (String)"
+                                            },
+                                            "maximum": {
+                                                "type": "integer",
+                                                "minimum": 8,
+                                                "maximum": 100000000,
+                                                "title": "Maximum",
+                                                "description": "Maximum (Integer)\n- Minimum value: 8\n- Maximum value: 100000000"
+                                            },
+                                            "maximum_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Maximum Variable",
+                                                "description": "Maximum Variable (String)"
+                                            },
+                                            "minimum": {
+                                                "type": "integer",
+                                                "minimum": 8,
+                                                "maximum": 100000000,
+                                                "title": "Minimum",
+                                                "description": "Minimum (Integer)\n- Minimum value: 8\n- Maximum value: 100000000"
+                                            },
+                                            "minimum_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Minimum Variable",
+                                                "description": "Minimum Variable (String)"
+                                            }
+                                        },
+                                        "required": [],
+                                        "title": "QoS Adaptive Shaping Rate Upstream",
+                                        "description": "QoS Adaptive Shaping Rate Upstream (Object)\n\nElements:\n- default\n- default_variable\n- maximum\n- maximum_variable\n- minimum\n- minimum_variable"
+                                    },
+                                    "qos_map": {
+                                        "type": "string",
+                                        "title": "QoS Map",
+                                        "description": "QoS Map (String)"
+                                    },
+                                    "qos_map_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "QoS Map Variable",
+                                        "description": "QoS Map Variable (String)"
+                                    },
+                                    "qos_map_vpn": {
+                                        "type": "string",
+                                        "title": "QoS Map VPN",
+                                        "description": "QoS Map VPN (String)"
+                                    },
+                                    "qos_map_vpn_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "QoS Map VPN Variable",
+                                        "description": "QoS Map VPN Variable (String)"
+                                    },
+                                    "service_provider_name": {
+                                        "type": "string",
+                                        "title": "Service Provider Name",
+                                        "description": "Service Provider Name (String)"
+                                    },
+                                    "service_provider_name_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Service Provider Name Variable",
+                                        "description": "Service Provider Name Variable (String)"
+                                    },
+                                    "shaping_rate": {
+                                        "type": "integer",
+                                        "minimum": 8,
+                                        "maximum": 100000000,
+                                        "title": "Shaping Rate",
+                                        "description": "Shaping Rate (Integer)\n- Minimum value: 8\n- Maximum value: 100000000"
+                                    },
+                                    "shaping_rate_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Shaping Rate Variable",
+                                        "description": "Shaping Rate Variable (String)"
+                                    },
+                                    "shutdown": {
+                                        "type": "boolean",
+                                        "title": "Shutdown",
+                                        "description": "Shutdown (Boolean)"
+                                    },
+                                    "shutdown_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Shutdown Variable",
+                                        "description": "Shutdown Variable (String)"
+                                    },
+                                    "tloc_extension": {
+                                        "type": "string",
+                                        "title": "Tloc Extension",
+                                        "description": "Tloc Extension (String)"
+                                    },
+                                    "tloc_extension_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Tloc Extension Variable",
+                                        "description": "Tloc Extension Variable (String)"
+                                    },
+                                    "tracker": {
+                                        "type": "string",
+                                        "title": "Tracker",
+                                        "description": "Tracker (String)"
+                                    },
+                                    "tracker_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Tracker Variable",
+                                        "description": "Tracker Variable (String)"
+                                    },
+                                    "tunnel_interface": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "allow_all": {
+                                                "type": "boolean",
+                                                "title": "Allow All",
+                                                "description": "Allow All (Boolean)"
+                                            },
+                                            "allow_all_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow All Variable",
+                                                "description": "Allow All Variable (String)"
+                                            },
+                                            "allow_bgp": {
+                                                "type": "boolean",
+                                                "title": "Allow BGP",
+                                                "description": "Allow BGP (Boolean)"
+                                            },
+                                            "allow_bgp_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow BGP Variable",
+                                                "description": "Allow BGP Variable (String)"
+                                            },
+                                            "allow_dhcp": {
+                                                "type": "boolean",
+                                                "title": "Allow DHCP",
+                                                "description": "Allow DHCP (Boolean)"
+                                            },
+                                            "allow_dhcp_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow DHCP Variable",
+                                                "description": "Allow DHCP Variable (String)"
+                                            },
+                                            "allow_dns": {
+                                                "type": "boolean",
+                                                "title": "Allow DNS",
+                                                "description": "Allow DNS (Boolean)"
+                                            },
+                                            "allow_dns_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow DNS Variable",
+                                                "description": "Allow DNS Variable (String)"
+                                            },
+                                            "allow_https": {
+                                                "type": "boolean",
+                                                "title": "Allow Https",
+                                                "description": "Allow Https (Boolean)"
+                                            },
+                                            "allow_https_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow Https Variable",
+                                                "description": "Allow Https Variable (String)"
+                                            },
+                                            "allow_icmp": {
+                                                "type": "boolean",
+                                                "title": "Allow Icmp",
+                                                "description": "Allow Icmp (Boolean)"
+                                            },
+                                            "allow_icmp_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow Icmp Variable",
+                                                "description": "Allow Icmp Variable (String)"
+                                            },
+                                            "allow_netconf": {
+                                                "type": "boolean",
+                                                "title": "Allow Netconf",
+                                                "description": "Allow Netconf (Boolean)"
+                                            },
+                                            "allow_netconf_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow Netconf Variable",
+                                                "description": "Allow Netconf Variable (String)"
+                                            },
+                                            "allow_ntp": {
+                                                "type": "boolean",
+                                                "title": "Allow NTP",
+                                                "description": "Allow NTP (Boolean)"
+                                            },
+                                            "allow_ntp_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow NTP Variable",
+                                                "description": "Allow NTP Variable (String)"
+                                            },
+                                            "allow_ospf": {
+                                                "type": "boolean",
+                                                "title": "Allow OSPF",
+                                                "description": "Allow OSPF (Boolean)"
+                                            },
+                                            "allow_ospf_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow OSPF Variable",
+                                                "description": "Allow OSPF Variable (String)"
+                                            },
+                                            "allow_snmp": {
+                                                "type": "boolean",
+                                                "title": "Allow SNMP",
+                                                "description": "Allow SNMP (Boolean)"
+                                            },
+                                            "allow_snmp_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow SNMP Variable",
+                                                "description": "Allow SNMP Variable (String)"
+                                            },
+                                            "allow_ssh": {
+                                                "type": "boolean",
+                                                "title": "Allow SSH",
+                                                "description": "Allow SSH (Boolean)"
+                                            },
+                                            "allow_ssh_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow SSH Variable",
+                                                "description": "Allow SSH Variable (String)"
+                                            },
+                                            "allow_stun": {
+                                                "type": "boolean",
+                                                "title": "Allow Stun",
+                                                "description": "Allow Stun (Boolean)"
+                                            },
+                                            "allow_stun_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Allow Stun Variable",
+                                                "description": "Allow Stun Variable (String)"
+                                            },
+                                            "bind_loopback_tunnel": {
+                                                "type": "string",
+                                                "title": "Bind Loopback Tunnel",
+                                                "description": "Bind Loopback Tunnel (String)"
+                                            },
+                                            "bind_loopback_tunnel_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Bind Loopback Tunnel Variable",
+                                                "description": "Bind Loopback Tunnel Variable (String)"
+                                            },
+                                            "border": {
+                                                "type": "boolean",
+                                                "title": "Border",
+                                                "description": "Border (Boolean)"
+                                            },
+                                            "border_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Border Variable",
+                                                "description": "Border Variable (String)"
+                                            },
+                                            "carrier": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "default",
+                                                    "carrier1",
+                                                    "carrier2",
+                                                    "carrier3",
+                                                    "carrier4",
+                                                    "carrier5",
+                                                    "carrier6",
+                                                    "carrier7",
+                                                    "carrier8"
+                                                ],
+                                                "title": "Carrier",
+                                                "description": "Carrier (String)\n- Allowed values: default, carrier1, carrier2, carrier3, carrier4, carrier5, carrier6, carrier7, carrier8"
+                                            },
+                                            "carrier_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Carrier Variable",
+                                                "description": "Carrier Variable (String)"
+                                            },
+                                            "clear_dont_fragment": {
+                                                "type": "boolean",
+                                                "title": "Clear Dont Fragment",
+                                                "description": "Clear Dont Fragment (Boolean)"
+                                            },
+                                            "clear_dont_fragment_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Clear Dont Fragment Variable",
+                                                "description": "Clear Dont Fragment Variable (String)"
+                                            },
+                                            "color": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "default",
+                                                    "mpls",
+                                                    "metro-ethernet",
+                                                    "biz-internet",
+                                                    "public-internet",
+                                                    "lte",
+                                                    "3g",
+                                                    "red",
+                                                    "green",
+                                                    "blue",
+                                                    "gold",
+                                                    "silver",
+                                                    "bronze",
+                                                    "custom1",
+                                                    "custom2",
+                                                    "custom3",
+                                                    "private1",
+                                                    "private2",
+                                                    "private3",
+                                                    "private4",
+                                                    "private5",
+                                                    "private6"
+                                                ],
+                                                "title": "Color",
+                                                "description": "Color (String)\n- Allowed values: default, mpls, metro-ethernet, biz-internet, public-internet, lte, 3g, red, green, blue, gold, silver, bronze, custom1, custom2, custom3, private1, private2, private3, private4, private5, private6"
+                                            },
+                                            "color_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Color Variable",
+                                                "description": "Color Variable (String)"
+                                            },
+                                            "color_restrict": {
+                                                "type": "boolean",
+                                                "title": "Color Restrict",
+                                                "description": "Color Restrict (Boolean)"
+                                            },
+                                            "color_restrict_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Color Restrict Variable",
+                                                "description": "Color Restrict Variable (String)"
+                                            },
+                                            "encapsulations": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "encapsulation": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "gre",
+                                                                "ipsec"
+                                                            ],
+                                                            "title": "Encapsulation",
+                                                            "description": "Encapsulation (String)\n- Allowed values: gre, ipsec"
+                                                        },
+                                                        "preference": {
+                                                            "type": "integer",
+                                                            "maximum": 4294967295,
+                                                            "title": "Preference",
+                                                            "description": "Preference (Integer)\n- Maximum value: 4294967295"
+                                                        },
+                                                        "preference_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                            "title": "Preference Variable",
+                                                            "description": "Preference Variable (String)"
+                                                        },
+                                                        "weight": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "maximum": 255,
+                                                            "title": "Weight",
+                                                            "description": "Weight (Integer)\n- Minimum value: 1\n- Maximum value: 255"
+                                                        },
+                                                        "weight_variable": {
+                                                            "type": "string",
+                                                            "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                            "title": "Weight Variable",
+                                                            "description": "Weight Variable (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "encapsulation"
+                                                    ]
+                                                },
+                                                "title": "Encapsulations",
+                                                "description": "Encapsulations (List - Object)\n\nElements:\n- encapsulation (required)\n- preference\n- preference_variable\n- weight\n- weight_variable"
+                                            },
+                                            "exclude_controller_group_list": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "integer"
+                                                },
+                                                "title": "Exclude Controller Group List",
+                                                "description": "Exclude Controller Group List (List - Integer)"
+                                            },
+                                            "exclude_controller_group_list_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Exclude Controller Group List Variable",
+                                                "description": "Exclude Controller Group List Variable (String)"
+                                            },
+                                            "groups": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "integer"
+                                                },
+                                                "title": "Groups",
+                                                "description": "Groups (List - Integer)"
+                                            },
+                                            "groups_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Groups Variable",
+                                                "description": "Groups Variable (String)"
+                                            },
+                                            "hello_interval": {
+                                                "type": "integer",
+                                                "minimum": 100,
+                                                "maximum": 600000,
+                                                "title": "Hello Interval",
+                                                "description": "Hello Interval (Integer)\n- Minimum value: 100\n- Maximum value: 600000"
+                                            },
+                                            "hello_interval_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Hello Interval Variable",
+                                                "description": "Hello Interval Variable (String)"
+                                            },
+                                            "hello_tolerance": {
+                                                "type": "integer",
+                                                "minimum": 12,
+                                                "maximum": 6000,
+                                                "title": "Hello Tolerance",
+                                                "description": "Hello Tolerance (Integer)\n- Minimum value: 12\n- Maximum value: 6000"
+                                            },
+                                            "hello_tolerance_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Hello Tolerance Variable",
+                                                "description": "Hello Tolerance Variable (String)"
+                                            },
+                                            "last_resort_circuit": {
+                                                "type": "boolean",
+                                                "title": "Last Resort Circuit",
+                                                "description": "Last Resort Circuit (Boolean)"
+                                            },
+                                            "last_resort_circuit_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Last Resort Circuit Variable",
+                                                "description": "Last Resort Circuit Variable (String)"
+                                            },
+                                            "low_bandwidth_link": {
+                                                "type": "boolean",
+                                                "title": "Low Bandwidth Link",
+                                                "description": "Low Bandwidth Link (Boolean)"
+                                            },
+                                            "low_bandwidth_link_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Low Bandwidth Link Variable",
+                                                "description": "Low Bandwidth Link Variable (String)"
+                                            },
+                                            "max_control_connections": {
+                                                "type": "integer",
+                                                "maximum": 8,
+                                                "title": "Max Control Connections",
+                                                "description": "Max Control Connections (Integer)\n- Maximum value: 8"
+                                            },
+                                            "max_control_connections_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Max Control Connections Variable",
+                                                "description": "Max Control Connections Variable (String)"
+                                            },
+                                            "nat_refresh_interval": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 60,
+                                                "title": "Nat Refresh Interval",
+                                                "description": "Nat Refresh Interval (Integer)\n- Minimum value: 1\n- Maximum value: 60"
+                                            },
+                                            "nat_refresh_interval_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Nat Refresh Interval Variable",
+                                                "description": "Nat Refresh Interval Variable (String)"
+                                            },
+                                            "network_broadcast": {
+                                                "type": "boolean",
+                                                "title": "Network Broadcast",
+                                                "description": "Network Broadcast (Boolean)"
+                                            },
+                                            "network_broadcast_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Network Broadcast Variable",
+                                                "description": "Network Broadcast Variable (String)"
+                                            },
+                                            "tunnel_qos_mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "spoke"
+                                                ],
+                                                "title": "Tunnel QoS Mode",
+                                                "description": "Tunnel QoS Mode (String)\n- Allowed values: spoke"
+                                            },
+                                            "port_hop": {
+                                                "type": "boolean",
+                                                "title": "Port Hop",
+                                                "description": "Port Hop (Boolean)"
+                                            },
+                                            "port_hop_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Port Hop Variable",
+                                                "description": "Port Hop Variable (String)"
+                                            },
+                                            "tunnel_tcp_mss": {
+                                                "type": "integer",
+                                                "minimum": 500,
+                                                "maximum": 1460,
+                                                "title": "Tunnel Tcp Mss",
+                                                "description": "Tunnel Tcp Mss (Integer)\n- Minimum value: 500\n- Maximum value: 1460"
+                                            },
+                                            "tunnel_tcp_mss_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Tunnel Tcp Mss Variable",
+                                                "description": "Tunnel Tcp Mss Variable (String)"
+                                            },
+                                            "vbond_as_stun_server": {
+                                                "type": "boolean",
+                                                "title": "Vbond AS Stun Server",
+                                                "description": "Vbond AS Stun Server (Boolean)"
+                                            },
+                                            "vbond_as_stun_server_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Vbond AS Stun Server Variable",
+                                                "description": "Vbond AS Stun Server Variable (String)"
+                                            },
+                                            "vmanage_connection_preference": {
+                                                "type": "integer",
+                                                "maximum": 8,
+                                                "title": "Vmanage Connection Preference",
+                                                "description": "Vmanage Connection Preference (Integer)\n- Maximum value: 8"
+                                            },
+                                            "vmanage_connection_preference_variable": {
+                                                "type": "string",
+                                                "pattern": "^[^\"~`$&+,]{1,255}$",
+                                                "title": "Vmanage Connection Preference Variable",
+                                                "description": "Vmanage Connection Preference Variable (String)"
+                                            }
+                                        },
+                                        "required": [],
+                                        "title": "Tunnel Interface",
+                                        "description": "Tunnel Interface (Object)\n\nElements:\n- allow_all\n- allow_all_variable\n- allow_bgp\n- allow_bgp_variable\n- allow_dhcp\n- allow_dhcp_variable\n- allow_dns\n- allow_dns_variable\n- allow_https\n- allow_https_variable\n- allow_icmp\n- allow_icmp_variable\n- allow_netconf\n- allow_netconf_variable\n- allow_ntp\n- allow_ntp_variable\n- allow_ospf\n- allow_ospf_variable\n- allow_snmp\n- allow_snmp_variable\n- allow_ssh\n- allow_ssh_variable\n- allow_stun\n- allow_stun_variable\n- bind_loopback_tunnel\n- bind_loopback_tunnel_variable\n- border\n- border_variable\n- carrier\n- carrier_variable\n- clear_dont_fragment\n- clear_dont_fragment_variable\n- color\n- color_variable\n- color_restrict\n- color_restrict_variable\n- encapsulations\n- exclude_controller_group_list\n- exclude_controller_group_list_variable\n- groups\n- groups_variable\n- hello_interval\n- hello_interval_variable\n- hello_tolerance\n- hello_tolerance_variable\n- last_resort_circuit\n- last_resort_circuit_variable\n- low_bandwidth_link\n- low_bandwidth_link_variable\n- max_control_connections\n- max_control_connections_variable\n- nat_refresh_interval\n- nat_refresh_interval_variable\n- network_broadcast\n- network_broadcast_variable\n- tunnel_qos_mode\n- port_hop\n- port_hop_variable\n- tunnel_tcp_mss\n- tunnel_tcp_mss_variable\n- vbond_as_stun_server\n- vbond_as_stun_server_variable\n- vmanage_connection_preference\n- vmanage_connection_preference_variable"
+                                    },
+                                    "unnumbered_loopback_interface": {
+                                        "type": "string",
+                                        "title": "Unnumbered Loopback Interface",
+                                        "description": "Unnumbered Loopback Interface (String)"
+                                    },
+                                    "unnumbered_loopback_interface_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Unnumbered Loopback Interface Variable",
+                                        "description": "Unnumbered Loopback Interface Variable (String)"
+                                    },
+                                    "write_rule": {
+                                        "type": "string",
+                                        "title": "Write Rule",
+                                        "description": "Write Rule (String)"
+                                    },
+                                    "write_rule_variable": {
+                                        "type": "string",
+                                        "pattern": "^[^\"~`$&+,]{1,255}$",
+                                        "title": "Write Rule Variable",
+                                        "description": "Write Rule Variable (String)"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "description"
+                                ]
+                            },
+                            "title": "Ethernet Pppoe Interface Templates",
+                            "description": "Ethernet Pppoe Interface Templates (List - Object)\n\nElements:\n- name (required)\n- description (required)\n- device_types\n- access_lists\n- bandwidth_downstream\n- bandwidth_downstream_variable\n- bandwidth_upstream\n- bandwidth_upstream_variable\n- chap_hostname\n- chap_hostname_variable\n- chap_ppp_auth_password\n- chap_ppp_auth_password_variable\n- dialer_ip_mtu\n- dialer_ip_mtu_variable\n- dialer_pool_number\n- dialer_pool_number_variable\n- dialer_tcp_mss\n- dialer_tcp_mss_variable\n- encap\n- encap_variable\n- ethernet_interface_name\n- ethernet_interface_name_variable\n- interface_description\n- interface_description_variable\n- ip_directed_broadcast\n- ip_directed_broadcast_variable\n- nat\n- nat_tcp_timeout\n- nat_tcp_timeout_variable\n- nat_udp_timeout\n- nat_udp_timeout_variable\n- pap_ppp_auth_password\n- pap_ppp_auth_password_variable\n- pap_username\n- pap_username_variable\n- policers\n- ppp_authentication_protocol\n- ppp_authentication_protocol_variable\n- ppp_authentication_type\n- ppp_maximum_payload\n- ppp_maximum_payload_variable\n- qos_adaptive_period\n- qos_adaptive_period_variable\n- qos_adaptive_shaping_rate_downstream\n- qos_adaptive_shaping_rate_upstream\n- qos_map\n- qos_map_variable\n- qos_map_vpn\n- qos_map_vpn_variable\n- service_provider_name\n- service_provider_name_variable\n- shaping_rate\n- shaping_rate_variable\n- shutdown\n- shutdown_variable\n- tloc_extension\n- tloc_extension_variable\n- tracker\n- tracker_variable\n- tunnel_interface\n- unnumbered_loopback_interface\n- unnumbered_loopback_interface_variable\n- write_rule\n- write_rule_variable"
+                        },
                         "global_settings_templates": {
                             "type": "array",
                             "items": {
@@ -81563,7 +82662,7 @@
                     },
                     "required": [],
                     "title": "Edge Feature Templates",
-                    "description": "Edge Feature Templates (Object)\n\nElements:\n- aaa_templates\n- banner_templates\n- bfd_templates\n- bgp_templates\n- cli_templates\n- dhcp_server_templates\n- ethernet_interface_templates\n- global_settings_templates\n- igmp_templates\n- ipsec_interface_templates\n- logging_templates\n- multicast_templates\n- ntp_templates\n- omp_templates\n- ospf_templates\n- pim_templates\n- secure_internet_gateway_templates\n- security_templates\n- sig_credentials_templates\n- snmp_templates\n- svi_interface_templates\n- switchport_templates\n- system_templates\n- thousandeyes_templates\n- vpn_templates\n- secure_app_hosting_templates\n- gre_interface_templates\n- cellular_interface_templates\n- cellular_controller_templates\n- cellular_profile_templates"
+                    "description": "Edge Feature Templates (Object)\n\nElements:\n- aaa_templates\n- banner_templates\n- bfd_templates\n- bgp_templates\n- cli_templates\n- dhcp_server_templates\n- ethernet_interface_templates\n- ethernet_pppoe_interface_templates\n- global_settings_templates\n- igmp_templates\n- ipsec_interface_templates\n- logging_templates\n- multicast_templates\n- ntp_templates\n- omp_templates\n- ospf_templates\n- pim_templates\n- secure_internet_gateway_templates\n- security_templates\n- sig_credentials_templates\n- snmp_templates\n- svi_interface_templates\n- switchport_templates\n- system_templates\n- thousandeyes_templates\n- vpn_templates\n- secure_app_hosting_templates\n- gre_interface_templates\n- cellular_interface_templates\n- cellular_controller_templates\n- cellular_profile_templates"
                 },
                 "policy_objects": {
                     "type": "object",
@@ -84572,6 +85671,26 @@
                                         "title": "Ethernet Interface Templates",
                                         "description": "Ethernet Interface Templates (List - Object)\n\nElements:\n- name (required)"
                                     },
+                                    "ethernet_pppoe_interface_templates": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string",
+                                                    "pattern": "^[^<>!&\" ]{1,128}$",
+                                                    "title": "Name",
+                                                    "description": "Name (String)"
+                                                }
+                                            },
+                                            "required": [
+                                                "name"
+                                            ]
+                                        },
+                                        "title": "Ethernet Pppoe Interface Templates",
+                                        "description": "Ethernet Pppoe Interface Templates (List - Object)\n\nElements:\n- name (required)"
+                                    },
                                     "ipsec_interface_templates": {
                                         "type": "array",
                                         "items": {
@@ -84681,7 +85800,7 @@
                                     "name"
                                 ],
                                 "title": "VPN 0 Template",
-                                "description": "VPN 0 Template (Object)\n\nElements:\n- name (required)\n- bgp_template\n- ethernet_interface_templates\n- ipsec_interface_templates\n- svi_interface_templates\n- gre_interface_templates\n- cellular_interface_templates\n- ospf_template\n- secure_internet_gateway_template\n- sig_credentials_template"
+                                "description": "VPN 0 Template (Object)\n\nElements:\n- name (required)\n- bgp_template\n- ethernet_interface_templates\n- ethernet_pppoe_interface_templates\n- ipsec_interface_templates\n- svi_interface_templates\n- gre_interface_templates\n- cellular_interface_templates\n- ospf_template\n- secure_internet_gateway_template\n- sig_credentials_template"
                             },
                             "vpn_512_template": {
                                 "type": "object",
@@ -126327,11 +127446,16 @@
                                                     },
                                                     "title": "VPN Site To Site Ipsec Peers Slas",
                                                     "description": "VPN Site To Site Ipsec Peers Slas (List - Object)\n\nElements:\n- name (required)\n- uri (required)"
+                                                },
+                                                "routing_vrfs_settings_enabled": {
+                                                    "type": "boolean",
+                                                    "title": "Routing VRFs Settings Enabled",
+                                                    "description": "Routing VRFs Settings Enabled (Boolean)"
                                                 }
                                             },
                                             "required": [],
                                             "title": "Appliance",
-                                            "description": "Appliance (Object)\n\nElements:\n- dns_local_profiles\n- security_intrusion_allowed_rules\n- dns_local_records\n- dns_split_profiles\n- third_party_vpn_peers\n- vpn_firewall_rules\n- vpn_site_to_site_ipsec_peers_slas"
+                                            "description": "Appliance (Object)\n\nElements:\n- dns_local_profiles\n- security_intrusion_allowed_rules\n- dns_local_records\n- dns_split_profiles\n- third_party_vpn_peers\n- vpn_firewall_rules\n- vpn_site_to_site_ipsec_peers_slas\n- routing_vrfs_settings_enabled"
                                         },
                                         "authentication_radius_servers": {
                                             "type": "array",
@@ -129119,11 +130243,17 @@
                                                                         "type": "boolean",
                                                                         "title": "Mandatory DHCP",
                                                                         "description": "Mandatory DHCP (Boolean)"
+                                                                    },
+                                                                    "vrf_name": {
+                                                                        "type": "string",
+                                                                        "pattern": "^\\S{1,32}$",
+                                                                        "title": "VRF Name",
+                                                                        "description": "VRF Name (String)"
                                                                     }
                                                                 },
                                                                 "required": [],
                                                                 "title": "Single Lan",
-                                                                "description": "Single Lan (Object)\n\nElements:\n- subnet\n- appliance_ip\n- ipv6\n- mandatory_dhcp"
+                                                                "description": "Single Lan (Object)\n\nElements:\n- subnet\n- appliance_ip\n- ipv6\n- mandatory_dhcp\n- vrf_name"
                                                             },
                                                             "ssids": {
                                                                 "type": "array",
@@ -129315,12 +130445,18 @@
                                                                             "type": "boolean",
                                                                             "title": "Enabled",
                                                                             "description": "Enabled (Boolean)"
+                                                                        },
+                                                                        "vrf_name": {
+                                                                            "type": "string",
+                                                                            "pattern": "^\\S{1,32}$",
+                                                                            "title": "VRF Name",
+                                                                            "description": "VRF Name (String)"
                                                                         }
                                                                     },
                                                                     "required": []
                                                                 },
                                                                 "title": "Static Routes",
-                                                                "description": "Static Routes (List - Object)\n\nElements:\n- name\n- subnet\n- gateway_ip\n- gateway_vlan_id\n- enabled"
+                                                                "description": "Static Routes (List - Object)\n\nElements:\n- name\n- subnet\n- gateway_ip\n- gateway_vlan_id\n- enabled\n- vrf_name"
                                                             },
                                                             "traffic_shaping": {
                                                                 "type": "object",
@@ -129738,6 +130874,12 @@
                                                                                             ],
                                                                                             "title": "Preferred Uplink",
                                                                                             "description": "Preferred Uplink (String)\n- Allowed values: wan1, wan2"
+                                                                                        },
+                                                                                        "vrf_name": {
+                                                                                            "type": "string",
+                                                                                            "pattern": "^\\S{1,32}$",
+                                                                                            "title": "VRF Name",
+                                                                                            "description": "VRF Name (String)"
                                                                                         }
                                                                                     },
                                                                                     "required": [
@@ -129747,7 +130889,7 @@
                                                                                     ]
                                                                                 },
                                                                                 "title": "WAN Traffic Uplink Preferences",
-                                                                                "description": "WAN Traffic Uplink Preferences (List - Object)\n\nElements:\n- name (required)\n- traffic_filters (required)\n- preferred_uplink (required)"
+                                                                                "description": "WAN Traffic Uplink Preferences (List - Object)\n\nElements:\n- name (required)\n- traffic_filters (required)\n- preferred_uplink (required)\n- vrf_name"
                                                                             },
                                                                             "vpn_traffic_uplink_preferences": {
                                                                                 "type": "array",
@@ -129987,6 +131129,12 @@
                                                                                             ],
                                                                                             "title": "Performance Class",
                                                                                             "description": "Performance Class (Object)\n\nElements:\n- type (required)\n- builtin_performance_class_name\n- custom_performance_class_name"
+                                                                                        },
+                                                                                        "vrf_name": {
+                                                                                            "type": "string",
+                                                                                            "pattern": "^\\S{1,32}$",
+                                                                                            "title": "VRF Name",
+                                                                                            "description": "VRF Name (String)"
                                                                                         }
                                                                                     },
                                                                                     "required": [
@@ -129996,7 +131144,7 @@
                                                                                     ]
                                                                                 },
                                                                                 "title": "VPN Traffic Uplink Preferences",
-                                                                                "description": "VPN Traffic Uplink Preferences (List - Object)\n\nElements:\n- name (required)\n- traffic_filters (required)\n- preferred_uplink (required)\n- fail_over_criterion\n- performance_class"
+                                                                                "description": "VPN Traffic Uplink Preferences (List - Object)\n\nElements:\n- name (required)\n- traffic_filters (required)\n- preferred_uplink (required)\n- fail_over_criterion\n- performance_class\n- vrf_name"
                                                                             },
                                                                             "active_active_auto_vpn": {
                                                                                 "type": "boolean",
@@ -130502,6 +131650,12 @@
                                                                             "title": "Group Policy Name",
                                                                             "description": "Group Policy Name (String)\n- Minimum length: 1\n- Maximum length: 127"
                                                                         },
+                                                                        "vrf_name": {
+                                                                            "type": "string",
+                                                                            "pattern": "^\\S{1,32}$",
+                                                                            "title": "VRF Name",
+                                                                            "description": "VRF Name (String)"
+                                                                        },
                                                                         "vlan_id": {
                                                                             "anyOf": [
                                                                                 {
@@ -130620,7 +131774,7 @@
                                                                     "required": []
                                                                 },
                                                                 "title": "Vlans",
-                                                                "description": "Vlans (List - Object)\n\nElements:\n- name\n- subnet\n- appliance_ip\n- template_vlan_type\n- cidr\n- mask\n- ipv6\n- dhcp_handling\n- dhcp_lease_time\n- mandatory_dhcp\n- dhcp_options\n- dhcp_boot_options\n- group_policy_name\n- vlan_id\n- vpn_nat_subnet\n- dhcp_relay_server_ips\n- dhcp_boot_next_server\n- dhcp_boot_filename\n- fixed_ip_assignments\n- reserved_ip_ranges\n- dns_nameservers"
+                                                                "description": "Vlans (List - Object)\n\nElements:\n- name\n- subnet\n- appliance_ip\n- template_vlan_type\n- cidr\n- mask\n- ipv6\n- dhcp_handling\n- dhcp_lease_time\n- mandatory_dhcp\n- dhcp_options\n- dhcp_boot_options\n- group_policy_name\n- vrf_name\n- vlan_id\n- vpn_nat_subnet\n- dhcp_relay_server_ips\n- dhcp_boot_next_server\n- dhcp_boot_filename\n- fixed_ip_assignments\n- reserved_ip_ranges\n- dns_nameservers"
                                                             },
                                                             "vpn_bgp": {
                                                                 "type": "object",
@@ -130765,6 +131919,15 @@
                                                                                     "maxLength": 127,
                                                                                     "title": "Hub Network Name",
                                                                                     "description": "Hub Network Name (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                },
+                                                                                "vrf_names": {
+                                                                                    "type": "array",
+                                                                                    "items": {
+                                                                                        "type": "string",
+                                                                                        "pattern": "^\\S{1,32}$"
+                                                                                    },
+                                                                                    "title": "VRF Names",
+                                                                                    "description": "VRF Names (List - String)"
                                                                                 }
                                                                             },
                                                                             "required": [
@@ -130772,7 +131935,7 @@
                                                                             ]
                                                                         },
                                                                         "title": "Hubs",
-                                                                        "description": "Hubs (List - Object)\n\nElements:\n- use_default_route\n- hub_network_name (required)"
+                                                                        "description": "Hubs (List - Object)\n\nElements:\n- use_default_route\n- hub_network_name (required)\n- vrf_names"
                                                                     },
                                                                     "subnets": {
                                                                         "type": "array",
@@ -140963,6 +142126,52 @@
                                             "title": "Policy Objects Groups",
                                             "description": "Policy Objects Groups (List - Object)\n\nElements:\n- name\n- managed\n- category\n- object_names"
                                         },
+                                        "routing_vrfs": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string",
+                                                        "pattern": "^(?![Dd][Ee][Ff][Aa][Uu][Ll][Tt]$)\\S{1,32}$",
+                                                        "title": "Name",
+                                                        "description": "Name (String)"
+                                                    },
+                                                    "description": {
+                                                        "type": "string",
+                                                        "minLength": 1,
+                                                        "maxLength": 1024,
+                                                        "title": "Description",
+                                                        "description": "Description (String)\n- Minimum length: 1\n- Maximum length: 1024"
+                                                    },
+                                                    "route_distinguisher": {
+                                                        "type": "string",
+                                                        "minLength": 1,
+                                                        "maxLength": 127,
+                                                        "title": "Route Distinguisher",
+                                                        "description": "Route Distinguisher (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                    },
+                                                    "route_target": {
+                                                        "type": "string",
+                                                        "minLength": 1,
+                                                        "maxLength": 127,
+                                                        "title": "Route Target",
+                                                        "description": "Route Target (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                    },
+                                                    "appliance_enabled": {
+                                                        "type": "boolean",
+                                                        "title": "Appliance Enabled",
+                                                        "description": "Appliance Enabled (Boolean)"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name"
+                                                ]
+                                            },
+                                            "title": "Routing VRFs",
+                                            "description": "Routing VRFs (List - Object)\n\nElements:\n- name (required)\n- description\n- route_distinguisher\n- route_target\n- appliance_enabled"
+                                        },
                                         "snmp": {
                                             "type": "object",
                                             "additionalProperties": false,
@@ -141367,7 +142576,7 @@
                                     "required": []
                                 },
                                 "title": "Organizations",
-                                "description": "Organizations (List - Object)\n\nElements:\n- name\n- managed\n- management\n- adaptive_policy\n- branding_policies_priorities\n- saml\n- template_name\n- admins\n- appliance\n- authentication_radius_servers\n- early_access_features_opt_ins\n- integrations\n- inventory\n- login_security\n- networks\n- policy_objects\n- policy_objects_groups\n- snmp\n- switch"
+                                "description": "Organizations (List - Object)\n\nElements:\n- name\n- managed\n- management\n- adaptive_policy\n- branding_policies_priorities\n- saml\n- template_name\n- admins\n- appliance\n- authentication_radius_servers\n- early_access_features_opt_ins\n- integrations\n- inventory\n- login_security\n- networks\n- policy_objects\n- policy_objects_groups\n- routing_vrfs\n- snmp\n- switch"
                             },
                             "administrator": {
                                 "type": "object",
@@ -143973,11 +145182,17 @@
                                                                 "type": "boolean",
                                                                 "title": "Mandatory DHCP",
                                                                 "description": "Mandatory DHCP (Boolean)"
+                                                            },
+                                                            "vrf_name": {
+                                                                "type": "string",
+                                                                "pattern": "^\\S{1,32}$",
+                                                                "title": "VRF Name",
+                                                                "description": "VRF Name (String)"
                                                             }
                                                         },
                                                         "required": [],
                                                         "title": "Single Lan",
-                                                        "description": "Single Lan (Object)\n\nElements:\n- subnet\n- appliance_ip\n- ipv6\n- mandatory_dhcp"
+                                                        "description": "Single Lan (Object)\n\nElements:\n- subnet\n- appliance_ip\n- ipv6\n- mandatory_dhcp\n- vrf_name"
                                                     },
                                                     "ssids": {
                                                         "type": "array",
@@ -144169,12 +145384,18 @@
                                                                     "type": "boolean",
                                                                     "title": "Enabled",
                                                                     "description": "Enabled (Boolean)"
+                                                                },
+                                                                "vrf_name": {
+                                                                    "type": "string",
+                                                                    "pattern": "^\\S{1,32}$",
+                                                                    "title": "VRF Name",
+                                                                    "description": "VRF Name (String)"
                                                                 }
                                                             },
                                                             "required": []
                                                         },
                                                         "title": "Static Routes",
-                                                        "description": "Static Routes (List - Object)\n\nElements:\n- name\n- subnet\n- gateway_ip\n- gateway_vlan_id\n- enabled"
+                                                        "description": "Static Routes (List - Object)\n\nElements:\n- name\n- subnet\n- gateway_ip\n- gateway_vlan_id\n- enabled\n- vrf_name"
                                                     },
                                                     "traffic_shaping": {
                                                         "type": "object",
@@ -144591,6 +145812,12 @@
                                                                                     ],
                                                                                     "title": "Preferred Uplink",
                                                                                     "description": "Preferred Uplink (String)\n- Allowed values: wan1, wan2"
+                                                                                },
+                                                                                "vrf_name": {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^\\S{1,32}$",
+                                                                                    "title": "VRF Name",
+                                                                                    "description": "VRF Name (String)"
                                                                                 }
                                                                             },
                                                                             "required": [
@@ -144600,7 +145827,7 @@
                                                                             ]
                                                                         },
                                                                         "title": "WAN Traffic Uplink Preferences",
-                                                                        "description": "WAN Traffic Uplink Preferences (List - Object)\n\nElements:\n- name (required)\n- traffic_filters (required)\n- preferred_uplink (required)"
+                                                                        "description": "WAN Traffic Uplink Preferences (List - Object)\n\nElements:\n- name (required)\n- traffic_filters (required)\n- preferred_uplink (required)\n- vrf_name"
                                                                     },
                                                                     "vpn_traffic_uplink_preferences": {
                                                                         "type": "array",
@@ -144840,6 +146067,12 @@
                                                                                     ],
                                                                                     "title": "Performance Class",
                                                                                     "description": "Performance Class (Object)\n\nElements:\n- type (required)\n- builtin_performance_class_name\n- custom_performance_class_name"
+                                                                                },
+                                                                                "vrf_name": {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^\\S{1,32}$",
+                                                                                    "title": "VRF Name",
+                                                                                    "description": "VRF Name (String)"
                                                                                 }
                                                                             },
                                                                             "required": [
@@ -144849,7 +146082,7 @@
                                                                             ]
                                                                         },
                                                                         "title": "VPN Traffic Uplink Preferences",
-                                                                        "description": "VPN Traffic Uplink Preferences (List - Object)\n\nElements:\n- name (required)\n- traffic_filters (required)\n- preferred_uplink (required)\n- fail_over_criterion\n- performance_class"
+                                                                        "description": "VPN Traffic Uplink Preferences (List - Object)\n\nElements:\n- name (required)\n- traffic_filters (required)\n- preferred_uplink (required)\n- fail_over_criterion\n- performance_class\n- vrf_name"
                                                                     },
                                                                     "active_active_auto_vpn": {
                                                                         "type": "boolean",
@@ -145353,6 +146586,12 @@
                                                                     "title": "Group Policy Name",
                                                                     "description": "Group Policy Name (String)\n- Minimum length: 1\n- Maximum length: 127"
                                                                 },
+                                                                "vrf_name": {
+                                                                    "type": "string",
+                                                                    "pattern": "^\\S{1,32}$",
+                                                                    "title": "VRF Name",
+                                                                    "description": "VRF Name (String)"
+                                                                },
                                                                 "vlan_id": {
                                                                     "anyOf": [
                                                                         {
@@ -145470,7 +146709,7 @@
                                                             "required": []
                                                         },
                                                         "title": "Vlans",
-                                                        "description": "Vlans (List - Object)\n\nElements:\n- name\n- subnet\n- appliance_ip\n- template_vlan_type\n- cidr\n- mask\n- ipv6\n- dhcp_handling\n- dhcp_lease_time\n- mandatory_dhcp\n- dhcp_options\n- dhcp_boot_options\n- group_policy_name\n- vlan_id\n- vpn_nat_subnet\n- dhcp_relay_server_ips\n- dhcp_boot_next_server\n- dhcp_boot_filename\n- fixed_ip_assignments\n- reserved_ip_ranges\n- dns_nameservers"
+                                                        "description": "Vlans (List - Object)\n\nElements:\n- name\n- subnet\n- appliance_ip\n- template_vlan_type\n- cidr\n- mask\n- ipv6\n- dhcp_handling\n- dhcp_lease_time\n- mandatory_dhcp\n- dhcp_options\n- dhcp_boot_options\n- group_policy_name\n- vrf_name\n- vlan_id\n- vpn_nat_subnet\n- dhcp_relay_server_ips\n- dhcp_boot_next_server\n- dhcp_boot_filename\n- fixed_ip_assignments\n- reserved_ip_ranges\n- dns_nameservers"
                                                     },
                                                     "vpn_bgp": {
                                                         "type": "object",
@@ -145615,6 +146854,15 @@
                                                                             "maxLength": 127,
                                                                             "title": "Hub Network Name",
                                                                             "description": "Hub Network Name (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                        },
+                                                                        "vrf_names": {
+                                                                            "type": "array",
+                                                                            "items": {
+                                                                                "type": "string",
+                                                                                "pattern": "^\\S{1,32}$"
+                                                                            },
+                                                                            "title": "VRF Names",
+                                                                            "description": "VRF Names (List - String)"
                                                                         }
                                                                     },
                                                                     "required": [
@@ -145622,7 +146870,7 @@
                                                                     ]
                                                                 },
                                                                 "title": "Hubs",
-                                                                "description": "Hubs (List - Object)\n\nElements:\n- use_default_route\n- hub_network_name (required)"
+                                                                "description": "Hubs (List - Object)\n\nElements:\n- use_default_route\n- hub_network_name (required)\n- vrf_names"
                                                             },
                                                             "subnets": {
                                                                 "type": "array",
