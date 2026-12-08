@@ -165987,10 +165987,10 @@
                                                                 "type": "object",
                                                                 "additionalProperties": false,
                                                                 "properties": {
-                                                                    "ipv4_address": {
+                                                                    "ip_address": {
                                                                         "type": "string",
-                                                                        "title": "Ipv4 Address",
-                                                                        "description": "Ipv4 Address (String)\n- IPv4 or IPv6 address"
+                                                                        "title": "IP Address",
+                                                                        "description": "IP Address (String)\n- IPv4 or IPv6 address"
                                                                     },
                                                                     "vrf": {
                                                                         "type": "string",
@@ -165999,12 +165999,12 @@
                                                                     }
                                                                 },
                                                                 "required": [
-                                                                    "ipv4_address",
+                                                                    "ip_address",
                                                                     "vrf"
                                                                 ]
                                                             },
                                                             "title": "DHCP Relay Servers",
-                                                            "description": "DHCP Relay Servers (List - Object)\n\nElements:\n- ipv4_address (required)\n- vrf (required)"
+                                                            "description": "DHCP Relay Servers (List - Object)\n\nElements:\n- ip_address (required)\n- vrf (required)"
                                                         },
                                                         "dhcp_relay_src_intf": {
                                                             "type": "string",
@@ -520202,7 +520202,18 @@
                                                             {
                                                                 "type": "array",
                                                                 "items": {
-                                                                    "type": "string"
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "acercon",
+                                                                        "lat",
+                                                                        "mop",
+                                                                        "nasi",
+                                                                        "pad",
+                                                                        "rlogin",
+                                                                        "ssh",
+                                                                        "telnet",
+                                                                        "udptn"
+                                                                    ]
                                                                 }
                                                             },
                                                             {
@@ -568831,7 +568842,18 @@
                                                                 {
                                                                     "type": "array",
                                                                     "items": {
-                                                                        "type": "string"
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "acercon",
+                                                                            "lat",
+                                                                            "mop",
+                                                                            "nasi",
+                                                                            "pad",
+                                                                            "rlogin",
+                                                                            "ssh",
+                                                                            "telnet",
+                                                                            "udptn"
+                                                                        ]
                                                                     }
                                                                 },
                                                                 {
@@ -617495,7 +617517,18 @@
                                                                 {
                                                                     "type": "array",
                                                                     "items": {
-                                                                        "type": "string"
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "acercon",
+                                                                            "lat",
+                                                                            "mop",
+                                                                            "nasi",
+                                                                            "pad",
+                                                                            "rlogin",
+                                                                            "ssh",
+                                                                            "telnet",
+                                                                            "udptn"
+                                                                        ]
                                                                     }
                                                                 },
                                                                 {
@@ -668578,7 +668611,18 @@
                                                                 {
                                                                     "type": "array",
                                                                     "items": {
-                                                                        "type": "string"
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "acercon",
+                                                                            "lat",
+                                                                            "mop",
+                                                                            "nasi",
+                                                                            "pad",
+                                                                            "rlogin",
+                                                                            "ssh",
+                                                                            "telnet",
+                                                                            "udptn"
+                                                                        ]
                                                                     }
                                                                 },
                                                                 {
