@@ -35759,6 +35759,194 @@
                                         "title": "Interfaces Settings",
                                         "description": "Interfaces Settings (List - Object)\n\nElements:\n- name (required)\n- description\n- type\n- link_level\n- l2_interface\n- cdp\n- lldp\n- stp\n- llfc\n- mcp\n- pfc\n- port_channel\n- domains\n- synce_policy"
                                     },
+                                    "ptp_policy": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                "title": "Name",
+                                                "description": "Name (String)"
+                                            },
+                                            "description": {
+                                                "type": "string",
+                                                "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                "title": "Description",
+                                                "description": "Description (String)"
+                                            },
+                                            "admin_state": {
+                                                "type": "boolean",
+                                                "default": "false",
+                                                "title": "Admin State",
+                                                "description": "Admin State (Boolean)\n- Default value: false"
+                                            },
+                                            "global_priority_1": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 255,
+                                                "default": 255,
+                                                "title": "Global Priority 1",
+                                                "description": "Global Priority 1 (Integer)\n- Default value: 255\n- Minimum value: 1\n- Maximum value: 255"
+                                            },
+                                            "global_priority_2": {
+                                                "type": "integer",
+                                                "maximum": 255,
+                                                "default": 255,
+                                                "title": "Global Priority 2",
+                                                "description": "Global Priority 2 (Integer)\n- Default value: 255\n- Maximum value: 255"
+                                            },
+                                            "global_domain": {
+                                                "type": "integer",
+                                                "maximum": 128,
+                                                "title": "Global Domain",
+                                                "description": "Global Domain (Integer)\n- Maximum value: 128"
+                                            },
+                                            "fabric_profile_template": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "aes67",
+                                                    "default",
+                                                    "smpte"
+                                                ],
+                                                "default": "aes67",
+                                                "title": "Fabric Profile Template",
+                                                "description": "Fabric Profile Template (String)\n- Default value: aes67\n- Allowed values: aes67, default, smpte"
+                                            },
+                                            "fabric_announce_interval": {
+                                                "type": "integer",
+                                                "minimum": -3,
+                                                "maximum": 4,
+                                                "default": 1,
+                                                "title": "Fabric Announce Interval",
+                                                "description": "Fabric Announce Interval (Integer)\n- Default value: 1\n- Minimum value: -3\n- Maximum value: 4"
+                                            },
+                                            "fabric_sync_interval": {
+                                                "type": "integer",
+                                                "minimum": -4,
+                                                "maximum": 1,
+                                                "default": -3,
+                                                "title": "Fabric Sync Interval",
+                                                "description": "Fabric Sync Interval (Integer)\n- Default value: -3\n- Minimum value: -4\n- Maximum value: 1"
+                                            },
+                                            "fabric_delay_interval": {
+                                                "type": "integer",
+                                                "minimum": -4,
+                                                "maximum": 5,
+                                                "default": -2,
+                                                "title": "Fabric Delay Interval",
+                                                "description": "Fabric Delay Interval (Integer)\n- Default value: -2\n- Minimum value: -4\n- Maximum value: 5"
+                                            },
+                                            "fabric_announce_timeout": {
+                                                "type": "integer",
+                                                "minimum": 2,
+                                                "maximum": 10,
+                                                "default": 3,
+                                                "title": "Fabric Announce Timeout",
+                                                "description": "Fabric Announce Timeout (Integer)\n- Default value: 3\n- Minimum value: 2\n- Maximum value: 10"
+                                            },
+                                            "ptp_profiles": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "pattern": "^[a-zA-Z0-9_.:-]{1,16}$",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        },
+                                                        "template": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "aes67",
+                                                                "default",
+                                                                "smpte",
+                                                                "telecom"
+                                                            ],
+                                                            "default": "aes67",
+                                                            "title": "Template",
+                                                            "description": "Template (String)\n- Default value: aes67\n- Allowed values: aes67, default, smpte, telecom"
+                                                        },
+                                                        "announce_interval": {
+                                                            "type": "integer",
+                                                            "minimum": -3,
+                                                            "maximum": 4,
+                                                            "default": 1,
+                                                            "title": "Announce Interval",
+                                                            "description": "Announce Interval (Integer)\n- Default value: 1\n- Minimum value: -3\n- Maximum value: 4"
+                                                        },
+                                                        "sync_interval": {
+                                                            "type": "integer",
+                                                            "minimum": -4,
+                                                            "maximum": 1,
+                                                            "default": -3,
+                                                            "title": "Sync Interval",
+                                                            "description": "Sync Interval (Integer)\n- Default value: -3\n- Minimum value: -4\n- Maximum value: 1"
+                                                        },
+                                                        "delay_interval": {
+                                                            "type": "integer",
+                                                            "minimum": -4,
+                                                            "maximum": 5,
+                                                            "default": -2,
+                                                            "title": "Delay Interval",
+                                                            "description": "Delay Interval (Integer)\n- Default value: -2\n- Minimum value: -4\n- Maximum value: 5"
+                                                        },
+                                                        "announce_timeout": {
+                                                            "type": "integer",
+                                                            "minimum": 2,
+                                                            "maximum": 10,
+                                                            "default": 3,
+                                                            "title": "Announce Timeout",
+                                                            "description": "Announce Timeout (Integer)\n- Default value: 3\n- Minimum value: 2\n- Maximum value: 10"
+                                                        },
+                                                        "override_node_profile": {
+                                                            "type": "boolean",
+                                                            "default": "false",
+                                                            "title": "Override Node Profile",
+                                                            "description": "Override Node Profile (Boolean)\n- Default value: false"
+                                                        },
+                                                        "priority": {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "maximum": 255,
+                                                            "default": 128,
+                                                            "title": "Priority",
+                                                            "description": "Priority (Integer)\n- Default value: 128\n- Minimum value: 1\n- Maximum value: 255"
+                                                        },
+                                                        "forwardable": {
+                                                            "type": "boolean",
+                                                            "default": "true",
+                                                            "title": "Forwardable",
+                                                            "description": "Forwardable (Boolean)\n- Default value: true"
+                                                        },
+                                                        "mismatch_handling": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "drop",
+                                                                "received",
+                                                                "configured"
+                                                            ],
+                                                            "default": "configured",
+                                                            "title": "Mismatch Handling",
+                                                            "description": "Mismatch Handling (String)\n- Default value: configured\n- Allowed values: drop, received, configured"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "PTP Profiles",
+                                                "description": "PTP Profiles (List - Object)\n\nElements:\n- name (required)\n- template\n- announce_interval\n- sync_interval\n- delay_interval\n- announce_timeout\n- override_node_profile\n- priority\n- forwardable\n- mismatch_handling"
+                                            }
+                                        },
+                                        "required": [
+                                            "name"
+                                        ],
+                                        "title": "PTP Policy",
+                                        "description": "PTP Policy (Object)\n\nElements:\n- name (required)\n- description\n- admin_state\n- global_priority_1\n- global_priority_2\n- global_domain\n- fabric_profile_template\n- fabric_announce_interval\n- fabric_sync_interval\n- fabric_delay_interval\n- fabric_announce_timeout\n- ptp_profiles"
+                                    },
                                     "sites": {
                                         "type": "array",
                                         "items": {
@@ -35780,7 +35968,7 @@
                                 ]
                             },
                             "title": "Fabric Policies",
-                            "description": "Fabric Policies (List - Object)\n\nElements:\n- name (required)\n- vlan_pools\n- physical_domains\n- l3_domains\n- mcp_global_policy\n- synce_interface_policies\n- interfaces_settings\n- sites\n- deploy_order"
+                            "description": "Fabric Policies (List - Object)\n\nElements:\n- name (required)\n- vlan_pools\n- physical_domains\n- l3_domains\n- mcp_global_policy\n- synce_interface_policies\n- interfaces_settings\n- ptp_policy\n- sites\n- deploy_order"
                         }
                     },
                     "required": [],
