@@ -492595,10 +492595,12 @@
                                                             "description": "Vlan Group Name (String)"
                                                         }
                                                     },
-                                                    "required": []
+                                                    "required": [
+                                                        "name"
+                                                    ]
                                                 },
                                                 "title": "Ssid Details",
-                                                "description": "Ssid Details (List - Object)\n\nElements:\n- name\n- enable_fabric\n- enable_flex_connect\n- local_to_vlan\n- wlan_profile_name\n- interface_name\n- dot11be_profile_name\n- anchor_group_name\n- vlan_group_name"
+                                                "description": "Ssid Details (List - Object)\n\nElements:\n- name (required)\n- enable_fabric\n- enable_flex_connect\n- local_to_vlan\n- wlan_profile_name\n- interface_name\n- dot11be_profile_name\n- anchor_group_name\n- vlan_group_name"
                                             },
                                             "feature_templates": {
                                                 "type": "array",
