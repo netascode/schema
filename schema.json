@@ -34801,6 +34801,200 @@
                                         "title": "Netflow Records",
                                         "description": "Netflow Records (List - Object)\n\nElements:\n- name (required)\n- description\n- match_parameters"
                                     },
+                                    "netflow_exporters": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                    "title": "Name",
+                                                    "description": "Name (String)"
+                                                },
+                                                "sites": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": false,
+                                                        "properties": {
+                                                            "name": {
+                                                                "type": "string",
+                                                                "title": "Name",
+                                                                "description": "Name (String)"
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                                "title": "Description",
+                                                                "description": "Description (String)"
+                                                            },
+                                                            "destination_ip": {
+                                                                "type": "string",
+                                                                "title": "Destination IP",
+                                                                "description": "Destination IP (String)\n- IPv4 or IPv6 address"
+                                                            },
+                                                            "destination_port": {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "maximum": 65535,
+                                                                "title": "Destination Port",
+                                                                "description": "Destination Port (Integer)\n- Minimum value: 1\n- Maximum value: 65535"
+                                                            },
+                                                            "source_type": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "custom",
+                                                                    "inb",
+                                                                    "oob",
+                                                                    "ptep"
+                                                                ],
+                                                                "title": "Source Type",
+                                                                "description": "Source Type (String)\n- Allowed values: custom, inb, oob, ptep"
+                                                            },
+                                                            "source_ip": {
+                                                                "type": "string",
+                                                                "title": "Source IP",
+                                                                "description": "Source IP (String)\n- IPv4 or IPv6 address"
+                                                            },
+                                                            "dscp": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "unspecified",
+                                                                    "CS0",
+                                                                    "CS1",
+                                                                    "AF11",
+                                                                    "AF12",
+                                                                    "AF13",
+                                                                    "CS2",
+                                                                    "AF21",
+                                                                    "AF22",
+                                                                    "AF23",
+                                                                    "CS3",
+                                                                    "AF31",
+                                                                    "AF32",
+                                                                    "AF33",
+                                                                    "CS4",
+                                                                    "AF41",
+                                                                    "AF42",
+                                                                    "AF43",
+                                                                    "CS5",
+                                                                    "VA",
+                                                                    "EF",
+                                                                    "CS6",
+                                                                    "CS7"
+                                                                ],
+                                                                "title": "DSCP",
+                                                                "description": "DSCP (String)\n- Allowed values: unspecified, CS0, CS1, AF11, AF12, AF13, CS2, AF21, AF22, AF23, CS3, AF31, AF32, AF33, CS4, AF41, AF42, AF43, CS5, VA, EF, CS6, CS7"
+                                                            },
+                                                            "epg_type": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "epg",
+                                                                    "external_epg"
+                                                                ],
+                                                                "title": "EPG Type",
+                                                                "description": "EPG Type (String)\n- Allowed values: epg, external_epg"
+                                                            },
+                                                            "tenant": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                                "title": "Tenant",
+                                                                "description": "Tenant (String)"
+                                                            },
+                                                            "application_profile": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                                "title": "Application Profile",
+                                                                "description": "Application Profile (String)"
+                                                            },
+                                                            "endpoint_group": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                                "title": "Endpoint Group",
+                                                                "description": "Endpoint Group (String)"
+                                                            },
+                                                            "vrf": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                                "title": "VRF",
+                                                                "description": "VRF (String)"
+                                                            },
+                                                            "l3out": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                                "title": "L3Out",
+                                                                "description": "L3Out (String)"
+                                                            },
+                                                            "external_endpoint_group": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                                "title": "External Endpoint Group",
+                                                                "description": "External Endpoint Group (String)"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "name",
+                                                            "destination_ip",
+                                                            "destination_port",
+                                                            "source_type",
+                                                            "dscp"
+                                                        ]
+                                                    },
+                                                    "title": "Sites",
+                                                    "description": "Sites (List - Object)\n\nElements:\n- name (required)\n- description\n- destination_ip (required)\n- destination_port (required)\n- source_type (required)\n- source_ip\n- dscp (required)\n- epg_type\n- tenant\n- application_profile\n- endpoint_group\n- vrf\n- l3out\n- external_endpoint_group"
+                                                }
+                                            },
+                                            "required": [
+                                                "name",
+                                                "sites"
+                                            ]
+                                        },
+                                        "title": "Netflow Exporters",
+                                        "description": "Netflow Exporters (List - Object)\n\nElements:\n- name (required)\n- sites (required)"
+                                    },
+                                    "netflow_monitors": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                    "title": "Name",
+                                                    "description": "Name (String)"
+                                                },
+                                                "description": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                    "title": "Description",
+                                                    "description": "Description (String)"
+                                                },
+                                                "netflow_record": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                    "title": "Netflow Record",
+                                                    "description": "Netflow Record (String)"
+                                                },
+                                                "netflow_exporters": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "pattern": "^[a-zA-Z0-9_.:-]{1,64}$"
+                                                    },
+                                                    "title": "Netflow Exporters",
+                                                    "description": "Netflow Exporters (List - String)"
+                                                }
+                                            },
+                                            "required": [
+                                                "name"
+                                            ]
+                                        },
+                                        "title": "Netflow Monitors",
+                                        "description": "Netflow Monitors (List - Object)\n\nElements:\n- name (required)\n- description\n- netflow_record\n- netflow_exporters"
+                                    },
                                     "igmp_interface_policies": {
                                         "type": "array",
                                         "items": {
@@ -35089,7 +35283,7 @@
                                 ]
                             },
                             "title": "Tenant Policies",
-                            "description": "Tenant Policies (List - Object)\n\nElements:\n- name (required)\n- tenant (required)\n- dhcp_relay_policies\n- ip_sla_policies\n- ip_sla_track_lists\n- multicast_route_maps\n- bgp_peer_prefix_policies\n- dhcp_option_policies\n- custom_qos_policies\n- l3out_interface_routing_policies\n- mld_snooping_policies\n- netflow_records\n- igmp_interface_policies\n- endpoint_mac_tag_policies\n- sites\n- deploy_order"
+                            "description": "Tenant Policies (List - Object)\n\nElements:\n- name (required)\n- tenant (required)\n- dhcp_relay_policies\n- ip_sla_policies\n- ip_sla_track_lists\n- multicast_route_maps\n- bgp_peer_prefix_policies\n- dhcp_option_policies\n- custom_qos_policies\n- l3out_interface_routing_policies\n- mld_snooping_policies\n- netflow_records\n- netflow_exporters\n- netflow_monitors\n- igmp_interface_policies\n- endpoint_mac_tag_policies\n- sites\n- deploy_order"
                         }
                     },
                     "required": [],
