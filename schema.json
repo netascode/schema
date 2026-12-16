@@ -537131,11 +537131,95 @@
                                                     ],
                                                     "title": "Bulk Mode Window Size",
                                                     "description": "Bulk Mode Window Size (Integer, String)"
+                                                },
+                                                "server_algorithm_authentication": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "keyboard",
+                                                                    "password",
+                                                                    "publickey"
+                                                                ]
+                                                            }
+                                                        }
+                                                    ],
+                                                    "title": "Server Algorithm Authentication",
+                                                    "description": "Server Algorithm Authentication (Array)"
+                                                },
+                                                "server_algorithm_encryption": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "aes128-cbc",
+                                                                    "aes128-gcm",
+                                                                    "aes256-gcm",
+                                                                    "aes192-cbc",
+                                                                    "aes256-cbc",
+                                                                    "aes128-ctr",
+                                                                    "aes192-ctr",
+                                                                    "aes256-ctr",
+                                                                    "chacha20-poly1305@openssh.com",
+                                                                    "aes128-gcm@openssh.com",
+                                                                    "aes256-gcm@openssh.com",
+                                                                    "3des-cbc"
+                                                                ]
+                                                            }
+                                                        }
+                                                    ],
+                                                    "title": "Server Algorithm Encryption",
+                                                    "description": "Server Algorithm Encryption (Array)"
+                                                },
+                                                "server_algorithm_mac": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "hmac-sha1",
+                                                                    "hmac-sha2-256",
+                                                                    "hmac-sha2-256-etm@openssh.com",
+                                                                    "hmac-sha2-512",
+                                                                    "hmac-sha2-512-etm@openssh.com"
+                                                                ]
+                                                            }
+                                                        }
+                                                    ],
+                                                    "title": "Server Algorithm MAC",
+                                                    "description": "Server Algorithm MAC (Array)"
+                                                },
+                                                "server_algorithm_kex": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "curve25519-sha256",
+                                                                    "curve25519-sha256@libssh.org",
+                                                                    "diffie-hellman-group14-sha1",
+                                                                    "diffie-hellman-group14-sha256",
+                                                                    "diffie-hellman-group16-sha512",
+                                                                    "ecdh-sha2-nistp256",
+                                                                    "ecdh-sha2-nistp384",
+                                                                    "ecdh-sha2-nistp521"
+                                                                ]
+                                                            }
+                                                        }
+                                                    ],
+                                                    "title": "Server Algorithm Kex",
+                                                    "description": "Server Algorithm Kex (Array)"
                                                 }
                                             },
                                             "required": [],
                                             "title": "SSH",
-                                            "description": "SSH (Object)\n\nElements:\n- authentication_retries\n- source_interface_type\n- source_interface_id\n- time_out\n- version\n- bulk_mode\n- bulk_mode_window_size"
+                                            "description": "SSH (Object)\n\nElements:\n- authentication_retries\n- source_interface_type\n- source_interface_id\n- time_out\n- version\n- bulk_mode\n- bulk_mode_window_size\n- server_algorithm_authentication\n- server_algorithm_encryption\n- server_algorithm_mac\n- server_algorithm_kex"
                                         },
                                         "ip_tacacs_source_interface_type": {
                                             "anyOf": [
@@ -586658,11 +586742,95 @@
                                                         ],
                                                         "title": "Bulk Mode Window Size",
                                                         "description": "Bulk Mode Window Size (Integer, String)"
+                                                    },
+                                                    "server_algorithm_authentication": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "keyboard",
+                                                                        "password",
+                                                                        "publickey"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Authentication",
+                                                        "description": "Server Algorithm Authentication (Array)"
+                                                    },
+                                                    "server_algorithm_encryption": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "aes128-cbc",
+                                                                        "aes128-gcm",
+                                                                        "aes256-gcm",
+                                                                        "aes192-cbc",
+                                                                        "aes256-cbc",
+                                                                        "aes128-ctr",
+                                                                        "aes192-ctr",
+                                                                        "aes256-ctr",
+                                                                        "chacha20-poly1305@openssh.com",
+                                                                        "aes128-gcm@openssh.com",
+                                                                        "aes256-gcm@openssh.com",
+                                                                        "3des-cbc"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Encryption",
+                                                        "description": "Server Algorithm Encryption (Array)"
+                                                    },
+                                                    "server_algorithm_mac": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "hmac-sha1",
+                                                                        "hmac-sha2-256",
+                                                                        "hmac-sha2-256-etm@openssh.com",
+                                                                        "hmac-sha2-512",
+                                                                        "hmac-sha2-512-etm@openssh.com"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm MAC",
+                                                        "description": "Server Algorithm MAC (Array)"
+                                                    },
+                                                    "server_algorithm_kex": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "curve25519-sha256",
+                                                                        "curve25519-sha256@libssh.org",
+                                                                        "diffie-hellman-group14-sha1",
+                                                                        "diffie-hellman-group14-sha256",
+                                                                        "diffie-hellman-group16-sha512",
+                                                                        "ecdh-sha2-nistp256",
+                                                                        "ecdh-sha2-nistp384",
+                                                                        "ecdh-sha2-nistp521"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Kex",
+                                                        "description": "Server Algorithm Kex (Array)"
                                                     }
                                                 },
                                                 "required": [],
                                                 "title": "SSH",
-                                                "description": "SSH (Object)\n\nElements:\n- authentication_retries\n- source_interface_type\n- source_interface_id\n- time_out\n- version\n- bulk_mode\n- bulk_mode_window_size"
+                                                "description": "SSH (Object)\n\nElements:\n- authentication_retries\n- source_interface_type\n- source_interface_id\n- time_out\n- version\n- bulk_mode\n- bulk_mode_window_size\n- server_algorithm_authentication\n- server_algorithm_encryption\n- server_algorithm_mac\n- server_algorithm_kex"
                                             },
                                             "ip_tacacs_source_interface_type": {
                                                 "anyOf": [
@@ -636220,11 +636388,95 @@
                                                         ],
                                                         "title": "Bulk Mode Window Size",
                                                         "description": "Bulk Mode Window Size (Integer, String)"
+                                                    },
+                                                    "server_algorithm_authentication": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "keyboard",
+                                                                        "password",
+                                                                        "publickey"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Authentication",
+                                                        "description": "Server Algorithm Authentication (Array)"
+                                                    },
+                                                    "server_algorithm_encryption": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "aes128-cbc",
+                                                                        "aes128-gcm",
+                                                                        "aes256-gcm",
+                                                                        "aes192-cbc",
+                                                                        "aes256-cbc",
+                                                                        "aes128-ctr",
+                                                                        "aes192-ctr",
+                                                                        "aes256-ctr",
+                                                                        "chacha20-poly1305@openssh.com",
+                                                                        "aes128-gcm@openssh.com",
+                                                                        "aes256-gcm@openssh.com",
+                                                                        "3des-cbc"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Encryption",
+                                                        "description": "Server Algorithm Encryption (Array)"
+                                                    },
+                                                    "server_algorithm_mac": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "hmac-sha1",
+                                                                        "hmac-sha2-256",
+                                                                        "hmac-sha2-256-etm@openssh.com",
+                                                                        "hmac-sha2-512",
+                                                                        "hmac-sha2-512-etm@openssh.com"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm MAC",
+                                                        "description": "Server Algorithm MAC (Array)"
+                                                    },
+                                                    "server_algorithm_kex": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "curve25519-sha256",
+                                                                        "curve25519-sha256@libssh.org",
+                                                                        "diffie-hellman-group14-sha1",
+                                                                        "diffie-hellman-group14-sha256",
+                                                                        "diffie-hellman-group16-sha512",
+                                                                        "ecdh-sha2-nistp256",
+                                                                        "ecdh-sha2-nistp384",
+                                                                        "ecdh-sha2-nistp521"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Kex",
+                                                        "description": "Server Algorithm Kex (Array)"
                                                     }
                                                 },
                                                 "required": [],
                                                 "title": "SSH",
-                                                "description": "SSH (Object)\n\nElements:\n- authentication_retries\n- source_interface_type\n- source_interface_id\n- time_out\n- version\n- bulk_mode\n- bulk_mode_window_size"
+                                                "description": "SSH (Object)\n\nElements:\n- authentication_retries\n- source_interface_type\n- source_interface_id\n- time_out\n- version\n- bulk_mode\n- bulk_mode_window_size\n- server_algorithm_authentication\n- server_algorithm_encryption\n- server_algorithm_mac\n- server_algorithm_kex"
                                             },
                                             "ip_tacacs_source_interface_type": {
                                                 "anyOf": [
@@ -688201,11 +688453,95 @@
                                                         ],
                                                         "title": "Bulk Mode Window Size",
                                                         "description": "Bulk Mode Window Size (Integer, String)"
+                                                    },
+                                                    "server_algorithm_authentication": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "keyboard",
+                                                                        "password",
+                                                                        "publickey"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Authentication",
+                                                        "description": "Server Algorithm Authentication (Array)"
+                                                    },
+                                                    "server_algorithm_encryption": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "aes128-cbc",
+                                                                        "aes128-gcm",
+                                                                        "aes256-gcm",
+                                                                        "aes192-cbc",
+                                                                        "aes256-cbc",
+                                                                        "aes128-ctr",
+                                                                        "aes192-ctr",
+                                                                        "aes256-ctr",
+                                                                        "chacha20-poly1305@openssh.com",
+                                                                        "aes128-gcm@openssh.com",
+                                                                        "aes256-gcm@openssh.com",
+                                                                        "3des-cbc"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Encryption",
+                                                        "description": "Server Algorithm Encryption (Array)"
+                                                    },
+                                                    "server_algorithm_mac": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "hmac-sha1",
+                                                                        "hmac-sha2-256",
+                                                                        "hmac-sha2-256-etm@openssh.com",
+                                                                        "hmac-sha2-512",
+                                                                        "hmac-sha2-512-etm@openssh.com"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm MAC",
+                                                        "description": "Server Algorithm MAC (Array)"
+                                                    },
+                                                    "server_algorithm_kex": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "curve25519-sha256",
+                                                                        "curve25519-sha256@libssh.org",
+                                                                        "diffie-hellman-group14-sha1",
+                                                                        "diffie-hellman-group14-sha256",
+                                                                        "diffie-hellman-group16-sha512",
+                                                                        "ecdh-sha2-nistp256",
+                                                                        "ecdh-sha2-nistp384",
+                                                                        "ecdh-sha2-nistp521"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "title": "Server Algorithm Kex",
+                                                        "description": "Server Algorithm Kex (Array)"
                                                     }
                                                 },
                                                 "required": [],
                                                 "title": "SSH",
-                                                "description": "SSH (Object)\n\nElements:\n- authentication_retries\n- source_interface_type\n- source_interface_id\n- time_out\n- version\n- bulk_mode\n- bulk_mode_window_size"
+                                                "description": "SSH (Object)\n\nElements:\n- authentication_retries\n- source_interface_type\n- source_interface_id\n- time_out\n- version\n- bulk_mode\n- bulk_mode_window_size\n- server_algorithm_authentication\n- server_algorithm_encryption\n- server_algorithm_mac\n- server_algorithm_kex"
                                             },
                                             "ip_tacacs_source_interface_type": {
                                                 "anyOf": [
