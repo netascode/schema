@@ -485622,11 +485622,30 @@
                                     "type": "string",
                                     "title": "Https Write Credentials",
                                     "description": "Https Write Credentials (String)"
+                                },
+                                "sync_device_credentials": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "enabled": {
+                                            "type": "boolean",
+                                            "title": "Enabled",
+                                            "description": "Enabled (Boolean)"
+                                        },
+                                        "configure_device": {
+                                            "type": "boolean",
+                                            "title": "Configure Device",
+                                            "description": "Configure Device (Boolean)"
+                                        }
+                                    },
+                                    "required": [],
+                                    "title": "Sync Device Credentials",
+                                    "description": "Sync Device Credentials (Object)\n\nElements:\n- enabled\n- configure_device"
                                 }
                             },
                             "required": [],
                             "title": "Global",
-                            "description": "Global (Object)\n\nElements:\n- network_settings\n- cli_credentials\n- snmpv3_credentials\n- snmpv2_read_credentials\n- snmpv2_write_credentials\n- https_read_credentials\n- https_write_credentials"
+                            "description": "Global (Object)\n\nElements:\n- network_settings\n- cli_credentials\n- snmpv3_credentials\n- snmpv2_read_credentials\n- snmpv2_write_credentials\n- https_read_credentials\n- https_write_credentials\n- sync_device_credentials"
                         },
                         "areas": {
                             "type": "array",
@@ -485668,6 +485687,25 @@
                                         "type": "string",
                                         "title": "Https Write Credentials",
                                         "description": "Https Write Credentials (String)"
+                                    },
+                                    "sync_device_credentials": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "enabled": {
+                                                "type": "boolean",
+                                                "title": "Enabled",
+                                                "description": "Enabled (Boolean)"
+                                            },
+                                            "configure_device": {
+                                                "type": "boolean",
+                                                "title": "Configure Device",
+                                                "description": "Configure Device (Boolean)"
+                                            }
+                                        },
+                                        "required": [],
+                                        "title": "Sync Device Credentials",
+                                        "description": "Sync Device Credentials (Object)\n\nElements:\n- enabled\n- configure_device"
                                     },
                                     "network_settings": {
                                         "type": "object",
@@ -486221,6 +486259,25 @@
                                                     "type": "string",
                                                     "title": "Https Write Credentials",
                                                     "description": "Https Write Credentials (String)"
+                                                },
+                                                "sync_device_credentials": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "enabled": {
+                                                            "type": "boolean",
+                                                            "title": "Enabled",
+                                                            "description": "Enabled (Boolean)"
+                                                        },
+                                                        "configure_device": {
+                                                            "type": "boolean",
+                                                            "title": "Configure Device",
+                                                            "description": "Configure Device (Boolean)"
+                                                        }
+                                                    },
+                                                    "required": [],
+                                                    "title": "Sync Device Credentials",
+                                                    "description": "Sync Device Credentials (Object)\n\nElements:\n- enabled\n- configure_device"
                                                 },
                                                 "network_settings": {
                                                     "type": "object",
@@ -486782,6 +486839,25 @@
                                                                 "type": "string",
                                                                 "title": "Https Write Credentials",
                                                                 "description": "Https Write Credentials (String)"
+                                                            },
+                                                            "sync_device_credentials": {
+                                                                "type": "object",
+                                                                "additionalProperties": false,
+                                                                "properties": {
+                                                                    "enabled": {
+                                                                        "type": "boolean",
+                                                                        "title": "Enabled",
+                                                                        "description": "Enabled (Boolean)"
+                                                                    },
+                                                                    "configure_device": {
+                                                                        "type": "boolean",
+                                                                        "title": "Configure Device",
+                                                                        "description": "Configure Device (Boolean)"
+                                                                    }
+                                                                },
+                                                                "required": [],
+                                                                "title": "Sync Device Credentials",
+                                                                "description": "Sync Device Credentials (Object)\n\nElements:\n- enabled\n- configure_device"
                                                             },
                                                             "network_settings": {
                                                                 "type": "object",
@@ -487374,7 +487450,7 @@
                                                         ]
                                                     },
                                                     "title": "Floors",
-                                                    "description": "Floors (List - Object)\n\nElements:\n- name (required)\n- floor_number\n- height\n- length\n- width\n- rf_model\n- units_of_measure\n- cli_credentials\n- snmpv3_credentials\n- snmpv2_read_credentials\n- snmpv2_write_credentials\n- https_read_credentials\n- https_write_credentials\n- network_settings\n- image_path\n- planned_access_points"
+                                                    "description": "Floors (List - Object)\n\nElements:\n- name (required)\n- floor_number\n- height\n- length\n- width\n- rf_model\n- units_of_measure\n- cli_credentials\n- snmpv3_credentials\n- snmpv2_read_credentials\n- snmpv2_write_credentials\n- https_read_credentials\n- https_write_credentials\n- sync_device_credentials\n- network_settings\n- image_path\n- planned_access_points"
                                                 }
                                             },
                                             "required": [
@@ -487383,7 +487459,7 @@
                                             ]
                                         },
                                         "title": "Buildings",
-                                        "description": "Buildings (List - Object)\n\nElements:\n- name (required)\n- latitude\n- longitude\n- address\n- country (required)\n- cli_credentials\n- snmpv3_credentials\n- snmpv2_read_credentials\n- snmpv2_write_credentials\n- https_read_credentials\n- https_write_credentials\n- network_settings\n- floors"
+                                        "description": "Buildings (List - Object)\n\nElements:\n- name (required)\n- latitude\n- longitude\n- address\n- country (required)\n- cli_credentials\n- snmpv3_credentials\n- snmpv2_read_credentials\n- snmpv2_write_credentials\n- https_read_credentials\n- https_write_credentials\n- sync_device_credentials\n- network_settings\n- floors"
                                     }
                                 },
                                 "required": [
@@ -487391,7 +487467,7 @@
                                 ]
                             },
                             "title": "Areas",
-                            "description": "Areas (List - Object)\n\nElements:\n- name (required)\n- cli_credentials\n- snmpv3_credentials\n- snmpv2_read_credentials\n- snmpv2_write_credentials\n- https_read_credentials\n- https_write_credentials\n- network_settings\n- map_archive_path\n- areas\n- buildings"
+                            "description": "Areas (List - Object)\n\nElements:\n- name (required)\n- cli_credentials\n- snmpv3_credentials\n- snmpv2_read_credentials\n- snmpv2_write_credentials\n- https_read_credentials\n- https_write_credentials\n- sync_device_credentials\n- network_settings\n- map_archive_path\n- areas\n- buildings"
                         }
                     },
                     "required": [],
@@ -492804,6 +492880,22 @@
                                                 "title": "Feature Templates",
                                                 "description": "Feature Templates (List - String)"
                                             },
+                                            "dayn_templates": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "title": "Dayn Templates",
+                                                "description": "Dayn Templates (List - String)"
+                                            },
+                                            "onboarding_templates": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "title": "Onboarding Templates",
+                                                "description": "Onboarding Templates (List - String)"
+                                            },
                                             "additional_interfaces": {
                                                 "type": "array",
                                                 "items": {
@@ -492928,7 +493020,7 @@
                                         ]
                                     },
                                     "title": "Wireless",
-                                    "description": "Wireless (List - Object)\n\nElements:\n- name (required)\n- sites\n- ssid_details\n- feature_templates\n- additional_interfaces\n- ap_zones\n- site_tags\n- policy_tags"
+                                    "description": "Wireless (List - Object)\n\nElements:\n- name (required)\n- sites\n- ssid_details\n- feature_templates\n- dayn_templates\n- onboarding_templates\n- additional_interfaces\n- ap_zones\n- site_tags\n- policy_tags"
                                 }
                             },
                             "required": [],
