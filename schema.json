@@ -212405,6 +212405,66 @@
                                             "title": "IP Multicast Overlay Spt Only",
                                             "description": "IP Multicast Overlay Spt Only (Boolean)"
                                         },
+                                        "ip_multicast_multipath": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "none",
+                                                        "legacy",
+                                                        "s-g-hash",
+                                                        "s-g-hash-next-hop-based",
+                                                        "nbm",
+                                                        "sg-routerid"
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "string",
+                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                }
+                                            ],
+                                            "title": "IP Multicast Multipath",
+                                            "description": "IP Multicast Multipath (String, String)"
+                                        },
+                                        "ip_multicast_multipath_resilient": {
+                                            "type": "boolean",
+                                            "title": "IP Multicast Multipath Resilient",
+                                            "description": "IP Multicast Multipath Resilient (Boolean)"
+                                        },
+                                        "ip_multicast_rpf_prefer_nbr": {
+                                            "type": "boolean",
+                                            "title": "IP Multicast Rpf Prefer Nbr",
+                                            "description": "IP Multicast Rpf Prefer Nbr (Boolean)"
+                                        },
+                                        "ip_routing_multicast_holddown": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "integer",
+                                                    "maximum": 3600
+                                                },
+                                                {
+                                                    "type": "string",
+                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                }
+                                            ],
+                                            "title": "IP Routing Multicast Holddown",
+                                            "description": "IP Routing Multicast Holddown (Integer, String)"
+                                        },
+                                        "ip_routing_multicast_mfdm_buffer_route_count": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "integer",
+                                                    "minimum": 50,
+                                                    "maximum": 10000
+                                                },
+                                                {
+                                                    "type": "string",
+                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                }
+                                            ],
+                                            "title": "IP Routing Multicast Mfdm Buffer Route Count",
+                                            "description": "IP Routing Multicast Mfdm Buffer Route Count (Integer, String)"
+                                        },
                                         "hardware_access_list_tcam_region": {
                                             "type": "object",
                                             "additionalProperties": false,
@@ -214628,11 +214688,141 @@
                                                     ],
                                                     "title": "Loop Detection Port Recovery Interval",
                                                     "description": "Loop Detection Port Recovery Interval (Integer, String)"
+                                                },
+                                                "loop_detection_disable_vlans": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": false,
+                                                        "properties": {
+                                                            "vlans": {
+                                                                "type": "object",
+                                                                "additionalProperties": false,
+                                                                "properties": {
+                                                                    "ids": {
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "integer",
+                                                                                    "minimum": 1,
+                                                                                    "maximum": 4094
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "type": "string",
+                                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                            }
+                                                                        ],
+                                                                        "title": "Ids",
+                                                                        "description": "Ids (Array, String)"
+                                                                    },
+                                                                    "ranges": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "object",
+                                                                            "additionalProperties": false,
+                                                                            "properties": {
+                                                                                "from": {
+                                                                                    "anyOf": [
+                                                                                        {
+                                                                                            "type": "integer",
+                                                                                            "minimum": 1,
+                                                                                            "maximum": 4094
+                                                                                        },
+                                                                                        {
+                                                                                            "type": "string",
+                                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                        }
+                                                                                    ],
+                                                                                    "title": "From",
+                                                                                    "description": "From (Integer, String)"
+                                                                                },
+                                                                                "to": {
+                                                                                    "anyOf": [
+                                                                                        {
+                                                                                            "type": "integer",
+                                                                                            "minimum": 1,
+                                                                                            "maximum": 4094
+                                                                                        },
+                                                                                        {
+                                                                                            "type": "string",
+                                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                        }
+                                                                                    ],
+                                                                                    "title": "To",
+                                                                                    "description": "To (Integer, String)"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "from",
+                                                                                "to"
+                                                                            ]
+                                                                        },
+                                                                        "title": "Ranges",
+                                                                        "description": "Ranges (List - Object)\n\nElements:\n- from (required)\n- to (required)"
+                                                                    }
+                                                                },
+                                                                "required": [],
+                                                                "title": "Vlans",
+                                                                "description": "Vlans (Object)\n\nElements:\n- ids\n- ranges"
+                                                            },
+                                                            "ports": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "additionalProperties": false,
+                                                                    "properties": {
+                                                                        "interface_type": {
+                                                                            "anyOf": [
+                                                                                {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "ethernet",
+                                                                                        "port-channel"
+                                                                                    ]
+                                                                                },
+                                                                                {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                }
+                                                                            ],
+                                                                            "title": "Interface Type",
+                                                                            "description": "Interface Type (String, String)"
+                                                                        },
+                                                                        "interface_id": {
+                                                                            "anyOf": [
+                                                                                {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                {
+                                                                                    "type": "integer"
+                                                                                }
+                                                                            ],
+                                                                            "title": "Interface ID",
+                                                                            "description": "Interface ID (String, Integer)"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "interface_type",
+                                                                        "interface_id"
+                                                                    ]
+                                                                },
+                                                                "title": "Ports",
+                                                                "description": "Ports (List - Object)\n\nElements:\n- interface_type (required)\n- interface_id (required)"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "vlans"
+                                                        ]
+                                                    },
+                                                    "title": "Loop Detection Disable Vlans",
+                                                    "description": "Loop Detection Disable Vlans (List - Object)\n\nElements:\n- vlans (required)\n- ports"
                                                 }
                                             },
                                             "required": [],
                                             "title": "Ngoam",
-                                            "description": "Ngoam (Object)\n\nElements:\n- install_acl\n- loop_detection\n- loop_detection_periodic_probe_interval\n- loop_detection_port_recovery_interval"
+                                            "description": "Ngoam (Object)\n\nElements:\n- install_acl\n- loop_detection\n- loop_detection_periodic_probe_interval\n- loop_detection_port_recovery_interval\n- loop_detection_disable_vlans"
                                         },
                                         "erspan_origin_ip_address": {
                                             "anyOf": [
@@ -218495,7 +218685,7 @@
                                     },
                                     "required": [],
                                     "title": "System",
-                                    "description": "System (Object)\n\nElements:\n- hostname\n- mtu\n- nxapi\n- nv_overlay_vxlan_udp_port\n- nv_overlay_vxlan_udp_source_port_mode\n- nve_ipmc_index_size\n- nve_overlay_vlans\n- nve_infra_vlans\n- advertise_evpn_multicast\n- interface_vlan_autostate\n- hsrp_bfd\n- hsrp_timers_extended_hold\n- hypershield\n- ip_routing\n- ip_access_list_match_local_traffic\n- acllog_match_log_level\n- logging_ip_access_list\n- logging_level_ip\n- logging_level_poed\n- ip_redirect_syslog\n- ip_redirect_syslog_interval\n- ip_source_route\n- ip_dscp_lop\n- ip_tcp_mss\n- ip_tcp_path_mtu_discovery\n- ip_tcp_synwait_time\n- sockets_local_port_range_start_port\n- sockets_local_port_range_end_port\n- ip_load_sharing\n- ip_multicast_overlay_distributed_dr\n- ip_multicast_overlay_spt_only\n- hardware_access_list_tcam_region\n- hardware_ecmp_hash_offset_concatenation\n- hardware_ecmp_hash_offset_value\n- hardware_ecmp_hash_polynomial\n- ipv6_routing\n- ipv6_access_list_match_local_traffic\n- ipv6_adjacency_stale_timer\n- ipv6_adjacency_stale_timer_icmp\n- ipv6_redirect_syslog\n- ipv6_redirect_syslog_interval\n- boot\n- interface_breakout_modules\n- cfs_distribute\n- cfs_eth_distribute\n- cfs_ipv4_distribute\n- cfs_ipv4_mcast_address\n- cfs_ipv6_distribute\n- cfs_ipv6_mcast_address\n- cli_aliases\n- copp_profile\n- copp_rate_limit\n- control_plane_service_policy_input\n- ethernet\n- errdisable\n- mac_address_table\n- l2rib\n- ngoam\n- erspan_origin_ip_address\n- erspan_origin_ipv6_address\n- clock\n- icam_monitor_interval\n- icam_monitor_history\n- icam_monitor_scale\n- icam_monitor_scale_threshold_critical\n- icam_monitor_scale_threshold_info\n- icam_monitor_scale_threshold_warning\n- hardware\n- hardware_profile\n- hardware_qos\n- udfs\n- port_channel\n- switch_mode\n- dot1q_tunnel_transit_vlans\n- fabric_mode\n- default_reset_dei\n- routing\n- ssh\n- grpc\n- ip_ssh_source_interfaces\n- ip_ftp_source_interfaces\n- smart_licensing_transport\n- smart_licensing_url_cslu\n- line_console_exec_timeout\n- line_vty_access_class_in\n- line_vty_access_class_out\n- line_vty_exec_timeout\n- line_vty_session_limit\n- login_block_for\n- login_block_for_attempts\n- login_block_for_within\n- login_quiet_mode_access_class\n- vdcs\n- ttag_marker_interval\n- private_vlan_fex_trunk"
+                                    "description": "System (Object)\n\nElements:\n- hostname\n- mtu\n- nxapi\n- nv_overlay_vxlan_udp_port\n- nv_overlay_vxlan_udp_source_port_mode\n- nve_ipmc_index_size\n- nve_overlay_vlans\n- nve_infra_vlans\n- advertise_evpn_multicast\n- interface_vlan_autostate\n- hsrp_bfd\n- hsrp_timers_extended_hold\n- hypershield\n- ip_routing\n- ip_access_list_match_local_traffic\n- acllog_match_log_level\n- logging_ip_access_list\n- logging_level_ip\n- logging_level_poed\n- ip_redirect_syslog\n- ip_redirect_syslog_interval\n- ip_source_route\n- ip_dscp_lop\n- ip_tcp_mss\n- ip_tcp_path_mtu_discovery\n- ip_tcp_synwait_time\n- sockets_local_port_range_start_port\n- sockets_local_port_range_end_port\n- ip_load_sharing\n- ip_multicast_overlay_distributed_dr\n- ip_multicast_overlay_spt_only\n- ip_multicast_multipath\n- ip_multicast_multipath_resilient\n- ip_multicast_rpf_prefer_nbr\n- ip_routing_multicast_holddown\n- ip_routing_multicast_mfdm_buffer_route_count\n- hardware_access_list_tcam_region\n- hardware_ecmp_hash_offset_concatenation\n- hardware_ecmp_hash_offset_value\n- hardware_ecmp_hash_polynomial\n- ipv6_routing\n- ipv6_access_list_match_local_traffic\n- ipv6_adjacency_stale_timer\n- ipv6_adjacency_stale_timer_icmp\n- ipv6_redirect_syslog\n- ipv6_redirect_syslog_interval\n- boot\n- interface_breakout_modules\n- cfs_distribute\n- cfs_eth_distribute\n- cfs_ipv4_distribute\n- cfs_ipv4_mcast_address\n- cfs_ipv6_distribute\n- cfs_ipv6_mcast_address\n- cli_aliases\n- copp_profile\n- copp_rate_limit\n- control_plane_service_policy_input\n- ethernet\n- errdisable\n- mac_address_table\n- l2rib\n- ngoam\n- erspan_origin_ip_address\n- erspan_origin_ipv6_address\n- clock\n- icam_monitor_interval\n- icam_monitor_history\n- icam_monitor_scale\n- icam_monitor_scale_threshold_critical\n- icam_monitor_scale_threshold_info\n- icam_monitor_scale_threshold_warning\n- hardware\n- hardware_profile\n- hardware_qos\n- udfs\n- port_channel\n- switch_mode\n- dot1q_tunnel_transit_vlans\n- fabric_mode\n- default_reset_dei\n- routing\n- ssh\n- grpc\n- ip_ssh_source_interfaces\n- ip_ftp_source_interfaces\n- smart_licensing_transport\n- smart_licensing_url_cslu\n- line_console_exec_timeout\n- line_vty_access_class_in\n- line_vty_access_class_out\n- line_vty_exec_timeout\n- line_vty_session_limit\n- login_block_for\n- login_block_for_attempts\n- login_block_for_within\n- login_quiet_mode_access_class\n- vdcs\n- ttag_marker_interval\n- private_vlan_fex_trunk"
                                 },
                                 "telemetry": {
                                     "type": "object",
@@ -287084,6 +287274,66 @@
                                                 "title": "IP Multicast Overlay Spt Only",
                                                 "description": "IP Multicast Overlay Spt Only (Boolean)"
                                             },
+                                            "ip_multicast_multipath": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "none",
+                                                            "legacy",
+                                                            "s-g-hash",
+                                                            "s-g-hash-next-hop-based",
+                                                            "nbm",
+                                                            "sg-routerid"
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Multicast Multipath",
+                                                "description": "IP Multicast Multipath (String, String)"
+                                            },
+                                            "ip_multicast_multipath_resilient": {
+                                                "type": "boolean",
+                                                "title": "IP Multicast Multipath Resilient",
+                                                "description": "IP Multicast Multipath Resilient (Boolean)"
+                                            },
+                                            "ip_multicast_rpf_prefer_nbr": {
+                                                "type": "boolean",
+                                                "title": "IP Multicast Rpf Prefer Nbr",
+                                                "description": "IP Multicast Rpf Prefer Nbr (Boolean)"
+                                            },
+                                            "ip_routing_multicast_holddown": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "integer",
+                                                        "maximum": 3600
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Routing Multicast Holddown",
+                                                "description": "IP Routing Multicast Holddown (Integer, String)"
+                                            },
+                                            "ip_routing_multicast_mfdm_buffer_route_count": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "integer",
+                                                        "minimum": 50,
+                                                        "maximum": 10000
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Routing Multicast Mfdm Buffer Route Count",
+                                                "description": "IP Routing Multicast Mfdm Buffer Route Count (Integer, String)"
+                                            },
                                             "hardware_access_list_tcam_region": {
                                                 "type": "object",
                                                 "additionalProperties": false,
@@ -289307,11 +289557,141 @@
                                                         ],
                                                         "title": "Loop Detection Port Recovery Interval",
                                                         "description": "Loop Detection Port Recovery Interval (Integer, String)"
+                                                    },
+                                                    "loop_detection_disable_vlans": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "vlans": {
+                                                                    "type": "object",
+                                                                    "additionalProperties": false,
+                                                                    "properties": {
+                                                                        "ids": {
+                                                                            "anyOf": [
+                                                                                {
+                                                                                    "type": "array",
+                                                                                    "items": {
+                                                                                        "type": "integer",
+                                                                                        "minimum": 1,
+                                                                                        "maximum": 4094
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                }
+                                                                            ],
+                                                                            "title": "Ids",
+                                                                            "description": "Ids (Array, String)"
+                                                                        },
+                                                                        "ranges": {
+                                                                            "type": "array",
+                                                                            "items": {
+                                                                                "type": "object",
+                                                                                "additionalProperties": false,
+                                                                                "properties": {
+                                                                                    "from": {
+                                                                                        "anyOf": [
+                                                                                            {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 1,
+                                                                                                "maximum": 4094
+                                                                                            },
+                                                                                            {
+                                                                                                "type": "string",
+                                                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                            }
+                                                                                        ],
+                                                                                        "title": "From",
+                                                                                        "description": "From (Integer, String)"
+                                                                                    },
+                                                                                    "to": {
+                                                                                        "anyOf": [
+                                                                                            {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 1,
+                                                                                                "maximum": 4094
+                                                                                            },
+                                                                                            {
+                                                                                                "type": "string",
+                                                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                            }
+                                                                                        ],
+                                                                                        "title": "To",
+                                                                                        "description": "To (Integer, String)"
+                                                                                    }
+                                                                                },
+                                                                                "required": [
+                                                                                    "from",
+                                                                                    "to"
+                                                                                ]
+                                                                            },
+                                                                            "title": "Ranges",
+                                                                            "description": "Ranges (List - Object)\n\nElements:\n- from (required)\n- to (required)"
+                                                                        }
+                                                                    },
+                                                                    "required": [],
+                                                                    "title": "Vlans",
+                                                                    "description": "Vlans (Object)\n\nElements:\n- ids\n- ranges"
+                                                                },
+                                                                "ports": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "additionalProperties": false,
+                                                                        "properties": {
+                                                                            "interface_type": {
+                                                                                "anyOf": [
+                                                                                    {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "ethernet",
+                                                                                            "port-channel"
+                                                                                        ]
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "string",
+                                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                    }
+                                                                                ],
+                                                                                "title": "Interface Type",
+                                                                                "description": "Interface Type (String, String)"
+                                                                            },
+                                                                            "interface_id": {
+                                                                                "anyOf": [
+                                                                                    {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "integer"
+                                                                                    }
+                                                                                ],
+                                                                                "title": "Interface ID",
+                                                                                "description": "Interface ID (String, Integer)"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "interface_type",
+                                                                            "interface_id"
+                                                                        ]
+                                                                    },
+                                                                    "title": "Ports",
+                                                                    "description": "Ports (List - Object)\n\nElements:\n- interface_type (required)\n- interface_id (required)"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "vlans"
+                                                            ]
+                                                        },
+                                                        "title": "Loop Detection Disable Vlans",
+                                                        "description": "Loop Detection Disable Vlans (List - Object)\n\nElements:\n- vlans (required)\n- ports"
                                                     }
                                                 },
                                                 "required": [],
                                                 "title": "Ngoam",
-                                                "description": "Ngoam (Object)\n\nElements:\n- install_acl\n- loop_detection\n- loop_detection_periodic_probe_interval\n- loop_detection_port_recovery_interval"
+                                                "description": "Ngoam (Object)\n\nElements:\n- install_acl\n- loop_detection\n- loop_detection_periodic_probe_interval\n- loop_detection_port_recovery_interval\n- loop_detection_disable_vlans"
                                             },
                                             "erspan_origin_ip_address": {
                                                 "anyOf": [
@@ -293174,7 +293554,7 @@
                                         },
                                         "required": [],
                                         "title": "System",
-                                        "description": "System (Object)\n\nElements:\n- hostname\n- mtu\n- nxapi\n- nv_overlay_vxlan_udp_port\n- nv_overlay_vxlan_udp_source_port_mode\n- nve_ipmc_index_size\n- nve_overlay_vlans\n- nve_infra_vlans\n- advertise_evpn_multicast\n- interface_vlan_autostate\n- hsrp_bfd\n- hsrp_timers_extended_hold\n- hypershield\n- ip_routing\n- ip_access_list_match_local_traffic\n- acllog_match_log_level\n- logging_ip_access_list\n- logging_level_ip\n- logging_level_poed\n- ip_redirect_syslog\n- ip_redirect_syslog_interval\n- ip_source_route\n- ip_dscp_lop\n- ip_tcp_mss\n- ip_tcp_path_mtu_discovery\n- ip_tcp_synwait_time\n- sockets_local_port_range_start_port\n- sockets_local_port_range_end_port\n- ip_load_sharing\n- ip_multicast_overlay_distributed_dr\n- ip_multicast_overlay_spt_only\n- hardware_access_list_tcam_region\n- hardware_ecmp_hash_offset_concatenation\n- hardware_ecmp_hash_offset_value\n- hardware_ecmp_hash_polynomial\n- ipv6_routing\n- ipv6_access_list_match_local_traffic\n- ipv6_adjacency_stale_timer\n- ipv6_adjacency_stale_timer_icmp\n- ipv6_redirect_syslog\n- ipv6_redirect_syslog_interval\n- boot\n- interface_breakout_modules\n- cfs_distribute\n- cfs_eth_distribute\n- cfs_ipv4_distribute\n- cfs_ipv4_mcast_address\n- cfs_ipv6_distribute\n- cfs_ipv6_mcast_address\n- cli_aliases\n- copp_profile\n- copp_rate_limit\n- control_plane_service_policy_input\n- ethernet\n- errdisable\n- mac_address_table\n- l2rib\n- ngoam\n- erspan_origin_ip_address\n- erspan_origin_ipv6_address\n- clock\n- icam_monitor_interval\n- icam_monitor_history\n- icam_monitor_scale\n- icam_monitor_scale_threshold_critical\n- icam_monitor_scale_threshold_info\n- icam_monitor_scale_threshold_warning\n- hardware\n- hardware_profile\n- hardware_qos\n- udfs\n- port_channel\n- switch_mode\n- dot1q_tunnel_transit_vlans\n- fabric_mode\n- default_reset_dei\n- routing\n- ssh\n- grpc\n- ip_ssh_source_interfaces\n- ip_ftp_source_interfaces\n- smart_licensing_transport\n- smart_licensing_url_cslu\n- line_console_exec_timeout\n- line_vty_access_class_in\n- line_vty_access_class_out\n- line_vty_exec_timeout\n- line_vty_session_limit\n- login_block_for\n- login_block_for_attempts\n- login_block_for_within\n- login_quiet_mode_access_class\n- vdcs\n- ttag_marker_interval\n- private_vlan_fex_trunk"
+                                        "description": "System (Object)\n\nElements:\n- hostname\n- mtu\n- nxapi\n- nv_overlay_vxlan_udp_port\n- nv_overlay_vxlan_udp_source_port_mode\n- nve_ipmc_index_size\n- nve_overlay_vlans\n- nve_infra_vlans\n- advertise_evpn_multicast\n- interface_vlan_autostate\n- hsrp_bfd\n- hsrp_timers_extended_hold\n- hypershield\n- ip_routing\n- ip_access_list_match_local_traffic\n- acllog_match_log_level\n- logging_ip_access_list\n- logging_level_ip\n- logging_level_poed\n- ip_redirect_syslog\n- ip_redirect_syslog_interval\n- ip_source_route\n- ip_dscp_lop\n- ip_tcp_mss\n- ip_tcp_path_mtu_discovery\n- ip_tcp_synwait_time\n- sockets_local_port_range_start_port\n- sockets_local_port_range_end_port\n- ip_load_sharing\n- ip_multicast_overlay_distributed_dr\n- ip_multicast_overlay_spt_only\n- ip_multicast_multipath\n- ip_multicast_multipath_resilient\n- ip_multicast_rpf_prefer_nbr\n- ip_routing_multicast_holddown\n- ip_routing_multicast_mfdm_buffer_route_count\n- hardware_access_list_tcam_region\n- hardware_ecmp_hash_offset_concatenation\n- hardware_ecmp_hash_offset_value\n- hardware_ecmp_hash_polynomial\n- ipv6_routing\n- ipv6_access_list_match_local_traffic\n- ipv6_adjacency_stale_timer\n- ipv6_adjacency_stale_timer_icmp\n- ipv6_redirect_syslog\n- ipv6_redirect_syslog_interval\n- boot\n- interface_breakout_modules\n- cfs_distribute\n- cfs_eth_distribute\n- cfs_ipv4_distribute\n- cfs_ipv4_mcast_address\n- cfs_ipv6_distribute\n- cfs_ipv6_mcast_address\n- cli_aliases\n- copp_profile\n- copp_rate_limit\n- control_plane_service_policy_input\n- ethernet\n- errdisable\n- mac_address_table\n- l2rib\n- ngoam\n- erspan_origin_ip_address\n- erspan_origin_ipv6_address\n- clock\n- icam_monitor_interval\n- icam_monitor_history\n- icam_monitor_scale\n- icam_monitor_scale_threshold_critical\n- icam_monitor_scale_threshold_info\n- icam_monitor_scale_threshold_warning\n- hardware\n- hardware_profile\n- hardware_qos\n- udfs\n- port_channel\n- switch_mode\n- dot1q_tunnel_transit_vlans\n- fabric_mode\n- default_reset_dei\n- routing\n- ssh\n- grpc\n- ip_ssh_source_interfaces\n- ip_ftp_source_interfaces\n- smart_licensing_transport\n- smart_licensing_url_cslu\n- line_console_exec_timeout\n- line_vty_access_class_in\n- line_vty_access_class_out\n- line_vty_exec_timeout\n- line_vty_session_limit\n- login_block_for\n- login_block_for_attempts\n- login_block_for_within\n- login_quiet_mode_access_class\n- vdcs\n- ttag_marker_interval\n- private_vlan_fex_trunk"
                                     },
                                     "telemetry": {
                                         "type": "object",
@@ -361801,6 +362181,66 @@
                                                 "title": "IP Multicast Overlay Spt Only",
                                                 "description": "IP Multicast Overlay Spt Only (Boolean)"
                                             },
+                                            "ip_multicast_multipath": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "none",
+                                                            "legacy",
+                                                            "s-g-hash",
+                                                            "s-g-hash-next-hop-based",
+                                                            "nbm",
+                                                            "sg-routerid"
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Multicast Multipath",
+                                                "description": "IP Multicast Multipath (String, String)"
+                                            },
+                                            "ip_multicast_multipath_resilient": {
+                                                "type": "boolean",
+                                                "title": "IP Multicast Multipath Resilient",
+                                                "description": "IP Multicast Multipath Resilient (Boolean)"
+                                            },
+                                            "ip_multicast_rpf_prefer_nbr": {
+                                                "type": "boolean",
+                                                "title": "IP Multicast Rpf Prefer Nbr",
+                                                "description": "IP Multicast Rpf Prefer Nbr (Boolean)"
+                                            },
+                                            "ip_routing_multicast_holddown": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "integer",
+                                                        "maximum": 3600
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Routing Multicast Holddown",
+                                                "description": "IP Routing Multicast Holddown (Integer, String)"
+                                            },
+                                            "ip_routing_multicast_mfdm_buffer_route_count": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "integer",
+                                                        "minimum": 50,
+                                                        "maximum": 10000
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Routing Multicast Mfdm Buffer Route Count",
+                                                "description": "IP Routing Multicast Mfdm Buffer Route Count (Integer, String)"
+                                            },
                                             "hardware_access_list_tcam_region": {
                                                 "type": "object",
                                                 "additionalProperties": false,
@@ -364024,11 +364464,141 @@
                                                         ],
                                                         "title": "Loop Detection Port Recovery Interval",
                                                         "description": "Loop Detection Port Recovery Interval (Integer, String)"
+                                                    },
+                                                    "loop_detection_disable_vlans": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "vlans": {
+                                                                    "type": "object",
+                                                                    "additionalProperties": false,
+                                                                    "properties": {
+                                                                        "ids": {
+                                                                            "anyOf": [
+                                                                                {
+                                                                                    "type": "array",
+                                                                                    "items": {
+                                                                                        "type": "integer",
+                                                                                        "minimum": 1,
+                                                                                        "maximum": 4094
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                }
+                                                                            ],
+                                                                            "title": "Ids",
+                                                                            "description": "Ids (Array, String)"
+                                                                        },
+                                                                        "ranges": {
+                                                                            "type": "array",
+                                                                            "items": {
+                                                                                "type": "object",
+                                                                                "additionalProperties": false,
+                                                                                "properties": {
+                                                                                    "from": {
+                                                                                        "anyOf": [
+                                                                                            {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 1,
+                                                                                                "maximum": 4094
+                                                                                            },
+                                                                                            {
+                                                                                                "type": "string",
+                                                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                            }
+                                                                                        ],
+                                                                                        "title": "From",
+                                                                                        "description": "From (Integer, String)"
+                                                                                    },
+                                                                                    "to": {
+                                                                                        "anyOf": [
+                                                                                            {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 1,
+                                                                                                "maximum": 4094
+                                                                                            },
+                                                                                            {
+                                                                                                "type": "string",
+                                                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                            }
+                                                                                        ],
+                                                                                        "title": "To",
+                                                                                        "description": "To (Integer, String)"
+                                                                                    }
+                                                                                },
+                                                                                "required": [
+                                                                                    "from",
+                                                                                    "to"
+                                                                                ]
+                                                                            },
+                                                                            "title": "Ranges",
+                                                                            "description": "Ranges (List - Object)\n\nElements:\n- from (required)\n- to (required)"
+                                                                        }
+                                                                    },
+                                                                    "required": [],
+                                                                    "title": "Vlans",
+                                                                    "description": "Vlans (Object)\n\nElements:\n- ids\n- ranges"
+                                                                },
+                                                                "ports": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "additionalProperties": false,
+                                                                        "properties": {
+                                                                            "interface_type": {
+                                                                                "anyOf": [
+                                                                                    {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "ethernet",
+                                                                                            "port-channel"
+                                                                                        ]
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "string",
+                                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                    }
+                                                                                ],
+                                                                                "title": "Interface Type",
+                                                                                "description": "Interface Type (String, String)"
+                                                                            },
+                                                                            "interface_id": {
+                                                                                "anyOf": [
+                                                                                    {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "integer"
+                                                                                    }
+                                                                                ],
+                                                                                "title": "Interface ID",
+                                                                                "description": "Interface ID (String, Integer)"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "interface_type",
+                                                                            "interface_id"
+                                                                        ]
+                                                                    },
+                                                                    "title": "Ports",
+                                                                    "description": "Ports (List - Object)\n\nElements:\n- interface_type (required)\n- interface_id (required)"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "vlans"
+                                                            ]
+                                                        },
+                                                        "title": "Loop Detection Disable Vlans",
+                                                        "description": "Loop Detection Disable Vlans (List - Object)\n\nElements:\n- vlans (required)\n- ports"
                                                     }
                                                 },
                                                 "required": [],
                                                 "title": "Ngoam",
-                                                "description": "Ngoam (Object)\n\nElements:\n- install_acl\n- loop_detection\n- loop_detection_periodic_probe_interval\n- loop_detection_port_recovery_interval"
+                                                "description": "Ngoam (Object)\n\nElements:\n- install_acl\n- loop_detection\n- loop_detection_periodic_probe_interval\n- loop_detection_port_recovery_interval\n- loop_detection_disable_vlans"
                                             },
                                             "erspan_origin_ip_address": {
                                                 "anyOf": [
@@ -367891,7 +368461,7 @@
                                         },
                                         "required": [],
                                         "title": "System",
-                                        "description": "System (Object)\n\nElements:\n- hostname\n- mtu\n- nxapi\n- nv_overlay_vxlan_udp_port\n- nv_overlay_vxlan_udp_source_port_mode\n- nve_ipmc_index_size\n- nve_overlay_vlans\n- nve_infra_vlans\n- advertise_evpn_multicast\n- interface_vlan_autostate\n- hsrp_bfd\n- hsrp_timers_extended_hold\n- hypershield\n- ip_routing\n- ip_access_list_match_local_traffic\n- acllog_match_log_level\n- logging_ip_access_list\n- logging_level_ip\n- logging_level_poed\n- ip_redirect_syslog\n- ip_redirect_syslog_interval\n- ip_source_route\n- ip_dscp_lop\n- ip_tcp_mss\n- ip_tcp_path_mtu_discovery\n- ip_tcp_synwait_time\n- sockets_local_port_range_start_port\n- sockets_local_port_range_end_port\n- ip_load_sharing\n- ip_multicast_overlay_distributed_dr\n- ip_multicast_overlay_spt_only\n- hardware_access_list_tcam_region\n- hardware_ecmp_hash_offset_concatenation\n- hardware_ecmp_hash_offset_value\n- hardware_ecmp_hash_polynomial\n- ipv6_routing\n- ipv6_access_list_match_local_traffic\n- ipv6_adjacency_stale_timer\n- ipv6_adjacency_stale_timer_icmp\n- ipv6_redirect_syslog\n- ipv6_redirect_syslog_interval\n- boot\n- interface_breakout_modules\n- cfs_distribute\n- cfs_eth_distribute\n- cfs_ipv4_distribute\n- cfs_ipv4_mcast_address\n- cfs_ipv6_distribute\n- cfs_ipv6_mcast_address\n- cli_aliases\n- copp_profile\n- copp_rate_limit\n- control_plane_service_policy_input\n- ethernet\n- errdisable\n- mac_address_table\n- l2rib\n- ngoam\n- erspan_origin_ip_address\n- erspan_origin_ipv6_address\n- clock\n- icam_monitor_interval\n- icam_monitor_history\n- icam_monitor_scale\n- icam_monitor_scale_threshold_critical\n- icam_monitor_scale_threshold_info\n- icam_monitor_scale_threshold_warning\n- hardware\n- hardware_profile\n- hardware_qos\n- udfs\n- port_channel\n- switch_mode\n- dot1q_tunnel_transit_vlans\n- fabric_mode\n- default_reset_dei\n- routing\n- ssh\n- grpc\n- ip_ssh_source_interfaces\n- ip_ftp_source_interfaces\n- smart_licensing_transport\n- smart_licensing_url_cslu\n- line_console_exec_timeout\n- line_vty_access_class_in\n- line_vty_access_class_out\n- line_vty_exec_timeout\n- line_vty_session_limit\n- login_block_for\n- login_block_for_attempts\n- login_block_for_within\n- login_quiet_mode_access_class\n- vdcs\n- ttag_marker_interval\n- private_vlan_fex_trunk"
+                                        "description": "System (Object)\n\nElements:\n- hostname\n- mtu\n- nxapi\n- nv_overlay_vxlan_udp_port\n- nv_overlay_vxlan_udp_source_port_mode\n- nve_ipmc_index_size\n- nve_overlay_vlans\n- nve_infra_vlans\n- advertise_evpn_multicast\n- interface_vlan_autostate\n- hsrp_bfd\n- hsrp_timers_extended_hold\n- hypershield\n- ip_routing\n- ip_access_list_match_local_traffic\n- acllog_match_log_level\n- logging_ip_access_list\n- logging_level_ip\n- logging_level_poed\n- ip_redirect_syslog\n- ip_redirect_syslog_interval\n- ip_source_route\n- ip_dscp_lop\n- ip_tcp_mss\n- ip_tcp_path_mtu_discovery\n- ip_tcp_synwait_time\n- sockets_local_port_range_start_port\n- sockets_local_port_range_end_port\n- ip_load_sharing\n- ip_multicast_overlay_distributed_dr\n- ip_multicast_overlay_spt_only\n- ip_multicast_multipath\n- ip_multicast_multipath_resilient\n- ip_multicast_rpf_prefer_nbr\n- ip_routing_multicast_holddown\n- ip_routing_multicast_mfdm_buffer_route_count\n- hardware_access_list_tcam_region\n- hardware_ecmp_hash_offset_concatenation\n- hardware_ecmp_hash_offset_value\n- hardware_ecmp_hash_polynomial\n- ipv6_routing\n- ipv6_access_list_match_local_traffic\n- ipv6_adjacency_stale_timer\n- ipv6_adjacency_stale_timer_icmp\n- ipv6_redirect_syslog\n- ipv6_redirect_syslog_interval\n- boot\n- interface_breakout_modules\n- cfs_distribute\n- cfs_eth_distribute\n- cfs_ipv4_distribute\n- cfs_ipv4_mcast_address\n- cfs_ipv6_distribute\n- cfs_ipv6_mcast_address\n- cli_aliases\n- copp_profile\n- copp_rate_limit\n- control_plane_service_policy_input\n- ethernet\n- errdisable\n- mac_address_table\n- l2rib\n- ngoam\n- erspan_origin_ip_address\n- erspan_origin_ipv6_address\n- clock\n- icam_monitor_interval\n- icam_monitor_history\n- icam_monitor_scale\n- icam_monitor_scale_threshold_critical\n- icam_monitor_scale_threshold_info\n- icam_monitor_scale_threshold_warning\n- hardware\n- hardware_profile\n- hardware_qos\n- udfs\n- port_channel\n- switch_mode\n- dot1q_tunnel_transit_vlans\n- fabric_mode\n- default_reset_dei\n- routing\n- ssh\n- grpc\n- ip_ssh_source_interfaces\n- ip_ftp_source_interfaces\n- smart_licensing_transport\n- smart_licensing_url_cslu\n- line_console_exec_timeout\n- line_vty_access_class_in\n- line_vty_access_class_out\n- line_vty_exec_timeout\n- line_vty_session_limit\n- login_block_for\n- login_block_for_attempts\n- login_block_for_within\n- login_quiet_mode_access_class\n- vdcs\n- ttag_marker_interval\n- private_vlan_fex_trunk"
                                     },
                                     "telemetry": {
                                         "type": "object",
@@ -446925,6 +447495,66 @@
                                                 "title": "IP Multicast Overlay Spt Only",
                                                 "description": "IP Multicast Overlay Spt Only (Boolean)"
                                             },
+                                            "ip_multicast_multipath": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "none",
+                                                            "legacy",
+                                                            "s-g-hash",
+                                                            "s-g-hash-next-hop-based",
+                                                            "nbm",
+                                                            "sg-routerid"
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Multicast Multipath",
+                                                "description": "IP Multicast Multipath (String, String)"
+                                            },
+                                            "ip_multicast_multipath_resilient": {
+                                                "type": "boolean",
+                                                "title": "IP Multicast Multipath Resilient",
+                                                "description": "IP Multicast Multipath Resilient (Boolean)"
+                                            },
+                                            "ip_multicast_rpf_prefer_nbr": {
+                                                "type": "boolean",
+                                                "title": "IP Multicast Rpf Prefer Nbr",
+                                                "description": "IP Multicast Rpf Prefer Nbr (Boolean)"
+                                            },
+                                            "ip_routing_multicast_holddown": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "integer",
+                                                        "maximum": 3600
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Routing Multicast Holddown",
+                                                "description": "IP Routing Multicast Holddown (Integer, String)"
+                                            },
+                                            "ip_routing_multicast_mfdm_buffer_route_count": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "integer",
+                                                        "minimum": 50,
+                                                        "maximum": 10000
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "IP Routing Multicast Mfdm Buffer Route Count",
+                                                "description": "IP Routing Multicast Mfdm Buffer Route Count (Integer, String)"
+                                            },
                                             "hardware_access_list_tcam_region": {
                                                 "type": "object",
                                                 "additionalProperties": false,
@@ -449148,11 +449778,141 @@
                                                         ],
                                                         "title": "Loop Detection Port Recovery Interval",
                                                         "description": "Loop Detection Port Recovery Interval (Integer, String)"
+                                                    },
+                                                    "loop_detection_disable_vlans": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "vlans": {
+                                                                    "type": "object",
+                                                                    "additionalProperties": false,
+                                                                    "properties": {
+                                                                        "ids": {
+                                                                            "anyOf": [
+                                                                                {
+                                                                                    "type": "array",
+                                                                                    "items": {
+                                                                                        "type": "integer",
+                                                                                        "minimum": 1,
+                                                                                        "maximum": 4094
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                }
+                                                                            ],
+                                                                            "title": "Ids",
+                                                                            "description": "Ids (Array, String)"
+                                                                        },
+                                                                        "ranges": {
+                                                                            "type": "array",
+                                                                            "items": {
+                                                                                "type": "object",
+                                                                                "additionalProperties": false,
+                                                                                "properties": {
+                                                                                    "from": {
+                                                                                        "anyOf": [
+                                                                                            {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 1,
+                                                                                                "maximum": 4094
+                                                                                            },
+                                                                                            {
+                                                                                                "type": "string",
+                                                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                            }
+                                                                                        ],
+                                                                                        "title": "From",
+                                                                                        "description": "From (Integer, String)"
+                                                                                    },
+                                                                                    "to": {
+                                                                                        "anyOf": [
+                                                                                            {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 1,
+                                                                                                "maximum": 4094
+                                                                                            },
+                                                                                            {
+                                                                                                "type": "string",
+                                                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                            }
+                                                                                        ],
+                                                                                        "title": "To",
+                                                                                        "description": "To (Integer, String)"
+                                                                                    }
+                                                                                },
+                                                                                "required": [
+                                                                                    "from",
+                                                                                    "to"
+                                                                                ]
+                                                                            },
+                                                                            "title": "Ranges",
+                                                                            "description": "Ranges (List - Object)\n\nElements:\n- from (required)\n- to (required)"
+                                                                        }
+                                                                    },
+                                                                    "required": [],
+                                                                    "title": "Vlans",
+                                                                    "description": "Vlans (Object)\n\nElements:\n- ids\n- ranges"
+                                                                },
+                                                                "ports": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "additionalProperties": false,
+                                                                        "properties": {
+                                                                            "interface_type": {
+                                                                                "anyOf": [
+                                                                                    {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "ethernet",
+                                                                                            "port-channel"
+                                                                                        ]
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "string",
+                                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                    }
+                                                                                ],
+                                                                                "title": "Interface Type",
+                                                                                "description": "Interface Type (String, String)"
+                                                                            },
+                                                                            "interface_id": {
+                                                                                "anyOf": [
+                                                                                    {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "integer"
+                                                                                    }
+                                                                                ],
+                                                                                "title": "Interface ID",
+                                                                                "description": "Interface ID (String, Integer)"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "interface_type",
+                                                                            "interface_id"
+                                                                        ]
+                                                                    },
+                                                                    "title": "Ports",
+                                                                    "description": "Ports (List - Object)\n\nElements:\n- interface_type (required)\n- interface_id (required)"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "vlans"
+                                                            ]
+                                                        },
+                                                        "title": "Loop Detection Disable Vlans",
+                                                        "description": "Loop Detection Disable Vlans (List - Object)\n\nElements:\n- vlans (required)\n- ports"
                                                     }
                                                 },
                                                 "required": [],
                                                 "title": "Ngoam",
-                                                "description": "Ngoam (Object)\n\nElements:\n- install_acl\n- loop_detection\n- loop_detection_periodic_probe_interval\n- loop_detection_port_recovery_interval"
+                                                "description": "Ngoam (Object)\n\nElements:\n- install_acl\n- loop_detection\n- loop_detection_periodic_probe_interval\n- loop_detection_port_recovery_interval\n- loop_detection_disable_vlans"
                                             },
                                             "erspan_origin_ip_address": {
                                                 "anyOf": [
@@ -453015,7 +453775,7 @@
                                         },
                                         "required": [],
                                         "title": "System",
-                                        "description": "System (Object)\n\nElements:\n- hostname\n- mtu\n- nxapi\n- nv_overlay_vxlan_udp_port\n- nv_overlay_vxlan_udp_source_port_mode\n- nve_ipmc_index_size\n- nve_overlay_vlans\n- nve_infra_vlans\n- advertise_evpn_multicast\n- interface_vlan_autostate\n- hsrp_bfd\n- hsrp_timers_extended_hold\n- hypershield\n- ip_routing\n- ip_access_list_match_local_traffic\n- acllog_match_log_level\n- logging_ip_access_list\n- logging_level_ip\n- logging_level_poed\n- ip_redirect_syslog\n- ip_redirect_syslog_interval\n- ip_source_route\n- ip_dscp_lop\n- ip_tcp_mss\n- ip_tcp_path_mtu_discovery\n- ip_tcp_synwait_time\n- sockets_local_port_range_start_port\n- sockets_local_port_range_end_port\n- ip_load_sharing\n- ip_multicast_overlay_distributed_dr\n- ip_multicast_overlay_spt_only\n- hardware_access_list_tcam_region\n- hardware_ecmp_hash_offset_concatenation\n- hardware_ecmp_hash_offset_value\n- hardware_ecmp_hash_polynomial\n- ipv6_routing\n- ipv6_access_list_match_local_traffic\n- ipv6_adjacency_stale_timer\n- ipv6_adjacency_stale_timer_icmp\n- ipv6_redirect_syslog\n- ipv6_redirect_syslog_interval\n- boot\n- interface_breakout_modules\n- cfs_distribute\n- cfs_eth_distribute\n- cfs_ipv4_distribute\n- cfs_ipv4_mcast_address\n- cfs_ipv6_distribute\n- cfs_ipv6_mcast_address\n- cli_aliases\n- copp_profile\n- copp_rate_limit\n- control_plane_service_policy_input\n- ethernet\n- errdisable\n- mac_address_table\n- l2rib\n- ngoam\n- erspan_origin_ip_address\n- erspan_origin_ipv6_address\n- clock\n- icam_monitor_interval\n- icam_monitor_history\n- icam_monitor_scale\n- icam_monitor_scale_threshold_critical\n- icam_monitor_scale_threshold_info\n- icam_monitor_scale_threshold_warning\n- hardware\n- hardware_profile\n- hardware_qos\n- udfs\n- port_channel\n- switch_mode\n- dot1q_tunnel_transit_vlans\n- fabric_mode\n- default_reset_dei\n- routing\n- ssh\n- grpc\n- ip_ssh_source_interfaces\n- ip_ftp_source_interfaces\n- smart_licensing_transport\n- smart_licensing_url_cslu\n- line_console_exec_timeout\n- line_vty_access_class_in\n- line_vty_access_class_out\n- line_vty_exec_timeout\n- line_vty_session_limit\n- login_block_for\n- login_block_for_attempts\n- login_block_for_within\n- login_quiet_mode_access_class\n- vdcs\n- ttag_marker_interval\n- private_vlan_fex_trunk"
+                                        "description": "System (Object)\n\nElements:\n- hostname\n- mtu\n- nxapi\n- nv_overlay_vxlan_udp_port\n- nv_overlay_vxlan_udp_source_port_mode\n- nve_ipmc_index_size\n- nve_overlay_vlans\n- nve_infra_vlans\n- advertise_evpn_multicast\n- interface_vlan_autostate\n- hsrp_bfd\n- hsrp_timers_extended_hold\n- hypershield\n- ip_routing\n- ip_access_list_match_local_traffic\n- acllog_match_log_level\n- logging_ip_access_list\n- logging_level_ip\n- logging_level_poed\n- ip_redirect_syslog\n- ip_redirect_syslog_interval\n- ip_source_route\n- ip_dscp_lop\n- ip_tcp_mss\n- ip_tcp_path_mtu_discovery\n- ip_tcp_synwait_time\n- sockets_local_port_range_start_port\n- sockets_local_port_range_end_port\n- ip_load_sharing\n- ip_multicast_overlay_distributed_dr\n- ip_multicast_overlay_spt_only\n- ip_multicast_multipath\n- ip_multicast_multipath_resilient\n- ip_multicast_rpf_prefer_nbr\n- ip_routing_multicast_holddown\n- ip_routing_multicast_mfdm_buffer_route_count\n- hardware_access_list_tcam_region\n- hardware_ecmp_hash_offset_concatenation\n- hardware_ecmp_hash_offset_value\n- hardware_ecmp_hash_polynomial\n- ipv6_routing\n- ipv6_access_list_match_local_traffic\n- ipv6_adjacency_stale_timer\n- ipv6_adjacency_stale_timer_icmp\n- ipv6_redirect_syslog\n- ipv6_redirect_syslog_interval\n- boot\n- interface_breakout_modules\n- cfs_distribute\n- cfs_eth_distribute\n- cfs_ipv4_distribute\n- cfs_ipv4_mcast_address\n- cfs_ipv6_distribute\n- cfs_ipv6_mcast_address\n- cli_aliases\n- copp_profile\n- copp_rate_limit\n- control_plane_service_policy_input\n- ethernet\n- errdisable\n- mac_address_table\n- l2rib\n- ngoam\n- erspan_origin_ip_address\n- erspan_origin_ipv6_address\n- clock\n- icam_monitor_interval\n- icam_monitor_history\n- icam_monitor_scale\n- icam_monitor_scale_threshold_critical\n- icam_monitor_scale_threshold_info\n- icam_monitor_scale_threshold_warning\n- hardware\n- hardware_profile\n- hardware_qos\n- udfs\n- port_channel\n- switch_mode\n- dot1q_tunnel_transit_vlans\n- fabric_mode\n- default_reset_dei\n- routing\n- ssh\n- grpc\n- ip_ssh_source_interfaces\n- ip_ftp_source_interfaces\n- smart_licensing_transport\n- smart_licensing_url_cslu\n- line_console_exec_timeout\n- line_vty_access_class_in\n- line_vty_access_class_out\n- line_vty_exec_timeout\n- line_vty_session_limit\n- login_block_for\n- login_block_for_attempts\n- login_block_for_within\n- login_quiet_mode_access_class\n- vdcs\n- ttag_marker_interval\n- private_vlan_fex_trunk"
                                     },
                                     "telemetry": {
                                         "type": "object",
