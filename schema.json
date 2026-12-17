@@ -544944,6 +544944,22 @@
                                                         "title": "Ipv4 Flow Monitors Output",
                                                         "description": "Ipv4 Flow Monitors Output (List - String)"
                                                     },
+                                                    "ipv6_flow_monitors_input": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "title": "IPv6 Flow Monitors Input",
+                                                        "description": "IPv6 Flow Monitors Input (List - String)"
+                                                    },
+                                                    "ipv6_flow_monitors_output": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "title": "IPv6 Flow Monitors Output",
+                                                        "description": "IPv6 Flow Monitors Output (List - String)"
+                                                    },
                                                     "mobility_anchors": {
                                                         "type": "array",
                                                         "items": {
@@ -545015,6 +545031,75 @@
                                                         "type": "boolean",
                                                         "title": "Http Tlv Caching",
                                                         "description": "Http Tlv Caching (Boolean)"
+                                                    },
+                                                    "autoqos_mode": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "enterprise-avc",
+                                                                    "voice",
+                                                                    "guest",
+                                                                    "fastlane"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Autoqos Mode",
+                                                        "description": "Autoqos Mode (String, String)"
+                                                    },
+                                                    "ipv4_dhcp_required": {
+                                                        "type": "boolean",
+                                                        "title": "Ipv4 DHCP Required",
+                                                        "description": "Ipv4 DHCP Required (Boolean)"
+                                                    },
+                                                    "ipv4_arp_proxy": {
+                                                        "type": "boolean",
+                                                        "title": "Ipv4 ARP Proxy",
+                                                        "description": "Ipv4 ARP Proxy (Boolean)"
+                                                    },
+                                                    "radius_profiling": {
+                                                        "type": "boolean",
+                                                        "title": "Radius Profiling",
+                                                        "description": "Radius Profiling (Boolean)"
+                                                    },
+                                                    "accounting_interim": {
+                                                        "type": "boolean",
+                                                        "title": "Accounting Interim",
+                                                        "description": "Accounting Interim (Boolean)"
+                                                    },
+                                                    "exclusionlist": {
+                                                        "type": "boolean",
+                                                        "title": "Exclusionlist",
+                                                        "description": "Exclusionlist (Boolean)"
+                                                    },
+                                                    "multicast_vlan": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "maximum": 4094
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Multicast Vlan",
+                                                        "description": "Multicast Vlan (Integer, String)"
+                                                    },
+                                                    "service_policy_client_input": {
+                                                        "type": "string",
+                                                        "title": "Service Policy Client Input",
+                                                        "description": "Service Policy Client Input (String)"
+                                                    },
+                                                    "service_policy_client_output": {
+                                                        "type": "string",
+                                                        "title": "Service Policy Client Output",
+                                                        "description": "Service Policy Client Output (String)"
                                                     }
                                                 },
                                                 "required": [
@@ -545022,7 +545107,7 @@
                                                 ]
                                             },
                                             "title": "Policy Profiles",
-                                            "description": "Policy Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- shutdown\n- vlan\n- aaa_override\n- accounting_list\n- session_timeout\n- idle_timeout\n- exclusionlist_timeout\n- ipv4_acl\n- ipv6_acl\n- ipv4_flow_monitors_input\n- ipv4_flow_monitors_output\n- mobility_anchors\n- nac\n- service_policy_input\n- service_policy_output\n- static_ip_mobility\n- dhcp_tlv_caching\n- http_tlv_caching"
+                                            "description": "Policy Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- shutdown\n- vlan\n- aaa_override\n- accounting_list\n- session_timeout\n- idle_timeout\n- exclusionlist_timeout\n- ipv4_acl\n- ipv6_acl\n- ipv4_flow_monitors_input\n- ipv4_flow_monitors_output\n- ipv6_flow_monitors_input\n- ipv6_flow_monitors_output\n- mobility_anchors\n- nac\n- service_policy_input\n- service_policy_output\n- static_ip_mobility\n- dhcp_tlv_caching\n- http_tlv_caching\n- autoqos_mode\n- ipv4_dhcp_required\n- ipv4_arp_proxy\n- radius_profiling\n- accounting_interim\n- exclusionlist\n- multicast_vlan\n- service_policy_client_input\n- service_policy_client_output"
                                         },
                                         "policy_tags": {
                                             "type": "array",
@@ -595275,6 +595360,22 @@
                                                             "title": "Ipv4 Flow Monitors Output",
                                                             "description": "Ipv4 Flow Monitors Output (List - String)"
                                                         },
+                                                        "ipv6_flow_monitors_input": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": "IPv6 Flow Monitors Input",
+                                                            "description": "IPv6 Flow Monitors Input (List - String)"
+                                                        },
+                                                        "ipv6_flow_monitors_output": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": "IPv6 Flow Monitors Output",
+                                                            "description": "IPv6 Flow Monitors Output (List - String)"
+                                                        },
                                                         "mobility_anchors": {
                                                             "type": "array",
                                                             "items": {
@@ -595346,6 +595447,75 @@
                                                             "type": "boolean",
                                                             "title": "Http Tlv Caching",
                                                             "description": "Http Tlv Caching (Boolean)"
+                                                        },
+                                                        "autoqos_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "enterprise-avc",
+                                                                        "voice",
+                                                                        "guest",
+                                                                        "fastlane"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Autoqos Mode",
+                                                            "description": "Autoqos Mode (String, String)"
+                                                        },
+                                                        "ipv4_dhcp_required": {
+                                                            "type": "boolean",
+                                                            "title": "Ipv4 DHCP Required",
+                                                            "description": "Ipv4 DHCP Required (Boolean)"
+                                                        },
+                                                        "ipv4_arp_proxy": {
+                                                            "type": "boolean",
+                                                            "title": "Ipv4 ARP Proxy",
+                                                            "description": "Ipv4 ARP Proxy (Boolean)"
+                                                        },
+                                                        "radius_profiling": {
+                                                            "type": "boolean",
+                                                            "title": "Radius Profiling",
+                                                            "description": "Radius Profiling (Boolean)"
+                                                        },
+                                                        "accounting_interim": {
+                                                            "type": "boolean",
+                                                            "title": "Accounting Interim",
+                                                            "description": "Accounting Interim (Boolean)"
+                                                        },
+                                                        "exclusionlist": {
+                                                            "type": "boolean",
+                                                            "title": "Exclusionlist",
+                                                            "description": "Exclusionlist (Boolean)"
+                                                        },
+                                                        "multicast_vlan": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 1,
+                                                                    "maximum": 4094
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Multicast Vlan",
+                                                            "description": "Multicast Vlan (Integer, String)"
+                                                        },
+                                                        "service_policy_client_input": {
+                                                            "type": "string",
+                                                            "title": "Service Policy Client Input",
+                                                            "description": "Service Policy Client Input (String)"
+                                                        },
+                                                        "service_policy_client_output": {
+                                                            "type": "string",
+                                                            "title": "Service Policy Client Output",
+                                                            "description": "Service Policy Client Output (String)"
                                                         }
                                                     },
                                                     "required": [
@@ -595353,7 +595523,7 @@
                                                     ]
                                                 },
                                                 "title": "Policy Profiles",
-                                                "description": "Policy Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- shutdown\n- vlan\n- aaa_override\n- accounting_list\n- session_timeout\n- idle_timeout\n- exclusionlist_timeout\n- ipv4_acl\n- ipv6_acl\n- ipv4_flow_monitors_input\n- ipv4_flow_monitors_output\n- mobility_anchors\n- nac\n- service_policy_input\n- service_policy_output\n- static_ip_mobility\n- dhcp_tlv_caching\n- http_tlv_caching"
+                                                "description": "Policy Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- shutdown\n- vlan\n- aaa_override\n- accounting_list\n- session_timeout\n- idle_timeout\n- exclusionlist_timeout\n- ipv4_acl\n- ipv6_acl\n- ipv4_flow_monitors_input\n- ipv4_flow_monitors_output\n- ipv6_flow_monitors_input\n- ipv6_flow_monitors_output\n- mobility_anchors\n- nac\n- service_policy_input\n- service_policy_output\n- static_ip_mobility\n- dhcp_tlv_caching\n- http_tlv_caching\n- autoqos_mode\n- ipv4_dhcp_required\n- ipv4_arp_proxy\n- radius_profiling\n- accounting_interim\n- exclusionlist\n- multicast_vlan\n- service_policy_client_input\n- service_policy_client_output"
                                             },
                                             "policy_tags": {
                                                 "type": "array",
@@ -645641,6 +645811,22 @@
                                                             "title": "Ipv4 Flow Monitors Output",
                                                             "description": "Ipv4 Flow Monitors Output (List - String)"
                                                         },
+                                                        "ipv6_flow_monitors_input": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": "IPv6 Flow Monitors Input",
+                                                            "description": "IPv6 Flow Monitors Input (List - String)"
+                                                        },
+                                                        "ipv6_flow_monitors_output": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": "IPv6 Flow Monitors Output",
+                                                            "description": "IPv6 Flow Monitors Output (List - String)"
+                                                        },
                                                         "mobility_anchors": {
                                                             "type": "array",
                                                             "items": {
@@ -645712,6 +645898,75 @@
                                                             "type": "boolean",
                                                             "title": "Http Tlv Caching",
                                                             "description": "Http Tlv Caching (Boolean)"
+                                                        },
+                                                        "autoqos_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "enterprise-avc",
+                                                                        "voice",
+                                                                        "guest",
+                                                                        "fastlane"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Autoqos Mode",
+                                                            "description": "Autoqos Mode (String, String)"
+                                                        },
+                                                        "ipv4_dhcp_required": {
+                                                            "type": "boolean",
+                                                            "title": "Ipv4 DHCP Required",
+                                                            "description": "Ipv4 DHCP Required (Boolean)"
+                                                        },
+                                                        "ipv4_arp_proxy": {
+                                                            "type": "boolean",
+                                                            "title": "Ipv4 ARP Proxy",
+                                                            "description": "Ipv4 ARP Proxy (Boolean)"
+                                                        },
+                                                        "radius_profiling": {
+                                                            "type": "boolean",
+                                                            "title": "Radius Profiling",
+                                                            "description": "Radius Profiling (Boolean)"
+                                                        },
+                                                        "accounting_interim": {
+                                                            "type": "boolean",
+                                                            "title": "Accounting Interim",
+                                                            "description": "Accounting Interim (Boolean)"
+                                                        },
+                                                        "exclusionlist": {
+                                                            "type": "boolean",
+                                                            "title": "Exclusionlist",
+                                                            "description": "Exclusionlist (Boolean)"
+                                                        },
+                                                        "multicast_vlan": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 1,
+                                                                    "maximum": 4094
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Multicast Vlan",
+                                                            "description": "Multicast Vlan (Integer, String)"
+                                                        },
+                                                        "service_policy_client_input": {
+                                                            "type": "string",
+                                                            "title": "Service Policy Client Input",
+                                                            "description": "Service Policy Client Input (String)"
+                                                        },
+                                                        "service_policy_client_output": {
+                                                            "type": "string",
+                                                            "title": "Service Policy Client Output",
+                                                            "description": "Service Policy Client Output (String)"
                                                         }
                                                     },
                                                     "required": [
@@ -645719,7 +645974,7 @@
                                                     ]
                                                 },
                                                 "title": "Policy Profiles",
-                                                "description": "Policy Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- shutdown\n- vlan\n- aaa_override\n- accounting_list\n- session_timeout\n- idle_timeout\n- exclusionlist_timeout\n- ipv4_acl\n- ipv6_acl\n- ipv4_flow_monitors_input\n- ipv4_flow_monitors_output\n- mobility_anchors\n- nac\n- service_policy_input\n- service_policy_output\n- static_ip_mobility\n- dhcp_tlv_caching\n- http_tlv_caching"
+                                                "description": "Policy Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- shutdown\n- vlan\n- aaa_override\n- accounting_list\n- session_timeout\n- idle_timeout\n- exclusionlist_timeout\n- ipv4_acl\n- ipv6_acl\n- ipv4_flow_monitors_input\n- ipv4_flow_monitors_output\n- ipv6_flow_monitors_input\n- ipv6_flow_monitors_output\n- mobility_anchors\n- nac\n- service_policy_input\n- service_policy_output\n- static_ip_mobility\n- dhcp_tlv_caching\n- http_tlv_caching\n- autoqos_mode\n- ipv4_dhcp_required\n- ipv4_arp_proxy\n- radius_profiling\n- accounting_interim\n- exclusionlist\n- multicast_vlan\n- service_policy_client_input\n- service_policy_client_output"
                                             },
                                             "policy_tags": {
                                                 "type": "array",
@@ -698426,6 +698681,22 @@
                                                             "title": "Ipv4 Flow Monitors Output",
                                                             "description": "Ipv4 Flow Monitors Output (List - String)"
                                                         },
+                                                        "ipv6_flow_monitors_input": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": "IPv6 Flow Monitors Input",
+                                                            "description": "IPv6 Flow Monitors Input (List - String)"
+                                                        },
+                                                        "ipv6_flow_monitors_output": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": "IPv6 Flow Monitors Output",
+                                                            "description": "IPv6 Flow Monitors Output (List - String)"
+                                                        },
                                                         "mobility_anchors": {
                                                             "type": "array",
                                                             "items": {
@@ -698497,6 +698768,75 @@
                                                             "type": "boolean",
                                                             "title": "Http Tlv Caching",
                                                             "description": "Http Tlv Caching (Boolean)"
+                                                        },
+                                                        "autoqos_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "enterprise-avc",
+                                                                        "voice",
+                                                                        "guest",
+                                                                        "fastlane"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Autoqos Mode",
+                                                            "description": "Autoqos Mode (String, String)"
+                                                        },
+                                                        "ipv4_dhcp_required": {
+                                                            "type": "boolean",
+                                                            "title": "Ipv4 DHCP Required",
+                                                            "description": "Ipv4 DHCP Required (Boolean)"
+                                                        },
+                                                        "ipv4_arp_proxy": {
+                                                            "type": "boolean",
+                                                            "title": "Ipv4 ARP Proxy",
+                                                            "description": "Ipv4 ARP Proxy (Boolean)"
+                                                        },
+                                                        "radius_profiling": {
+                                                            "type": "boolean",
+                                                            "title": "Radius Profiling",
+                                                            "description": "Radius Profiling (Boolean)"
+                                                        },
+                                                        "accounting_interim": {
+                                                            "type": "boolean",
+                                                            "title": "Accounting Interim",
+                                                            "description": "Accounting Interim (Boolean)"
+                                                        },
+                                                        "exclusionlist": {
+                                                            "type": "boolean",
+                                                            "title": "Exclusionlist",
+                                                            "description": "Exclusionlist (Boolean)"
+                                                        },
+                                                        "multicast_vlan": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 1,
+                                                                    "maximum": 4094
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Multicast Vlan",
+                                                            "description": "Multicast Vlan (Integer, String)"
+                                                        },
+                                                        "service_policy_client_input": {
+                                                            "type": "string",
+                                                            "title": "Service Policy Client Input",
+                                                            "description": "Service Policy Client Input (String)"
+                                                        },
+                                                        "service_policy_client_output": {
+                                                            "type": "string",
+                                                            "title": "Service Policy Client Output",
+                                                            "description": "Service Policy Client Output (String)"
                                                         }
                                                     },
                                                     "required": [
@@ -698504,7 +698844,7 @@
                                                     ]
                                                 },
                                                 "title": "Policy Profiles",
-                                                "description": "Policy Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- shutdown\n- vlan\n- aaa_override\n- accounting_list\n- session_timeout\n- idle_timeout\n- exclusionlist_timeout\n- ipv4_acl\n- ipv6_acl\n- ipv4_flow_monitors_input\n- ipv4_flow_monitors_output\n- mobility_anchors\n- nac\n- service_policy_input\n- service_policy_output\n- static_ip_mobility\n- dhcp_tlv_caching\n- http_tlv_caching"
+                                                "description": "Policy Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- shutdown\n- vlan\n- aaa_override\n- accounting_list\n- session_timeout\n- idle_timeout\n- exclusionlist_timeout\n- ipv4_acl\n- ipv6_acl\n- ipv4_flow_monitors_input\n- ipv4_flow_monitors_output\n- ipv6_flow_monitors_input\n- ipv6_flow_monitors_output\n- mobility_anchors\n- nac\n- service_policy_input\n- service_policy_output\n- static_ip_mobility\n- dhcp_tlv_caching\n- http_tlv_caching\n- autoqos_mode\n- ipv4_dhcp_required\n- ipv4_arp_proxy\n- radius_profiling\n- accounting_interim\n- exclusionlist\n- multicast_vlan\n- service_policy_client_input\n- service_policy_client_output"
                                             },
                                             "policy_tags": {
                                                 "type": "array",
