@@ -34027,6 +34027,223 @@
                                         "title": "Multicast Route Maps",
                                         "description": "Multicast Route Maps (List - Object)\n\nElements:\n- name (required)\n- description\n- entries"
                                     },
+                                    "match_rules": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                    "title": "Name",
+                                                    "description": "Name (String)"
+                                                },
+                                                "description": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                    "title": "Description",
+                                                    "description": "Description (String)"
+                                                },
+                                                "prefixes": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": false,
+                                                        "properties": {
+                                                            "ip": {
+                                                                "type": "string",
+                                                                "title": "IP",
+                                                                "description": "IP (String)\n- IPv4 or IPv6 address"
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                                "title": "Description",
+                                                                "description": "Description (String)"
+                                                            },
+                                                            "aggregate": {
+                                                                "type": "boolean",
+                                                                "default": "false",
+                                                                "title": "Aggregate",
+                                                                "description": "Aggregate (Boolean)\n- Default value: false"
+                                                            },
+                                                            "from_length": {
+                                                                "type": "integer",
+                                                                "maximum": 128,
+                                                                "title": "From Length",
+                                                                "description": "From Length (Integer)\n- Maximum value: 128"
+                                                            },
+                                                            "to_length": {
+                                                                "type": "integer",
+                                                                "maximum": 128,
+                                                                "title": "To Length",
+                                                                "description": "To Length (Integer)\n- Maximum value: 128"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "ip"
+                                                        ]
+                                                    },
+                                                    "title": "Prefixes",
+                                                    "description": "Prefixes (List - Object)\n\nElements:\n- ip (required)\n- description\n- aggregate\n- from_length\n- to_length"
+                                                },
+                                                "community_terms": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": false,
+                                                        "properties": {
+                                                            "name": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                                "title": "Name",
+                                                                "description": "Name (String)"
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                                "title": "Description",
+                                                                "description": "Description (String)"
+                                                            },
+                                                            "factors": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "additionalProperties": false,
+                                                                    "properties": {
+                                                                        "community": {
+                                                                            "type": "string",
+                                                                            "title": "Community",
+                                                                            "description": "Community (String)"
+                                                                        },
+                                                                        "description": {
+                                                                            "type": "string",
+                                                                            "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                                            "title": "Description",
+                                                                            "description": "Description (String)"
+                                                                        },
+                                                                        "scope": {
+                                                                            "type": "string",
+                                                                            "enum": [
+                                                                                "transitive",
+                                                                                "non-transitive"
+                                                                            ],
+                                                                            "default": "transitive",
+                                                                            "title": "Scope",
+                                                                            "description": "Scope (String)\n- Default value: transitive\n- Allowed values: transitive, non-transitive"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "community"
+                                                                    ]
+                                                                },
+                                                                "title": "Factors",
+                                                                "description": "Factors (List - Object)\n\nElements:\n- community (required)\n- description\n- scope"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "name"
+                                                        ]
+                                                    },
+                                                    "title": "Community Terms",
+                                                    "description": "Community Terms (List - Object)\n\nElements:\n- name (required)\n- description\n- factors"
+                                                }
+                                            },
+                                            "required": [
+                                                "name"
+                                            ]
+                                        },
+                                        "title": "Match Rules",
+                                        "description": "Match Rules (List - Object)\n\nElements:\n- name (required)\n- description\n- prefixes\n- community_terms"
+                                    },
+                                    "route_control_route_maps": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                    "title": "Name",
+                                                    "description": "Name (String)"
+                                                },
+                                                "description": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                    "title": "Description",
+                                                    "description": "Description (String)"
+                                                },
+                                                "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "combinable",
+                                                        "global"
+                                                    ],
+                                                    "default": "global",
+                                                    "title": "Type",
+                                                    "description": "Type (String)\n- Default value: global\n- Allowed values: combinable, global"
+                                                },
+                                                "contexts": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": false,
+                                                        "properties": {
+                                                            "name": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9_.:-]{1,64}$",
+                                                                "title": "Name",
+                                                                "description": "Name (String)"
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "pattern": "^[a-zA-Z0-9\\\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$",
+                                                                "title": "Description",
+                                                                "description": "Description (String)"
+                                                            },
+                                                            "order": {
+                                                                "type": "integer",
+                                                                "maximum": 9,
+                                                                "title": "Order",
+                                                                "description": "Order (Integer)\n- Maximum value: 9"
+                                                            },
+                                                            "action": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "permit",
+                                                                    "deny"
+                                                                ],
+                                                                "default": "permit",
+                                                                "title": "Action",
+                                                                "description": "Action (String)\n- Default value: permit\n- Allowed values: permit, deny"
+                                                            },
+                                                            "match_rules": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "pattern": "^[a-zA-Z0-9_.:-]{1,64}$"
+                                                                },
+                                                                "title": "Match Rules",
+                                                                "description": "Match Rules (List - String)"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "name"
+                                                        ]
+                                                    },
+                                                    "title": "Contexts",
+                                                    "description": "Contexts (List - Object)\n\nElements:\n- name (required)\n- description\n- order\n- action\n- match_rules"
+                                                }
+                                            },
+                                            "required": [
+                                                "name"
+                                            ]
+                                        },
+                                        "title": "Route Control Route Maps",
+                                        "description": "Route Control Route Maps (List - Object)\n\nElements:\n- name (required)\n- description\n- type\n- contexts"
+                                    },
                                     "bgp_peer_prefix_policies": {
                                         "type": "array",
                                         "items": {
@@ -35283,7 +35500,7 @@
                                 ]
                             },
                             "title": "Tenant Policies",
-                            "description": "Tenant Policies (List - Object)\n\nElements:\n- name (required)\n- tenant (required)\n- dhcp_relay_policies\n- ip_sla_policies\n- ip_sla_track_lists\n- multicast_route_maps\n- bgp_peer_prefix_policies\n- dhcp_option_policies\n- custom_qos_policies\n- l3out_interface_routing_policies\n- mld_snooping_policies\n- netflow_records\n- netflow_exporters\n- netflow_monitors\n- igmp_interface_policies\n- endpoint_mac_tag_policies\n- sites\n- deploy_order"
+                            "description": "Tenant Policies (List - Object)\n\nElements:\n- name (required)\n- tenant (required)\n- dhcp_relay_policies\n- ip_sla_policies\n- ip_sla_track_lists\n- multicast_route_maps\n- match_rules\n- route_control_route_maps\n- bgp_peer_prefix_policies\n- dhcp_option_policies\n- custom_qos_policies\n- l3out_interface_routing_policies\n- mld_snooping_policies\n- netflow_records\n- netflow_exporters\n- netflow_monitors\n- igmp_interface_policies\n- endpoint_mac_tag_policies\n- sites\n- deploy_order"
                         }
                     },
                     "required": [],
