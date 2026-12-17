@@ -540601,6 +540601,34 @@
                                             "title": "Management Interface ID",
                                             "description": "Management Interface ID (String, Integer, String)"
                                         },
+                                        "ap_packet_capture_profiles": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Name",
+                                                        "description": "Name (String, String)"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name"
+                                                ]
+                                            },
+                                            "title": "Ap Packet Capture Profiles",
+                                            "description": "Ap Packet Capture Profiles (List - Object)\n\nElements:\n- name (required)"
+                                        },
                                         "ap_join_profiles": {
                                             "type": "array",
                                             "items": {
@@ -541310,6 +541338,65 @@
                                                         "type": "boolean",
                                                         "title": "Ble Scan",
                                                         "description": "Ble Scan (Boolean)"
+                                                    },
+                                                    "cisco_dna_grpc": {
+                                                        "type": "boolean",
+                                                        "title": "Cisco Dna Grpc",
+                                                        "description": "Cisco Dna Grpc (Boolean)"
+                                                    },
+                                                    "sensor_environment": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "air-quality",
+                                                                        "temperature",
+                                                                        "pressure",
+                                                                        "accelerometer"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Sensor Environment",
+                                                        "description": "Sensor Environment (Array, String)"
+                                                    },
+                                                    "preferred_mode": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "ipv4",
+                                                                    "ipv6",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Preferred Mode",
+                                                        "description": "Preferred Mode (String, String)"
+                                                    },
+                                                    "packet_capture": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Packet Capture",
+                                                        "description": "Packet Capture (String, String)"
                                                     }
                                                 },
                                                 "required": [
@@ -541317,7 +541404,7 @@
                                                 ]
                                             },
                                             "title": "Ap Join Profiles",
-                                            "description": "Ap Join Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- capwap_window_size\n- country\n- ssh\n- mgmtuser_username\n- mgmtuser_password\n- mgmtuser_password_type\n- mgmtuser_secret\n- mgmtuser_secret_type\n- ntp_ip\n- syslog_host\n- syslog_facility\n- syslog_level\n- apphost\n- association_limit\n- awips\n- awips_forensic\n- capwap_retransmit_count\n- capwap_retransmit_interval\n- capwap_timers_discovery_timeout\n- capwap_timers_fast_heartbeat_timeout\n- capwap_timers_heartbeat_timeout\n- capwap_timers_primary_discovery_timeout\n- capwap_timers_primed_join_timeout\n- capwap_backup_primary_name\n- capwap_backup_primary_ip\n- capwap_backup_secondary_name\n- capwap_backup_secondary_ip\n- capwap_fallback\n- capwap_discovery\n- cdp\n- dot1x_eap_type\n- dot1x_username\n- dot1x_password\n- dot1x_password_type\n- hyperlocation\n- ip_dhcp_fallback\n- lag\n- led\n- mesh_profile\n- rogue_detection_enable\n- rogue_detection_min_rssi\n- rogue_detection_min_transient_time\n- rogue_detection_report_interval\n- statistics_ap_system_monitoring_enable\n- statistics_ap_system_monitoring_alarm_enable\n- statistics_ap_system_monitoring_alarm_hold_time\n- statistics_ap_system_monitoring_alarm_retransmit_time\n- statistics_ap_system_monitoring_cpu_threshold\n- statistics_ap_system_monitoring_mem_threshold\n- statistics_ap_system_monitoring_sampling_interval\n- statistics_ap_system_monitoring_stats_interval\n- statistics_traffic_distribution\n- statistics_traffic_distribution_interval\n- statistics_ap_radio_monitoring_enable\n- statistics_ap_radio_monitoring_sampling_interval\n- stats_timer\n- tcp_adjust_mss_enable\n- tcp_adjust_mss_size\n- ble_scan"
+                                            "description": "Ap Join Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- capwap_window_size\n- country\n- ssh\n- mgmtuser_username\n- mgmtuser_password\n- mgmtuser_password_type\n- mgmtuser_secret\n- mgmtuser_secret_type\n- ntp_ip\n- syslog_host\n- syslog_facility\n- syslog_level\n- apphost\n- association_limit\n- awips\n- awips_forensic\n- capwap_retransmit_count\n- capwap_retransmit_interval\n- capwap_timers_discovery_timeout\n- capwap_timers_fast_heartbeat_timeout\n- capwap_timers_heartbeat_timeout\n- capwap_timers_primary_discovery_timeout\n- capwap_timers_primed_join_timeout\n- capwap_backup_primary_name\n- capwap_backup_primary_ip\n- capwap_backup_secondary_name\n- capwap_backup_secondary_ip\n- capwap_fallback\n- capwap_discovery\n- cdp\n- dot1x_eap_type\n- dot1x_username\n- dot1x_password\n- dot1x_password_type\n- hyperlocation\n- ip_dhcp_fallback\n- lag\n- led\n- mesh_profile\n- rogue_detection_enable\n- rogue_detection_min_rssi\n- rogue_detection_min_transient_time\n- rogue_detection_report_interval\n- statistics_ap_system_monitoring_enable\n- statistics_ap_system_monitoring_alarm_enable\n- statistics_ap_system_monitoring_alarm_hold_time\n- statistics_ap_system_monitoring_alarm_retransmit_time\n- statistics_ap_system_monitoring_cpu_threshold\n- statistics_ap_system_monitoring_mem_threshold\n- statistics_ap_system_monitoring_sampling_interval\n- statistics_ap_system_monitoring_stats_interval\n- statistics_traffic_distribution\n- statistics_traffic_distribution_interval\n- statistics_ap_radio_monitoring_enable\n- statistics_ap_radio_monitoring_sampling_interval\n- stats_timer\n- tcp_adjust_mss_enable\n- tcp_adjust_mss_size\n- ble_scan\n- cisco_dna_grpc\n- sensor_environment\n- preferred_mode\n- packet_capture"
                                         },
                                         "rf_profiles": {
                                             "type": "array",
@@ -542705,7 +542792,7 @@
                                     },
                                     "required": [],
                                     "title": "Wireless",
-                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_join_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
+                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
                                 },
                                 "zone_pair_security": {
                                     "type": "array",
@@ -590212,6 +590299,34 @@
                                                 "title": "Management Interface ID",
                                                 "description": "Management Interface ID (String, Integer, String)"
                                             },
+                                            "ap_packet_capture_profiles": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Packet Capture Profiles",
+                                                "description": "Ap Packet Capture Profiles (List - Object)\n\nElements:\n- name (required)"
+                                            },
                                             "ap_join_profiles": {
                                                 "type": "array",
                                                 "items": {
@@ -590921,6 +591036,65 @@
                                                             "type": "boolean",
                                                             "title": "Ble Scan",
                                                             "description": "Ble Scan (Boolean)"
+                                                        },
+                                                        "cisco_dna_grpc": {
+                                                            "type": "boolean",
+                                                            "title": "Cisco Dna Grpc",
+                                                            "description": "Cisco Dna Grpc (Boolean)"
+                                                        },
+                                                        "sensor_environment": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "air-quality",
+                                                                            "temperature",
+                                                                            "pressure",
+                                                                            "accelerometer"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Sensor Environment",
+                                                            "description": "Sensor Environment (Array, String)"
+                                                        },
+                                                        "preferred_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "ipv4",
+                                                                        "ipv6",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Preferred Mode",
+                                                            "description": "Preferred Mode (String, String)"
+                                                        },
+                                                        "packet_capture": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Packet Capture",
+                                                            "description": "Packet Capture (String, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -590928,7 +591102,7 @@
                                                     ]
                                                 },
                                                 "title": "Ap Join Profiles",
-                                                "description": "Ap Join Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- capwap_window_size\n- country\n- ssh\n- mgmtuser_username\n- mgmtuser_password\n- mgmtuser_password_type\n- mgmtuser_secret\n- mgmtuser_secret_type\n- ntp_ip\n- syslog_host\n- syslog_facility\n- syslog_level\n- apphost\n- association_limit\n- awips\n- awips_forensic\n- capwap_retransmit_count\n- capwap_retransmit_interval\n- capwap_timers_discovery_timeout\n- capwap_timers_fast_heartbeat_timeout\n- capwap_timers_heartbeat_timeout\n- capwap_timers_primary_discovery_timeout\n- capwap_timers_primed_join_timeout\n- capwap_backup_primary_name\n- capwap_backup_primary_ip\n- capwap_backup_secondary_name\n- capwap_backup_secondary_ip\n- capwap_fallback\n- capwap_discovery\n- cdp\n- dot1x_eap_type\n- dot1x_username\n- dot1x_password\n- dot1x_password_type\n- hyperlocation\n- ip_dhcp_fallback\n- lag\n- led\n- mesh_profile\n- rogue_detection_enable\n- rogue_detection_min_rssi\n- rogue_detection_min_transient_time\n- rogue_detection_report_interval\n- statistics_ap_system_monitoring_enable\n- statistics_ap_system_monitoring_alarm_enable\n- statistics_ap_system_monitoring_alarm_hold_time\n- statistics_ap_system_monitoring_alarm_retransmit_time\n- statistics_ap_system_monitoring_cpu_threshold\n- statistics_ap_system_monitoring_mem_threshold\n- statistics_ap_system_monitoring_sampling_interval\n- statistics_ap_system_monitoring_stats_interval\n- statistics_traffic_distribution\n- statistics_traffic_distribution_interval\n- statistics_ap_radio_monitoring_enable\n- statistics_ap_radio_monitoring_sampling_interval\n- stats_timer\n- tcp_adjust_mss_enable\n- tcp_adjust_mss_size\n- ble_scan"
+                                                "description": "Ap Join Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- capwap_window_size\n- country\n- ssh\n- mgmtuser_username\n- mgmtuser_password\n- mgmtuser_password_type\n- mgmtuser_secret\n- mgmtuser_secret_type\n- ntp_ip\n- syslog_host\n- syslog_facility\n- syslog_level\n- apphost\n- association_limit\n- awips\n- awips_forensic\n- capwap_retransmit_count\n- capwap_retransmit_interval\n- capwap_timers_discovery_timeout\n- capwap_timers_fast_heartbeat_timeout\n- capwap_timers_heartbeat_timeout\n- capwap_timers_primary_discovery_timeout\n- capwap_timers_primed_join_timeout\n- capwap_backup_primary_name\n- capwap_backup_primary_ip\n- capwap_backup_secondary_name\n- capwap_backup_secondary_ip\n- capwap_fallback\n- capwap_discovery\n- cdp\n- dot1x_eap_type\n- dot1x_username\n- dot1x_password\n- dot1x_password_type\n- hyperlocation\n- ip_dhcp_fallback\n- lag\n- led\n- mesh_profile\n- rogue_detection_enable\n- rogue_detection_min_rssi\n- rogue_detection_min_transient_time\n- rogue_detection_report_interval\n- statistics_ap_system_monitoring_enable\n- statistics_ap_system_monitoring_alarm_enable\n- statistics_ap_system_monitoring_alarm_hold_time\n- statistics_ap_system_monitoring_alarm_retransmit_time\n- statistics_ap_system_monitoring_cpu_threshold\n- statistics_ap_system_monitoring_mem_threshold\n- statistics_ap_system_monitoring_sampling_interval\n- statistics_ap_system_monitoring_stats_interval\n- statistics_traffic_distribution\n- statistics_traffic_distribution_interval\n- statistics_ap_radio_monitoring_enable\n- statistics_ap_radio_monitoring_sampling_interval\n- stats_timer\n- tcp_adjust_mss_enable\n- tcp_adjust_mss_size\n- ble_scan\n- cisco_dna_grpc\n- sensor_environment\n- preferred_mode\n- packet_capture"
                                             },
                                             "rf_profiles": {
                                                 "type": "array",
@@ -592316,7 +592490,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_join_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -639858,6 +640032,34 @@
                                                 "title": "Management Interface ID",
                                                 "description": "Management Interface ID (String, Integer, String)"
                                             },
+                                            "ap_packet_capture_profiles": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Packet Capture Profiles",
+                                                "description": "Ap Packet Capture Profiles (List - Object)\n\nElements:\n- name (required)"
+                                            },
                                             "ap_join_profiles": {
                                                 "type": "array",
                                                 "items": {
@@ -640567,6 +640769,65 @@
                                                             "type": "boolean",
                                                             "title": "Ble Scan",
                                                             "description": "Ble Scan (Boolean)"
+                                                        },
+                                                        "cisco_dna_grpc": {
+                                                            "type": "boolean",
+                                                            "title": "Cisco Dna Grpc",
+                                                            "description": "Cisco Dna Grpc (Boolean)"
+                                                        },
+                                                        "sensor_environment": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "air-quality",
+                                                                            "temperature",
+                                                                            "pressure",
+                                                                            "accelerometer"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Sensor Environment",
+                                                            "description": "Sensor Environment (Array, String)"
+                                                        },
+                                                        "preferred_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "ipv4",
+                                                                        "ipv6",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Preferred Mode",
+                                                            "description": "Preferred Mode (String, String)"
+                                                        },
+                                                        "packet_capture": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Packet Capture",
+                                                            "description": "Packet Capture (String, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -640574,7 +640835,7 @@
                                                     ]
                                                 },
                                                 "title": "Ap Join Profiles",
-                                                "description": "Ap Join Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- capwap_window_size\n- country\n- ssh\n- mgmtuser_username\n- mgmtuser_password\n- mgmtuser_password_type\n- mgmtuser_secret\n- mgmtuser_secret_type\n- ntp_ip\n- syslog_host\n- syslog_facility\n- syslog_level\n- apphost\n- association_limit\n- awips\n- awips_forensic\n- capwap_retransmit_count\n- capwap_retransmit_interval\n- capwap_timers_discovery_timeout\n- capwap_timers_fast_heartbeat_timeout\n- capwap_timers_heartbeat_timeout\n- capwap_timers_primary_discovery_timeout\n- capwap_timers_primed_join_timeout\n- capwap_backup_primary_name\n- capwap_backup_primary_ip\n- capwap_backup_secondary_name\n- capwap_backup_secondary_ip\n- capwap_fallback\n- capwap_discovery\n- cdp\n- dot1x_eap_type\n- dot1x_username\n- dot1x_password\n- dot1x_password_type\n- hyperlocation\n- ip_dhcp_fallback\n- lag\n- led\n- mesh_profile\n- rogue_detection_enable\n- rogue_detection_min_rssi\n- rogue_detection_min_transient_time\n- rogue_detection_report_interval\n- statistics_ap_system_monitoring_enable\n- statistics_ap_system_monitoring_alarm_enable\n- statistics_ap_system_monitoring_alarm_hold_time\n- statistics_ap_system_monitoring_alarm_retransmit_time\n- statistics_ap_system_monitoring_cpu_threshold\n- statistics_ap_system_monitoring_mem_threshold\n- statistics_ap_system_monitoring_sampling_interval\n- statistics_ap_system_monitoring_stats_interval\n- statistics_traffic_distribution\n- statistics_traffic_distribution_interval\n- statistics_ap_radio_monitoring_enable\n- statistics_ap_radio_monitoring_sampling_interval\n- stats_timer\n- tcp_adjust_mss_enable\n- tcp_adjust_mss_size\n- ble_scan"
+                                                "description": "Ap Join Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- capwap_window_size\n- country\n- ssh\n- mgmtuser_username\n- mgmtuser_password\n- mgmtuser_password_type\n- mgmtuser_secret\n- mgmtuser_secret_type\n- ntp_ip\n- syslog_host\n- syslog_facility\n- syslog_level\n- apphost\n- association_limit\n- awips\n- awips_forensic\n- capwap_retransmit_count\n- capwap_retransmit_interval\n- capwap_timers_discovery_timeout\n- capwap_timers_fast_heartbeat_timeout\n- capwap_timers_heartbeat_timeout\n- capwap_timers_primary_discovery_timeout\n- capwap_timers_primed_join_timeout\n- capwap_backup_primary_name\n- capwap_backup_primary_ip\n- capwap_backup_secondary_name\n- capwap_backup_secondary_ip\n- capwap_fallback\n- capwap_discovery\n- cdp\n- dot1x_eap_type\n- dot1x_username\n- dot1x_password\n- dot1x_password_type\n- hyperlocation\n- ip_dhcp_fallback\n- lag\n- led\n- mesh_profile\n- rogue_detection_enable\n- rogue_detection_min_rssi\n- rogue_detection_min_transient_time\n- rogue_detection_report_interval\n- statistics_ap_system_monitoring_enable\n- statistics_ap_system_monitoring_alarm_enable\n- statistics_ap_system_monitoring_alarm_hold_time\n- statistics_ap_system_monitoring_alarm_retransmit_time\n- statistics_ap_system_monitoring_cpu_threshold\n- statistics_ap_system_monitoring_mem_threshold\n- statistics_ap_system_monitoring_sampling_interval\n- statistics_ap_system_monitoring_stats_interval\n- statistics_traffic_distribution\n- statistics_traffic_distribution_interval\n- statistics_ap_radio_monitoring_enable\n- statistics_ap_radio_monitoring_sampling_interval\n- stats_timer\n- tcp_adjust_mss_enable\n- tcp_adjust_mss_size\n- ble_scan\n- cisco_dna_grpc\n- sensor_environment\n- preferred_mode\n- packet_capture"
                                             },
                                             "rf_profiles": {
                                                 "type": "array",
@@ -641962,7 +642223,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_join_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -691923,6 +692184,34 @@
                                                 "title": "Management Interface ID",
                                                 "description": "Management Interface ID (String, Integer, String)"
                                             },
+                                            "ap_packet_capture_profiles": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Packet Capture Profiles",
+                                                "description": "Ap Packet Capture Profiles (List - Object)\n\nElements:\n- name (required)"
+                                            },
                                             "ap_join_profiles": {
                                                 "type": "array",
                                                 "items": {
@@ -692632,6 +692921,65 @@
                                                             "type": "boolean",
                                                             "title": "Ble Scan",
                                                             "description": "Ble Scan (Boolean)"
+                                                        },
+                                                        "cisco_dna_grpc": {
+                                                            "type": "boolean",
+                                                            "title": "Cisco Dna Grpc",
+                                                            "description": "Cisco Dna Grpc (Boolean)"
+                                                        },
+                                                        "sensor_environment": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "air-quality",
+                                                                            "temperature",
+                                                                            "pressure",
+                                                                            "accelerometer"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Sensor Environment",
+                                                            "description": "Sensor Environment (Array, String)"
+                                                        },
+                                                        "preferred_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "ipv4",
+                                                                        "ipv6",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Preferred Mode",
+                                                            "description": "Preferred Mode (String, String)"
+                                                        },
+                                                        "packet_capture": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Packet Capture",
+                                                            "description": "Packet Capture (String, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -692639,7 +692987,7 @@
                                                     ]
                                                 },
                                                 "title": "Ap Join Profiles",
-                                                "description": "Ap Join Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- capwap_window_size\n- country\n- ssh\n- mgmtuser_username\n- mgmtuser_password\n- mgmtuser_password_type\n- mgmtuser_secret\n- mgmtuser_secret_type\n- ntp_ip\n- syslog_host\n- syslog_facility\n- syslog_level\n- apphost\n- association_limit\n- awips\n- awips_forensic\n- capwap_retransmit_count\n- capwap_retransmit_interval\n- capwap_timers_discovery_timeout\n- capwap_timers_fast_heartbeat_timeout\n- capwap_timers_heartbeat_timeout\n- capwap_timers_primary_discovery_timeout\n- capwap_timers_primed_join_timeout\n- capwap_backup_primary_name\n- capwap_backup_primary_ip\n- capwap_backup_secondary_name\n- capwap_backup_secondary_ip\n- capwap_fallback\n- capwap_discovery\n- cdp\n- dot1x_eap_type\n- dot1x_username\n- dot1x_password\n- dot1x_password_type\n- hyperlocation\n- ip_dhcp_fallback\n- lag\n- led\n- mesh_profile\n- rogue_detection_enable\n- rogue_detection_min_rssi\n- rogue_detection_min_transient_time\n- rogue_detection_report_interval\n- statistics_ap_system_monitoring_enable\n- statistics_ap_system_monitoring_alarm_enable\n- statistics_ap_system_monitoring_alarm_hold_time\n- statistics_ap_system_monitoring_alarm_retransmit_time\n- statistics_ap_system_monitoring_cpu_threshold\n- statistics_ap_system_monitoring_mem_threshold\n- statistics_ap_system_monitoring_sampling_interval\n- statistics_ap_system_monitoring_stats_interval\n- statistics_traffic_distribution\n- statistics_traffic_distribution_interval\n- statistics_ap_radio_monitoring_enable\n- statistics_ap_radio_monitoring_sampling_interval\n- stats_timer\n- tcp_adjust_mss_enable\n- tcp_adjust_mss_size\n- ble_scan"
+                                                "description": "Ap Join Profiles (List - Object)\n\nElements:\n- name (required)\n- description\n- capwap_window_size\n- country\n- ssh\n- mgmtuser_username\n- mgmtuser_password\n- mgmtuser_password_type\n- mgmtuser_secret\n- mgmtuser_secret_type\n- ntp_ip\n- syslog_host\n- syslog_facility\n- syslog_level\n- apphost\n- association_limit\n- awips\n- awips_forensic\n- capwap_retransmit_count\n- capwap_retransmit_interval\n- capwap_timers_discovery_timeout\n- capwap_timers_fast_heartbeat_timeout\n- capwap_timers_heartbeat_timeout\n- capwap_timers_primary_discovery_timeout\n- capwap_timers_primed_join_timeout\n- capwap_backup_primary_name\n- capwap_backup_primary_ip\n- capwap_backup_secondary_name\n- capwap_backup_secondary_ip\n- capwap_fallback\n- capwap_discovery\n- cdp\n- dot1x_eap_type\n- dot1x_username\n- dot1x_password\n- dot1x_password_type\n- hyperlocation\n- ip_dhcp_fallback\n- lag\n- led\n- mesh_profile\n- rogue_detection_enable\n- rogue_detection_min_rssi\n- rogue_detection_min_transient_time\n- rogue_detection_report_interval\n- statistics_ap_system_monitoring_enable\n- statistics_ap_system_monitoring_alarm_enable\n- statistics_ap_system_monitoring_alarm_hold_time\n- statistics_ap_system_monitoring_alarm_retransmit_time\n- statistics_ap_system_monitoring_cpu_threshold\n- statistics_ap_system_monitoring_mem_threshold\n- statistics_ap_system_monitoring_sampling_interval\n- statistics_ap_system_monitoring_stats_interval\n- statistics_traffic_distribution\n- statistics_traffic_distribution_interval\n- statistics_ap_radio_monitoring_enable\n- statistics_ap_radio_monitoring_sampling_interval\n- stats_timer\n- tcp_adjust_mss_enable\n- tcp_adjust_mss_size\n- ble_scan\n- cisco_dna_grpc\n- sensor_environment\n- preferred_mode\n- packet_capture"
                                             },
                                             "rf_profiles": {
                                                 "type": "array",
@@ -694027,7 +694375,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_join_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
