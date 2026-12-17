@@ -545354,11 +545354,191 @@
                                             },
                                             "title": "Site Tags",
                                             "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site"
+                                        },
+                                        "mobility": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "group_name": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "maxLength": 31
+                                                        },
+                                                        {
+                                                            "type": "string",
+                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                        }
+                                                    ],
+                                                    "title": "Group Name",
+                                                    "description": "Group Name (String, String)"
+                                                },
+                                                "mac_address": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string",
+                                                            "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                        },
+                                                        {
+                                                            "type": "string",
+                                                            "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                        },
+                                                        {
+                                                            "type": "string",
+                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                        }
+                                                    ],
+                                                    "title": "MAC Address",
+                                                    "description": "MAC Address (String, String, String)"
+                                                },
+                                                "group_keepalive_interval": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "maximum": 30
+                                                        },
+                                                        {
+                                                            "type": "string",
+                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                        }
+                                                    ],
+                                                    "title": "Group Keepalive Interval",
+                                                    "description": "Group Keepalive Interval (Integer, String)"
+                                                },
+                                                "group_keepalive_count": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "integer",
+                                                            "minimum": 3,
+                                                            "maximum": 20
+                                                        },
+                                                        {
+                                                            "type": "string",
+                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                        }
+                                                    ],
+                                                    "title": "Group Keepalive Count",
+                                                    "description": "Group Keepalive Count (Integer, String)"
+                                                },
+                                                "dscp": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "integer",
+                                                            "maximum": 63
+                                                        },
+                                                        {
+                                                            "type": "string",
+                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                        }
+                                                    ],
+                                                    "title": "DSCP",
+                                                    "description": "DSCP (Integer, String)"
+                                                },
+                                                "group_members": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": false,
+                                                        "properties": {
+                                                            "mac_address": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "MAC Address",
+                                                                "description": "MAC Address (String, String, String)"
+                                                            },
+                                                            "ip": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "IP",
+                                                                "description": "IP (String, String)"
+                                                            },
+                                                            "public_ip": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Public IP",
+                                                                "description": "Public IP (String, String)"
+                                                            },
+                                                            "group": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "minLength": 1,
+                                                                        "maxLength": 31
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Group",
+                                                                "description": "Group (String, String)"
+                                                            },
+                                                            "ssc_hash": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^[0-9a-fA-F]{40}$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ],
+                                                                "title": "Ssc Hash",
+                                                                "description": "Ssc Hash (String, String)"
+                                                            },
+                                                            "data_link_encryption": {
+                                                                "type": "boolean",
+                                                                "title": "Data Link Encryption",
+                                                                "description": "Data Link Encryption (Boolean)"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "mac_address",
+                                                            "ip",
+                                                            "group"
+                                                        ]
+                                                    },
+                                                    "title": "Group Members",
+                                                    "description": "Group Members (List - Object)\n\nElements:\n- mac_address (required)\n- ip (required)\n- public_ip\n- group (required)\n- ssc_hash\n- data_link_encryption"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "Mobility",
+                                            "description": "Mobility (Object)\n\nElements:\n- group_name\n- mac_address\n- group_keepalive_interval\n- group_keepalive_count\n- dscp\n- group_members"
                                         }
                                     },
                                     "required": [],
                                     "title": "Wireless",
-                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
+                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility"
                                 },
                                 "zone_pair_security": {
                                     "type": "array",
@@ -595428,11 +595608,191 @@
                                                 },
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site"
+                                            },
+                                            "mobility": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "group_name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 31
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Name",
+                                                        "description": "Group Name (String, String)"
+                                                    },
+                                                    "mac_address": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "MAC Address",
+                                                        "description": "MAC Address (String, String, String)"
+                                                    },
+                                                    "group_keepalive_interval": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "maximum": 30
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Keepalive Interval",
+                                                        "description": "Group Keepalive Interval (Integer, String)"
+                                                    },
+                                                    "group_keepalive_count": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 3,
+                                                                "maximum": 20
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Keepalive Count",
+                                                        "description": "Group Keepalive Count (Integer, String)"
+                                                    },
+                                                    "dscp": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "maximum": 63
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "DSCP",
+                                                        "description": "DSCP (Integer, String)"
+                                                    },
+                                                    "group_members": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "mac_address": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "MAC Address",
+                                                                    "description": "MAC Address (String, String, String)"
+                                                                },
+                                                                "ip": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "IP",
+                                                                    "description": "IP (String, String)"
+                                                                },
+                                                                "public_ip": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Public IP",
+                                                                    "description": "Public IP (String, String)"
+                                                                },
+                                                                "group": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "minLength": 1,
+                                                                            "maxLength": 31
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Group",
+                                                                    "description": "Group (String, String)"
+                                                                },
+                                                                "ssc_hash": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^[0-9a-fA-F]{40}$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Ssc Hash",
+                                                                    "description": "Ssc Hash (String, String)"
+                                                                },
+                                                                "data_link_encryption": {
+                                                                    "type": "boolean",
+                                                                    "title": "Data Link Encryption",
+                                                                    "description": "Data Link Encryption (Boolean)"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "mac_address",
+                                                                "ip",
+                                                                "group"
+                                                            ]
+                                                        },
+                                                        "title": "Group Members",
+                                                        "description": "Group Members (List - Object)\n\nElements:\n- mac_address (required)\n- ip (required)\n- public_ip\n- group (required)\n- ssc_hash\n- data_link_encryption"
+                                                    }
+                                                },
+                                                "required": [],
+                                                "title": "Mobility",
+                                                "description": "Mobility (Object)\n\nElements:\n- group_name\n- mac_address\n- group_keepalive_interval\n- group_keepalive_count\n- dscp\n- group_members"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -645537,11 +645897,191 @@
                                                 },
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site"
+                                            },
+                                            "mobility": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "group_name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 31
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Name",
+                                                        "description": "Group Name (String, String)"
+                                                    },
+                                                    "mac_address": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "MAC Address",
+                                                        "description": "MAC Address (String, String, String)"
+                                                    },
+                                                    "group_keepalive_interval": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "maximum": 30
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Keepalive Interval",
+                                                        "description": "Group Keepalive Interval (Integer, String)"
+                                                    },
+                                                    "group_keepalive_count": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 3,
+                                                                "maximum": 20
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Keepalive Count",
+                                                        "description": "Group Keepalive Count (Integer, String)"
+                                                    },
+                                                    "dscp": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "maximum": 63
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "DSCP",
+                                                        "description": "DSCP (Integer, String)"
+                                                    },
+                                                    "group_members": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "mac_address": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "MAC Address",
+                                                                    "description": "MAC Address (String, String, String)"
+                                                                },
+                                                                "ip": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "IP",
+                                                                    "description": "IP (String, String)"
+                                                                },
+                                                                "public_ip": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Public IP",
+                                                                    "description": "Public IP (String, String)"
+                                                                },
+                                                                "group": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "minLength": 1,
+                                                                            "maxLength": 31
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Group",
+                                                                    "description": "Group (String, String)"
+                                                                },
+                                                                "ssc_hash": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^[0-9a-fA-F]{40}$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Ssc Hash",
+                                                                    "description": "Ssc Hash (String, String)"
+                                                                },
+                                                                "data_link_encryption": {
+                                                                    "type": "boolean",
+                                                                    "title": "Data Link Encryption",
+                                                                    "description": "Data Link Encryption (Boolean)"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "mac_address",
+                                                                "ip",
+                                                                "group"
+                                                            ]
+                                                        },
+                                                        "title": "Group Members",
+                                                        "description": "Group Members (List - Object)\n\nElements:\n- mac_address (required)\n- ip (required)\n- public_ip\n- group (required)\n- ssc_hash\n- data_link_encryption"
+                                                    }
+                                                },
+                                                "required": [],
+                                                "title": "Mobility",
+                                                "description": "Mobility (Object)\n\nElements:\n- group_name\n- mac_address\n- group_keepalive_interval\n- group_keepalive_count\n- dscp\n- group_members"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -698065,11 +698605,191 @@
                                                 },
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site"
+                                            },
+                                            "mobility": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "group_name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 31
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Name",
+                                                        "description": "Group Name (String, String)"
+                                                    },
+                                                    "mac_address": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "MAC Address",
+                                                        "description": "MAC Address (String, String, String)"
+                                                    },
+                                                    "group_keepalive_interval": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "maximum": 30
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Keepalive Interval",
+                                                        "description": "Group Keepalive Interval (Integer, String)"
+                                                    },
+                                                    "group_keepalive_count": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 3,
+                                                                "maximum": 20
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Group Keepalive Count",
+                                                        "description": "Group Keepalive Count (Integer, String)"
+                                                    },
+                                                    "dscp": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "maximum": 63
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "DSCP",
+                                                        "description": "DSCP (Integer, String)"
+                                                    },
+                                                    "group_members": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "mac_address": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "MAC Address",
+                                                                    "description": "MAC Address (String, String, String)"
+                                                                },
+                                                                "ip": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "IP",
+                                                                    "description": "IP (String, String)"
+                                                                },
+                                                                "public_ip": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Public IP",
+                                                                    "description": "Public IP (String, String)"
+                                                                },
+                                                                "group": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "minLength": 1,
+                                                                            "maxLength": 31
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Group",
+                                                                    "description": "Group (String, String)"
+                                                                },
+                                                                "ssc_hash": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^[0-9a-fA-F]{40}$"
+                                                                        },
+                                                                        {
+                                                                            "type": "string",
+                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                        }
+                                                                    ],
+                                                                    "title": "Ssc Hash",
+                                                                    "description": "Ssc Hash (String, String)"
+                                                                },
+                                                                "data_link_encryption": {
+                                                                    "type": "boolean",
+                                                                    "title": "Data Link Encryption",
+                                                                    "description": "Data Link Encryption (Boolean)"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "mac_address",
+                                                                "ip",
+                                                                "group"
+                                                            ]
+                                                        },
+                                                        "title": "Group Members",
+                                                        "description": "Group Members (List - Object)\n\nElements:\n- mac_address (required)\n- ip (required)\n- public_ip\n- group (required)\n- ssc_hash\n- data_link_encryption"
+                                                    }
+                                                },
+                                                "required": [],
+                                                "title": "Mobility",
+                                                "description": "Mobility (Object)\n\nElements:\n- group_name\n- mac_address\n- group_keepalive_interval\n- group_keepalive_count\n- dscp\n- group_members"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
