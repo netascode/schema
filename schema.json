@@ -545516,6 +545516,20 @@
                                                         "type": "boolean",
                                                         "title": "Local Site",
                                                         "description": "Local Site (Boolean)"
+                                                    },
+                                                    "load": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "maximum": 1000
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Load",
+                                                        "description": "Load (Integer, String)"
                                                     }
                                                 },
                                                 "required": [
@@ -545523,7 +545537,7 @@
                                                 ]
                                             },
                                             "title": "Site Tags",
-                                            "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site"
+                                            "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                         },
                                         "mobility": {
                                             "type": "object",
@@ -595932,6 +595946,20 @@
                                                             "type": "boolean",
                                                             "title": "Local Site",
                                                             "description": "Local Site (Boolean)"
+                                                        },
+                                                        "load": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 1000
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Load",
+                                                            "description": "Load (Integer, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -595939,7 +595967,7 @@
                                                     ]
                                                 },
                                                 "title": "Site Tags",
-                                                "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site"
+                                                "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
                                             "mobility": {
                                                 "type": "object",
@@ -646383,6 +646411,20 @@
                                                             "type": "boolean",
                                                             "title": "Local Site",
                                                             "description": "Local Site (Boolean)"
+                                                        },
+                                                        "load": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 1000
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Load",
+                                                            "description": "Load (Integer, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -646390,7 +646432,7 @@
                                                     ]
                                                 },
                                                 "title": "Site Tags",
-                                                "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site"
+                                                "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
                                             "mobility": {
                                                 "type": "object",
@@ -699253,6 +699295,20 @@
                                                             "type": "boolean",
                                                             "title": "Local Site",
                                                             "description": "Local Site (Boolean)"
+                                                        },
+                                                        "load": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 1000
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Load",
+                                                            "description": "Load (Integer, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -699260,7 +699316,7 @@
                                                     ]
                                                 },
                                                 "title": "Site Tags",
-                                                "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site"
+                                                "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
                                             "mobility": {
                                                 "type": "object",
