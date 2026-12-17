@@ -542325,6 +542325,58 @@
                                                         "type": "boolean",
                                                         "title": "Okc",
                                                         "description": "Okc (Boolean)"
+                                                    },
+                                                    "chd": {
+                                                        "type": "boolean",
+                                                        "title": "Chd",
+                                                        "description": "Chd (Boolean)"
+                                                    },
+                                                    "channel_scan_defer_priority": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "integer",
+                                                                    "maximum": 7
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Channel Scan Defer Priority",
+                                                        "description": "Channel Scan Defer Priority (Array, String)"
+                                                    },
+                                                    "dot11ax_target_waketime": {
+                                                        "type": "boolean",
+                                                        "title": "Dot11Ax Target Waketime",
+                                                        "description": "Dot11Ax Target Waketime (Boolean)"
+                                                    },
+                                                    "dot11ax_twt_broadcast_support": {
+                                                        "type": "boolean",
+                                                        "title": "Dot11Ax Twt Broadcast Support",
+                                                        "description": "Dot11Ax Twt Broadcast Support (Boolean)"
+                                                    },
+                                                    "media_stream_multicast_direct": {
+                                                        "type": "boolean",
+                                                        "title": "Media Stream Multicast Direct",
+                                                        "description": "Media Stream Multicast Direct (Boolean)"
+                                                    },
+                                                    "multicast_buffer": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 30,
+                                                                "maximum": 60
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Multicast Buffer",
+                                                        "description": "Multicast Buffer (Integer, String)"
                                                     }
                                                 },
                                                 "required": [
@@ -542334,7 +542386,7 @@
                                                 ]
                                             },
                                             "title": "Wlan Profiles",
-                                            "description": "Wlan Profiles (List - Object)\n\nElements:\n- name (required)\n- wlan_id (required)\n- ssid (required)\n- shutdown\n- broadcast_ssid\n- security_wpa\n- security_wpa_akm\n- security_wpa_wpa2_ciphers\n- security_wpa_wpa2\n- security_wpa_wpa3\n- security_pmf\n- security_wpa_psk_key_format\n- security_wpa_psk_key\n- security_dot1x_authentication_list\n- security_web_auth\n- security_web_auth_authentication_list\n- security_web_auth_parameter_map\n- security_ft\n- security_ft_over_the_ds\n- mac_filtering\n- load_balance\n- peer_blocking\n- ccx_aironet_iesupport\n- wmm\n- radio_policy\n- bss_transition\n- bssmaxidle\n- dms\n- assisted_roaming_neighbor_list\n- okc"
+                                            "description": "Wlan Profiles (List - Object)\n\nElements:\n- name (required)\n- wlan_id (required)\n- ssid (required)\n- shutdown\n- broadcast_ssid\n- security_wpa\n- security_wpa_akm\n- security_wpa_wpa2_ciphers\n- security_wpa_wpa2\n- security_wpa_wpa3\n- security_pmf\n- security_wpa_psk_key_format\n- security_wpa_psk_key\n- security_dot1x_authentication_list\n- security_web_auth\n- security_web_auth_authentication_list\n- security_web_auth_parameter_map\n- security_ft\n- security_ft_over_the_ds\n- mac_filtering\n- load_balance\n- peer_blocking\n- ccx_aironet_iesupport\n- wmm\n- radio_policy\n- bss_transition\n- bssmaxidle\n- dms\n- assisted_roaming_neighbor_list\n- okc\n- chd\n- channel_scan_defer_priority\n- dot11ax_target_waketime\n- dot11ax_twt_broadcast_support\n- media_stream_multicast_direct\n- multicast_buffer"
                                         },
                                         "policy_profiles": {
                                             "type": "array",
@@ -592170,6 +592222,58 @@
                                                             "type": "boolean",
                                                             "title": "Okc",
                                                             "description": "Okc (Boolean)"
+                                                        },
+                                                        "chd": {
+                                                            "type": "boolean",
+                                                            "title": "Chd",
+                                                            "description": "Chd (Boolean)"
+                                                        },
+                                                        "channel_scan_defer_priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "integer",
+                                                                        "maximum": 7
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Channel Scan Defer Priority",
+                                                            "description": "Channel Scan Defer Priority (Array, String)"
+                                                        },
+                                                        "dot11ax_target_waketime": {
+                                                            "type": "boolean",
+                                                            "title": "Dot11Ax Target Waketime",
+                                                            "description": "Dot11Ax Target Waketime (Boolean)"
+                                                        },
+                                                        "dot11ax_twt_broadcast_support": {
+                                                            "type": "boolean",
+                                                            "title": "Dot11Ax Twt Broadcast Support",
+                                                            "description": "Dot11Ax Twt Broadcast Support (Boolean)"
+                                                        },
+                                                        "media_stream_multicast_direct": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct",
+                                                            "description": "Media Stream Multicast Direct (Boolean)"
+                                                        },
+                                                        "multicast_buffer": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 30,
+                                                                    "maximum": 60
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Multicast Buffer",
+                                                            "description": "Multicast Buffer (Integer, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -592179,7 +592283,7 @@
                                                     ]
                                                 },
                                                 "title": "Wlan Profiles",
-                                                "description": "Wlan Profiles (List - Object)\n\nElements:\n- name (required)\n- wlan_id (required)\n- ssid (required)\n- shutdown\n- broadcast_ssid\n- security_wpa\n- security_wpa_akm\n- security_wpa_wpa2_ciphers\n- security_wpa_wpa2\n- security_wpa_wpa3\n- security_pmf\n- security_wpa_psk_key_format\n- security_wpa_psk_key\n- security_dot1x_authentication_list\n- security_web_auth\n- security_web_auth_authentication_list\n- security_web_auth_parameter_map\n- security_ft\n- security_ft_over_the_ds\n- mac_filtering\n- load_balance\n- peer_blocking\n- ccx_aironet_iesupport\n- wmm\n- radio_policy\n- bss_transition\n- bssmaxidle\n- dms\n- assisted_roaming_neighbor_list\n- okc"
+                                                "description": "Wlan Profiles (List - Object)\n\nElements:\n- name (required)\n- wlan_id (required)\n- ssid (required)\n- shutdown\n- broadcast_ssid\n- security_wpa\n- security_wpa_akm\n- security_wpa_wpa2_ciphers\n- security_wpa_wpa2\n- security_wpa_wpa3\n- security_pmf\n- security_wpa_psk_key_format\n- security_wpa_psk_key\n- security_dot1x_authentication_list\n- security_web_auth\n- security_web_auth_authentication_list\n- security_web_auth_parameter_map\n- security_ft\n- security_ft_over_the_ds\n- mac_filtering\n- load_balance\n- peer_blocking\n- ccx_aironet_iesupport\n- wmm\n- radio_policy\n- bss_transition\n- bssmaxidle\n- dms\n- assisted_roaming_neighbor_list\n- okc\n- chd\n- channel_scan_defer_priority\n- dot11ax_target_waketime\n- dot11ax_twt_broadcast_support\n- media_stream_multicast_direct\n- multicast_buffer"
                                             },
                                             "policy_profiles": {
                                                 "type": "array",
@@ -642050,6 +642154,58 @@
                                                             "type": "boolean",
                                                             "title": "Okc",
                                                             "description": "Okc (Boolean)"
+                                                        },
+                                                        "chd": {
+                                                            "type": "boolean",
+                                                            "title": "Chd",
+                                                            "description": "Chd (Boolean)"
+                                                        },
+                                                        "channel_scan_defer_priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "integer",
+                                                                        "maximum": 7
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Channel Scan Defer Priority",
+                                                            "description": "Channel Scan Defer Priority (Array, String)"
+                                                        },
+                                                        "dot11ax_target_waketime": {
+                                                            "type": "boolean",
+                                                            "title": "Dot11Ax Target Waketime",
+                                                            "description": "Dot11Ax Target Waketime (Boolean)"
+                                                        },
+                                                        "dot11ax_twt_broadcast_support": {
+                                                            "type": "boolean",
+                                                            "title": "Dot11Ax Twt Broadcast Support",
+                                                            "description": "Dot11Ax Twt Broadcast Support (Boolean)"
+                                                        },
+                                                        "media_stream_multicast_direct": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct",
+                                                            "description": "Media Stream Multicast Direct (Boolean)"
+                                                        },
+                                                        "multicast_buffer": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 30,
+                                                                    "maximum": 60
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Multicast Buffer",
+                                                            "description": "Multicast Buffer (Integer, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -642059,7 +642215,7 @@
                                                     ]
                                                 },
                                                 "title": "Wlan Profiles",
-                                                "description": "Wlan Profiles (List - Object)\n\nElements:\n- name (required)\n- wlan_id (required)\n- ssid (required)\n- shutdown\n- broadcast_ssid\n- security_wpa\n- security_wpa_akm\n- security_wpa_wpa2_ciphers\n- security_wpa_wpa2\n- security_wpa_wpa3\n- security_pmf\n- security_wpa_psk_key_format\n- security_wpa_psk_key\n- security_dot1x_authentication_list\n- security_web_auth\n- security_web_auth_authentication_list\n- security_web_auth_parameter_map\n- security_ft\n- security_ft_over_the_ds\n- mac_filtering\n- load_balance\n- peer_blocking\n- ccx_aironet_iesupport\n- wmm\n- radio_policy\n- bss_transition\n- bssmaxidle\n- dms\n- assisted_roaming_neighbor_list\n- okc"
+                                                "description": "Wlan Profiles (List - Object)\n\nElements:\n- name (required)\n- wlan_id (required)\n- ssid (required)\n- shutdown\n- broadcast_ssid\n- security_wpa\n- security_wpa_akm\n- security_wpa_wpa2_ciphers\n- security_wpa_wpa2\n- security_wpa_wpa3\n- security_pmf\n- security_wpa_psk_key_format\n- security_wpa_psk_key\n- security_dot1x_authentication_list\n- security_web_auth\n- security_web_auth_authentication_list\n- security_web_auth_parameter_map\n- security_ft\n- security_ft_over_the_ds\n- mac_filtering\n- load_balance\n- peer_blocking\n- ccx_aironet_iesupport\n- wmm\n- radio_policy\n- bss_transition\n- bssmaxidle\n- dms\n- assisted_roaming_neighbor_list\n- okc\n- chd\n- channel_scan_defer_priority\n- dot11ax_target_waketime\n- dot11ax_twt_broadcast_support\n- media_stream_multicast_direct\n- multicast_buffer"
                                             },
                                             "policy_profiles": {
                                                 "type": "array",
@@ -694349,6 +694505,58 @@
                                                             "type": "boolean",
                                                             "title": "Okc",
                                                             "description": "Okc (Boolean)"
+                                                        },
+                                                        "chd": {
+                                                            "type": "boolean",
+                                                            "title": "Chd",
+                                                            "description": "Chd (Boolean)"
+                                                        },
+                                                        "channel_scan_defer_priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "integer",
+                                                                        "maximum": 7
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Channel Scan Defer Priority",
+                                                            "description": "Channel Scan Defer Priority (Array, String)"
+                                                        },
+                                                        "dot11ax_target_waketime": {
+                                                            "type": "boolean",
+                                                            "title": "Dot11Ax Target Waketime",
+                                                            "description": "Dot11Ax Target Waketime (Boolean)"
+                                                        },
+                                                        "dot11ax_twt_broadcast_support": {
+                                                            "type": "boolean",
+                                                            "title": "Dot11Ax Twt Broadcast Support",
+                                                            "description": "Dot11Ax Twt Broadcast Support (Boolean)"
+                                                        },
+                                                        "media_stream_multicast_direct": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct",
+                                                            "description": "Media Stream Multicast Direct (Boolean)"
+                                                        },
+                                                        "multicast_buffer": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 30,
+                                                                    "maximum": 60
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Multicast Buffer",
+                                                            "description": "Multicast Buffer (Integer, String)"
                                                         }
                                                     },
                                                     "required": [
@@ -694358,7 +694566,7 @@
                                                     ]
                                                 },
                                                 "title": "Wlan Profiles",
-                                                "description": "Wlan Profiles (List - Object)\n\nElements:\n- name (required)\n- wlan_id (required)\n- ssid (required)\n- shutdown\n- broadcast_ssid\n- security_wpa\n- security_wpa_akm\n- security_wpa_wpa2_ciphers\n- security_wpa_wpa2\n- security_wpa_wpa3\n- security_pmf\n- security_wpa_psk_key_format\n- security_wpa_psk_key\n- security_dot1x_authentication_list\n- security_web_auth\n- security_web_auth_authentication_list\n- security_web_auth_parameter_map\n- security_ft\n- security_ft_over_the_ds\n- mac_filtering\n- load_balance\n- peer_blocking\n- ccx_aironet_iesupport\n- wmm\n- radio_policy\n- bss_transition\n- bssmaxidle\n- dms\n- assisted_roaming_neighbor_list\n- okc"
+                                                "description": "Wlan Profiles (List - Object)\n\nElements:\n- name (required)\n- wlan_id (required)\n- ssid (required)\n- shutdown\n- broadcast_ssid\n- security_wpa\n- security_wpa_akm\n- security_wpa_wpa2_ciphers\n- security_wpa_wpa2\n- security_wpa_wpa3\n- security_pmf\n- security_wpa_psk_key_format\n- security_wpa_psk_key\n- security_dot1x_authentication_list\n- security_web_auth\n- security_web_auth_authentication_list\n- security_web_auth_parameter_map\n- security_ft\n- security_ft_over_the_ds\n- mac_filtering\n- load_balance\n- peer_blocking\n- ccx_aironet_iesupport\n- wmm\n- radio_policy\n- bss_transition\n- bssmaxidle\n- dms\n- assisted_roaming_neighbor_list\n- okc\n- chd\n- channel_scan_defer_priority\n- dot11ax_target_waketime\n- dot11ax_twt_broadcast_support\n- media_stream_multicast_direct\n- multicast_buffer"
                                             },
                                             "policy_profiles": {
                                                 "type": "array",
