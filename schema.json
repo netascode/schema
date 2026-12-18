@@ -128337,9 +128337,6 @@
                                                             },
                                                             {
                                                                 "type": "string"
-                                                            },
-                                                            {
-                                                                "type": "string"
                                                             }
                                                         ]
                                                     },
@@ -128360,9 +128357,6 @@
                                                             "type": "array",
                                                             "items": {
                                                                 "anyOf": [
-                                                                    {
-                                                                        "type": "string"
-                                                                    },
                                                                     {
                                                                         "type": "string"
                                                                     },
@@ -130751,9 +130745,8 @@
                                                                 "properties": {
                                                                     "subnet": {
                                                                         "type": "string",
-                                                                        "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                         "title": "Subnet",
-                                                                        "description": "Subnet (String)"
+                                                                        "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                     },
                                                                     "appliance_ip": {
                                                                         "type": "string",
@@ -131017,9 +131010,8 @@
                                                                         },
                                                                         "subnet": {
                                                                             "type": "string",
-                                                                            "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                             "title": "Subnet",
-                                                                            "description": "Subnet (String)"
+                                                                            "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                         },
                                                                         "gateway_ip": {
                                                                             "type": "string",
@@ -132059,9 +132051,8 @@
                                                                         },
                                                                         "subnet": {
                                                                             "type": "string",
-                                                                            "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                             "title": "Subnet",
-                                                                            "description": "Subnet (String)"
+                                                                            "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                         },
                                                                         "appliance_ip": {
                                                                             "type": "string",
@@ -132271,9 +132262,8 @@
                                                                         },
                                                                         "vpn_nat_subnet": {
                                                                             "type": "string",
-                                                                            "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                             "title": "VPN Nat Subnet",
-                                                                            "description": "VPN Nat Subnet (String)"
+                                                                            "description": "VPN Nat Subnet (String)\n- IPv4 or IPv6 address"
                                                                         },
                                                                         "dhcp_relay_server_ips": {
                                                                             "type": "array",
@@ -132513,11 +132503,19 @@
                                                                                     "description": "Use Default Route (Boolean)"
                                                                                 },
                                                                                 "hub_network_name": {
-                                                                                    "type": "string",
-                                                                                    "minLength": 1,
-                                                                                    "maxLength": 127,
+                                                                                    "anyOf": [
+                                                                                        {
+                                                                                            "type": "string",
+                                                                                            "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                        },
+                                                                                        {
+                                                                                            "type": "string",
+                                                                                            "minLength": 1,
+                                                                                            "maxLength": 127
+                                                                                        }
+                                                                                    ],
                                                                                     "title": "Hub Network Name",
-                                                                                    "description": "Hub Network Name (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                                    "description": "Hub Network Name (String, String)"
                                                                                 },
                                                                                 "vrf_names": {
                                                                                     "type": "array",
@@ -136036,9 +136034,8 @@
                                                                             },
                                                                             "subnet": {
                                                                                 "type": "string",
-                                                                                "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                                 "title": "Subnet",
-                                                                                "description": "Subnet (String)"
+                                                                                "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                             },
                                                                             "interface_ip": {
                                                                                 "type": "string",
@@ -136388,9 +136385,8 @@
                                                                             },
                                                                             "subnet": {
                                                                                 "type": "string",
-                                                                                "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                                 "title": "Subnet",
-                                                                                "description": "Subnet (String)"
+                                                                                "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                             },
                                                                             "next_hop_ip": {
                                                                                 "type": "string",
@@ -141950,9 +141946,8 @@
                                                                                     },
                                                                                     "subnet": {
                                                                                         "type": "string",
-                                                                                        "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                                         "title": "Subnet",
-                                                                                        "description": "Subnet (String)"
+                                                                                        "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                                     },
                                                                                     "next_hop_ip": {
                                                                                         "type": "string",
@@ -142023,9 +142018,8 @@
                                                                             },
                                                                             "subnet": {
                                                                                 "type": "string",
-                                                                                "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                                 "title": "Subnet",
-                                                                                "description": "Subnet (String)"
+                                                                                "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                             },
                                                                             "interface_ip": {
                                                                                 "type": "string",
@@ -142595,12 +142589,10 @@
                                                         "description": "Devices (List - Object)\n\nElements:\n- serial\n- name\n- templates\n- variables\n- tags\n- lat\n- lng\n- address\n- notes\n- move_map_marker\n- floor_plan_name\n- switch_profile_name\n- sensor_commands\n- sensor_relationships\n- template_name\n- appliance\n- cellular_sims\n- cellular_gateway\n- management_interface\n- switch\n- switch_routing_interfaces\n- wireless"
                                                     }
                                                 },
-                                                "required": [
-                                                    "name"
-                                                ]
+                                                "required": []
                                             },
                                             "title": "Networks",
-                                            "description": "Networks (List - Object)\n\nElements:\n- name (required)\n- managed\n- time_zone\n- tags\n- enrollment_string\n- notes\n- product_types\n- copy_from_network_name\n- templates\n- variables\n- alerts_settings\n- appliance\n- cellular_gateway\n- firmware\n- floor_plans\n- group_policies\n- netflow\n- settings\n- snmp\n- switch\n- switch_stacks\n- syslog_servers\n- vlan_profiles\n- vlan_profiles_assignments\n- webhooks\n- wireless\n- devices"
+                                            "description": "Networks (List - Object)\n\nElements:\n- name\n- managed\n- time_zone\n- tags\n- enrollment_string\n- notes\n- product_types\n- copy_from_network_name\n- templates\n- variables\n- alerts_settings\n- appliance\n- cellular_gateway\n- firmware\n- floor_plans\n- group_policies\n- netflow\n- settings\n- snmp\n- switch\n- switch_stacks\n- syslog_servers\n- vlan_profiles\n- vlan_profiles_assignments\n- webhooks\n- wireless\n- devices"
                                         },
                                         "policy_objects": {
                                             "type": "array",
@@ -143172,10 +143164,12 @@
                                             "description": "Switch (Object)\n\nElements:\n- smart_port_profiles\n- smart_port_automations"
                                         }
                                     },
-                                    "required": []
+                                    "required": [
+                                        "name"
+                                    ]
                                 },
                                 "title": "Organizations",
-                                "description": "Organizations (List - Object)\n\nElements:\n- name\n- managed\n- management\n- adaptive_policy\n- branding_policies_priorities\n- saml\n- template_name\n- admins\n- appliance\n- authentication_radius_servers\n- early_access_features_opt_ins\n- integrations\n- inventory\n- login_security\n- networks\n- policy_objects\n- policy_objects_groups\n- routing_vrfs\n- snmp\n- switch"
+                                "description": "Organizations (List - Object)\n\nElements:\n- name (required)\n- managed\n- management\n- adaptive_policy\n- branding_policies_priorities\n- saml\n- template_name\n- admins\n- appliance\n- authentication_radius_servers\n- early_access_features_opt_ins\n- integrations\n- inventory\n- login_security\n- networks\n- policy_objects\n- policy_objects_groups\n- routing_vrfs\n- snmp\n- switch"
                             },
                             "administrator": {
                                 "type": "object",
@@ -143328,6 +143322,11 @@
                                         "type": "object",
                                         "title": "Variables",
                                         "description": "Variables (Object)\n- Map (key-value pairs)"
+                                    },
+                                    "variable_schema": {
+                                        "type": "object",
+                                        "title": "Variable Schema",
+                                        "description": "Variable Schema (Object)\n- Map (key-value pairs)"
                                     },
                                     "configuration": {
                                         "type": "object",
@@ -145690,9 +145689,8 @@
                                                         "properties": {
                                                             "subnet": {
                                                                 "type": "string",
-                                                                "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                 "title": "Subnet",
-                                                                "description": "Subnet (String)"
+                                                                "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                             },
                                                             "appliance_ip": {
                                                                 "type": "string",
@@ -145956,9 +145954,8 @@
                                                                 },
                                                                 "subnet": {
                                                                     "type": "string",
-                                                                    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                     "title": "Subnet",
-                                                                    "description": "Subnet (String)"
+                                                                    "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                 },
                                                                 "gateway_ip": {
                                                                     "type": "string",
@@ -146997,9 +146994,8 @@
                                                                 },
                                                                 "subnet": {
                                                                     "type": "string",
-                                                                    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                     "title": "Subnet",
-                                                                    "description": "Subnet (String)"
+                                                                    "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                 },
                                                                 "appliance_ip": {
                                                                     "type": "string",
@@ -147207,9 +147203,8 @@
                                                                 },
                                                                 "vpn_nat_subnet": {
                                                                     "type": "string",
-                                                                    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                     "title": "VPN Nat Subnet",
-                                                                    "description": "VPN Nat Subnet (String)"
+                                                                    "description": "VPN Nat Subnet (String)\n- IPv4 or IPv6 address"
                                                                 },
                                                                 "dhcp_relay_server_ips": {
                                                                     "type": "array",
@@ -147448,11 +147443,19 @@
                                                                             "description": "Use Default Route (Boolean)"
                                                                         },
                                                                         "hub_network_name": {
-                                                                            "type": "string",
-                                                                            "minLength": 1,
-                                                                            "maxLength": 127,
+                                                                            "anyOf": [
+                                                                                {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                                },
+                                                                                {
+                                                                                    "type": "string",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 127
+                                                                                }
+                                                                            ],
                                                                             "title": "Hub Network Name",
-                                                                            "description": "Hub Network Name (String)\n- Minimum length: 1\n- Maximum length: 127"
+                                                                            "description": "Hub Network Name (String, String)"
                                                                         },
                                                                         "vrf_names": {
                                                                             "type": "array",
@@ -150959,9 +150962,8 @@
                                                                     },
                                                                     "subnet": {
                                                                         "type": "string",
-                                                                        "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                         "title": "Subnet",
-                                                                        "description": "Subnet (String)"
+                                                                        "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                     },
                                                                     "interface_ip": {
                                                                         "type": "string",
@@ -151311,9 +151313,8 @@
                                                                     },
                                                                     "subnet": {
                                                                         "type": "string",
-                                                                        "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                         "title": "Subnet",
-                                                                        "description": "Subnet (String)"
+                                                                        "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                     },
                                                                     "next_hop_ip": {
                                                                         "type": "string",
@@ -156849,9 +156850,8 @@
                                                                             },
                                                                             "subnet": {
                                                                                 "type": "string",
-                                                                                "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                                 "title": "Subnet",
-                                                                                "description": "Subnet (String)"
+                                                                                "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                             },
                                                                             "next_hop_ip": {
                                                                                 "type": "string",
@@ -156922,9 +156922,8 @@
                                                                     },
                                                                     "subnet": {
                                                                         "type": "string",
-                                                                        "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                         "title": "Subnet",
-                                                                        "description": "Subnet (String)"
+                                                                        "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                     },
                                                                     "interface_ip": {
                                                                         "type": "string",
@@ -157494,11 +157493,9 @@
                                                 "description": "Devices (List - Object)\n\nElements:\n- serial\n- name\n- templates\n- variables\n- tags\n- lat\n- lng\n- address\n- notes\n- move_map_marker\n- floor_plan_name\n- switch_profile_name\n- sensor_commands\n- sensor_relationships\n- template_name\n- appliance\n- cellular_sims\n- cellular_gateway\n- management_interface\n- switch\n- switch_routing_interfaces\n- wireless"
                                             }
                                         },
-                                        "required": [
-                                            "name"
-                                        ],
+                                        "required": [],
                                         "title": "Configuration",
-                                        "description": "Configuration (Object)\n\nElements:\n- name (required)\n- managed\n- time_zone\n- tags\n- enrollment_string\n- notes\n- product_types\n- copy_from_network_name\n- templates\n- variables\n- alerts_settings\n- appliance\n- cellular_gateway\n- firmware\n- floor_plans\n- group_policies\n- netflow\n- settings\n- snmp\n- switch\n- switch_stacks\n- syslog_servers\n- vlan_profiles\n- vlan_profiles_assignments\n- webhooks\n- wireless\n- devices"
+                                        "description": "Configuration (Object)\n\nElements:\n- name\n- managed\n- time_zone\n- tags\n- enrollment_string\n- notes\n- product_types\n- copy_from_network_name\n- templates\n- variables\n- alerts_settings\n- appliance\n- cellular_gateway\n- firmware\n- floor_plans\n- group_policies\n- netflow\n- settings\n- snmp\n- switch\n- switch_stacks\n- syslog_servers\n- vlan_profiles\n- vlan_profiles_assignments\n- webhooks\n- wireless\n- devices"
                                     }
                                 },
                                 "required": [
@@ -157507,7 +157504,7 @@
                                 ]
                             },
                             "title": "Networks",
-                            "description": "Networks (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- templates\n- variables\n- configuration"
+                            "description": "Networks (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- templates\n- variables\n- variable_schema\n- configuration"
                         },
                         "devices": {
                             "type": "array",
@@ -157546,6 +157543,11 @@
                                         "type": "object",
                                         "title": "Variables",
                                         "description": "Variables (Object)\n- Map (key-value pairs)"
+                                    },
+                                    "variable_schema": {
+                                        "type": "object",
+                                        "title": "Variable Schema",
+                                        "description": "Variable Schema (Object)\n- Map (key-value pairs)"
                                     },
                                     "configuration": {
                                         "type": "object",
@@ -159196,9 +159198,8 @@
                                                                 },
                                                                 "subnet": {
                                                                     "type": "string",
-                                                                    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                                     "title": "Subnet",
-                                                                    "description": "Subnet (String)"
+                                                                    "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                                 },
                                                                 "next_hop_ip": {
                                                                     "type": "string",
@@ -159269,9 +159270,8 @@
                                                         },
                                                         "subnet": {
                                                             "type": "string",
-                                                            "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\/([1-9]|[12][0-9]|3[0-2])$",
                                                             "title": "Subnet",
-                                                            "description": "Subnet (String)"
+                                                            "description": "Subnet (String)\n- IPv4 or IPv6 address"
                                                         },
                                                         "interface_ip": {
                                                             "type": "string",
@@ -159846,7 +159846,7 @@
                                 ]
                             },
                             "title": "Devices",
-                            "description": "Devices (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- templates\n- variables\n- configuration"
+                            "description": "Devices (List - Object)\n\nElements:\n- name (required)\n- type (required)\n- file\n- templates\n- variables\n- variable_schema\n- configuration"
                         }
                     },
                     "required": [],
