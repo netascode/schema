@@ -545718,11 +545718,445 @@
                                             "required": [],
                                             "title": "Mobility",
                                             "description": "Mobility (Object)\n\nElements:\n- group_name\n- mac_address\n- group_keepalive_interval\n- group_keepalive_count\n- dscp\n- group_members"
+                                        },
+                                        "dot11_bands": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "band": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "24ghz",
+                                                                    "5ghz",
+                                                                    "6ghz"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Band",
+                                                        "description": "Band (String, String)"
+                                                    },
+                                                    "rate_1m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 1M",
+                                                        "description": "Rate 1M (String, String)"
+                                                    },
+                                                    "rate_2m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 2M",
+                                                        "description": "Rate 2M (String, String)"
+                                                    },
+                                                    "rate_5_5m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 5 5M",
+                                                        "description": "Rate 5 5M (String, String)"
+                                                    },
+                                                    "rate_11m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 11M",
+                                                        "description": "Rate 11M (String, String)"
+                                                    },
+                                                    "rate_6m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 6M",
+                                                        "description": "Rate 6M (String, String)"
+                                                    },
+                                                    "rate_9m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 9M",
+                                                        "description": "Rate 9M (String, String)"
+                                                    },
+                                                    "rate_12m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 12M",
+                                                        "description": "Rate 12M (String, String)"
+                                                    },
+                                                    "rate_18m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 18M",
+                                                        "description": "Rate 18M (String, String)"
+                                                    },
+                                                    "rate_24m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 24M",
+                                                        "description": "Rate 24M (String, String)"
+                                                    },
+                                                    "rate_36m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 36M",
+                                                        "description": "Rate 36M (String, String)"
+                                                    },
+                                                    "rate_48m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 48M",
+                                                        "description": "Rate 48M (String, String)"
+                                                    },
+                                                    "rate_54m": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "mandatory",
+                                                                    "supported",
+                                                                    "disable"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rate 54M",
+                                                        "description": "Rate 54M (String, String)"
+                                                    },
+                                                    "rx_sop_threshold": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "auto",
+                                                                    "low",
+                                                                    "medium",
+                                                                    "high",
+                                                                    "custom"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "RX Sop Threshold",
+                                                        "description": "RX Sop Threshold (String, String)"
+                                                    },
+                                                    "rx_sop_threshold_custom": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": -85,
+                                                                "maximum": -60
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "RX Sop Threshold Custom",
+                                                        "description": "RX Sop Threshold Custom (Integer, String)"
+                                                    },
+                                                    "edca_parameters": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "wmm-default",
+                                                                    "fastlane",
+                                                                    "optimized-voice",
+                                                                    "optimized-video-voice",
+                                                                    "custom-voice",
+                                                                    "svp-voice",
+                                                                    "iot-low-latency"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Edca Parameters",
+                                                        "description": "Edca Parameters (String, String)"
+                                                    },
+                                                    "edca_parameters_client_load_based": {
+                                                        "type": "boolean",
+                                                        "title": "Edca Parameters Client Load Based",
+                                                        "description": "Edca Parameters Client Load Based (Boolean)"
+                                                    },
+                                                    "cac_voice_acm": {
+                                                        "type": "boolean",
+                                                        "title": "Cac Voice Acm",
+                                                        "description": "Cac Voice Acm (Boolean)"
+                                                    },
+                                                    "cac_voice_max_bandwidth": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 5,
+                                                                "maximum": 85
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Cac Voice Max Bandwidth",
+                                                        "description": "Cac Voice Max Bandwidth (Integer, String)"
+                                                    },
+                                                    "cac_voice_sip": {
+                                                        "type": "boolean",
+                                                        "title": "Cac Voice Sip",
+                                                        "description": "Cac Voice Sip (Boolean)"
+                                                    },
+                                                    "tsm": {
+                                                        "type": "boolean",
+                                                        "title": "Tsm",
+                                                        "description": "Tsm (Boolean)"
+                                                    },
+                                                    "dtpc": {
+                                                        "type": "boolean",
+                                                        "title": "Dtpc",
+                                                        "description": "Dtpc (Boolean)"
+                                                    },
+                                                    "cleanair_device": {
+                                                        "type": "boolean",
+                                                        "title": "Cleanair Device",
+                                                        "description": "Cleanair Device (Boolean)"
+                                                    },
+                                                    "cleanair_devices": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "ble-beacon",
+                                                                        "bt-discovery",
+                                                                        "bt-link",
+                                                                        "canopy",
+                                                                        "cont-tx",
+                                                                        "dect-like",
+                                                                        "fh",
+                                                                        "inv",
+                                                                        "jammer",
+                                                                        "mw-oven",
+                                                                        "nonstd",
+                                                                        "si_fhss",
+                                                                        "superag",
+                                                                        "tdd-tx",
+                                                                        "video",
+                                                                        "wimax-fixed",
+                                                                        "wimax-mobile",
+                                                                        "xbox",
+                                                                        "zigbee"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Cleanair Devices",
+                                                        "description": "Cleanair Devices (Array, String)"
+                                                    },
+                                                    "cleanair_alarm_air_quality": {
+                                                        "type": "boolean",
+                                                        "title": "Cleanair Alarm Air Quality",
+                                                        "description": "Cleanair Alarm Air Quality (Boolean)"
+                                                    },
+                                                    "cleanair_alarm_device": {
+                                                        "type": "boolean",
+                                                        "title": "Cleanair Alarm Device",
+                                                        "description": "Cleanair Alarm Device (Boolean)"
+                                                    },
+                                                    "cleanair_alarm_devices": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "ble-beacon",
+                                                                        "bt-discovery",
+                                                                        "bt-link",
+                                                                        "canopy",
+                                                                        "cont-tx",
+                                                                        "dect-like",
+                                                                        "fh",
+                                                                        "inv",
+                                                                        "jammer",
+                                                                        "mw-oven",
+                                                                        "nonstd",
+                                                                        "si_fhss",
+                                                                        "superag",
+                                                                        "tdd-tx",
+                                                                        "video",
+                                                                        "wimax-fixed",
+                                                                        "wimax-mobile",
+                                                                        "xbox",
+                                                                        "zigbee"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Cleanair Alarm Devices",
+                                                        "description": "Cleanair Alarm Devices (Array, String)"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "band"
+                                                ]
+                                            },
+                                            "title": "Dot11 Bands",
+                                            "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                         }
                                     },
                                     "required": [],
                                     "title": "Wireless",
-                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility"
+                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility\n- dot11_bands"
                                 },
                                 "zone_pair_security": {
                                     "type": "array",
@@ -596148,11 +596582,445 @@
                                                 "required": [],
                                                 "title": "Mobility",
                                                 "description": "Mobility (Object)\n\nElements:\n- group_name\n- mac_address\n- group_keepalive_interval\n- group_keepalive_count\n- dscp\n- group_members"
+                                            },
+                                            "dot11_bands": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "band": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "24ghz",
+                                                                        "5ghz",
+                                                                        "6ghz"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Band",
+                                                            "description": "Band (String, String)"
+                                                        },
+                                                        "rate_1m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 1M",
+                                                            "description": "Rate 1M (String, String)"
+                                                        },
+                                                        "rate_2m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 2M",
+                                                            "description": "Rate 2M (String, String)"
+                                                        },
+                                                        "rate_5_5m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 5 5M",
+                                                            "description": "Rate 5 5M (String, String)"
+                                                        },
+                                                        "rate_11m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 11M",
+                                                            "description": "Rate 11M (String, String)"
+                                                        },
+                                                        "rate_6m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 6M",
+                                                            "description": "Rate 6M (String, String)"
+                                                        },
+                                                        "rate_9m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 9M",
+                                                            "description": "Rate 9M (String, String)"
+                                                        },
+                                                        "rate_12m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 12M",
+                                                            "description": "Rate 12M (String, String)"
+                                                        },
+                                                        "rate_18m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 18M",
+                                                            "description": "Rate 18M (String, String)"
+                                                        },
+                                                        "rate_24m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 24M",
+                                                            "description": "Rate 24M (String, String)"
+                                                        },
+                                                        "rate_36m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 36M",
+                                                            "description": "Rate 36M (String, String)"
+                                                        },
+                                                        "rate_48m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 48M",
+                                                            "description": "Rate 48M (String, String)"
+                                                        },
+                                                        "rate_54m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 54M",
+                                                            "description": "Rate 54M (String, String)"
+                                                        },
+                                                        "rx_sop_threshold": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "low",
+                                                                        "medium",
+                                                                        "high",
+                                                                        "custom"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "RX Sop Threshold",
+                                                            "description": "RX Sop Threshold (String, String)"
+                                                        },
+                                                        "rx_sop_threshold_custom": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -85,
+                                                                    "maximum": -60
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "RX Sop Threshold Custom",
+                                                            "description": "RX Sop Threshold Custom (Integer, String)"
+                                                        },
+                                                        "edca_parameters": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "wmm-default",
+                                                                        "fastlane",
+                                                                        "optimized-voice",
+                                                                        "optimized-video-voice",
+                                                                        "custom-voice",
+                                                                        "svp-voice",
+                                                                        "iot-low-latency"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Edca Parameters",
+                                                            "description": "Edca Parameters (String, String)"
+                                                        },
+                                                        "edca_parameters_client_load_based": {
+                                                            "type": "boolean",
+                                                            "title": "Edca Parameters Client Load Based",
+                                                            "description": "Edca Parameters Client Load Based (Boolean)"
+                                                        },
+                                                        "cac_voice_acm": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Voice Acm",
+                                                            "description": "Cac Voice Acm (Boolean)"
+                                                        },
+                                                        "cac_voice_max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 5,
+                                                                    "maximum": 85
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cac Voice Max Bandwidth",
+                                                            "description": "Cac Voice Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "cac_voice_sip": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Voice Sip",
+                                                            "description": "Cac Voice Sip (Boolean)"
+                                                        },
+                                                        "tsm": {
+                                                            "type": "boolean",
+                                                            "title": "Tsm",
+                                                            "description": "Tsm (Boolean)"
+                                                        },
+                                                        "dtpc": {
+                                                            "type": "boolean",
+                                                            "title": "Dtpc",
+                                                            "description": "Dtpc (Boolean)"
+                                                        },
+                                                        "cleanair_device": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Device",
+                                                            "description": "Cleanair Device (Boolean)"
+                                                        },
+                                                        "cleanair_devices": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "ble-beacon",
+                                                                            "bt-discovery",
+                                                                            "bt-link",
+                                                                            "canopy",
+                                                                            "cont-tx",
+                                                                            "dect-like",
+                                                                            "fh",
+                                                                            "inv",
+                                                                            "jammer",
+                                                                            "mw-oven",
+                                                                            "nonstd",
+                                                                            "si_fhss",
+                                                                            "superag",
+                                                                            "tdd-tx",
+                                                                            "video",
+                                                                            "wimax-fixed",
+                                                                            "wimax-mobile",
+                                                                            "xbox",
+                                                                            "zigbee"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cleanair Devices",
+                                                            "description": "Cleanair Devices (Array, String)"
+                                                        },
+                                                        "cleanair_alarm_air_quality": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Alarm Air Quality",
+                                                            "description": "Cleanair Alarm Air Quality (Boolean)"
+                                                        },
+                                                        "cleanair_alarm_device": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Alarm Device",
+                                                            "description": "Cleanair Alarm Device (Boolean)"
+                                                        },
+                                                        "cleanair_alarm_devices": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "ble-beacon",
+                                                                            "bt-discovery",
+                                                                            "bt-link",
+                                                                            "canopy",
+                                                                            "cont-tx",
+                                                                            "dect-like",
+                                                                            "fh",
+                                                                            "inv",
+                                                                            "jammer",
+                                                                            "mw-oven",
+                                                                            "nonstd",
+                                                                            "si_fhss",
+                                                                            "superag",
+                                                                            "tdd-tx",
+                                                                            "video",
+                                                                            "wimax-fixed",
+                                                                            "wimax-mobile",
+                                                                            "xbox",
+                                                                            "zigbee"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cleanair Alarm Devices",
+                                                            "description": "Cleanair Alarm Devices (Array, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "band"
+                                                    ]
+                                                },
+                                                "title": "Dot11 Bands",
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -646613,11 +647481,445 @@
                                                 "required": [],
                                                 "title": "Mobility",
                                                 "description": "Mobility (Object)\n\nElements:\n- group_name\n- mac_address\n- group_keepalive_interval\n- group_keepalive_count\n- dscp\n- group_members"
+                                            },
+                                            "dot11_bands": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "band": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "24ghz",
+                                                                        "5ghz",
+                                                                        "6ghz"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Band",
+                                                            "description": "Band (String, String)"
+                                                        },
+                                                        "rate_1m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 1M",
+                                                            "description": "Rate 1M (String, String)"
+                                                        },
+                                                        "rate_2m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 2M",
+                                                            "description": "Rate 2M (String, String)"
+                                                        },
+                                                        "rate_5_5m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 5 5M",
+                                                            "description": "Rate 5 5M (String, String)"
+                                                        },
+                                                        "rate_11m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 11M",
+                                                            "description": "Rate 11M (String, String)"
+                                                        },
+                                                        "rate_6m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 6M",
+                                                            "description": "Rate 6M (String, String)"
+                                                        },
+                                                        "rate_9m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 9M",
+                                                            "description": "Rate 9M (String, String)"
+                                                        },
+                                                        "rate_12m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 12M",
+                                                            "description": "Rate 12M (String, String)"
+                                                        },
+                                                        "rate_18m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 18M",
+                                                            "description": "Rate 18M (String, String)"
+                                                        },
+                                                        "rate_24m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 24M",
+                                                            "description": "Rate 24M (String, String)"
+                                                        },
+                                                        "rate_36m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 36M",
+                                                            "description": "Rate 36M (String, String)"
+                                                        },
+                                                        "rate_48m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 48M",
+                                                            "description": "Rate 48M (String, String)"
+                                                        },
+                                                        "rate_54m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 54M",
+                                                            "description": "Rate 54M (String, String)"
+                                                        },
+                                                        "rx_sop_threshold": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "low",
+                                                                        "medium",
+                                                                        "high",
+                                                                        "custom"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "RX Sop Threshold",
+                                                            "description": "RX Sop Threshold (String, String)"
+                                                        },
+                                                        "rx_sop_threshold_custom": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -85,
+                                                                    "maximum": -60
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "RX Sop Threshold Custom",
+                                                            "description": "RX Sop Threshold Custom (Integer, String)"
+                                                        },
+                                                        "edca_parameters": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "wmm-default",
+                                                                        "fastlane",
+                                                                        "optimized-voice",
+                                                                        "optimized-video-voice",
+                                                                        "custom-voice",
+                                                                        "svp-voice",
+                                                                        "iot-low-latency"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Edca Parameters",
+                                                            "description": "Edca Parameters (String, String)"
+                                                        },
+                                                        "edca_parameters_client_load_based": {
+                                                            "type": "boolean",
+                                                            "title": "Edca Parameters Client Load Based",
+                                                            "description": "Edca Parameters Client Load Based (Boolean)"
+                                                        },
+                                                        "cac_voice_acm": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Voice Acm",
+                                                            "description": "Cac Voice Acm (Boolean)"
+                                                        },
+                                                        "cac_voice_max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 5,
+                                                                    "maximum": 85
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cac Voice Max Bandwidth",
+                                                            "description": "Cac Voice Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "cac_voice_sip": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Voice Sip",
+                                                            "description": "Cac Voice Sip (Boolean)"
+                                                        },
+                                                        "tsm": {
+                                                            "type": "boolean",
+                                                            "title": "Tsm",
+                                                            "description": "Tsm (Boolean)"
+                                                        },
+                                                        "dtpc": {
+                                                            "type": "boolean",
+                                                            "title": "Dtpc",
+                                                            "description": "Dtpc (Boolean)"
+                                                        },
+                                                        "cleanair_device": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Device",
+                                                            "description": "Cleanair Device (Boolean)"
+                                                        },
+                                                        "cleanair_devices": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "ble-beacon",
+                                                                            "bt-discovery",
+                                                                            "bt-link",
+                                                                            "canopy",
+                                                                            "cont-tx",
+                                                                            "dect-like",
+                                                                            "fh",
+                                                                            "inv",
+                                                                            "jammer",
+                                                                            "mw-oven",
+                                                                            "nonstd",
+                                                                            "si_fhss",
+                                                                            "superag",
+                                                                            "tdd-tx",
+                                                                            "video",
+                                                                            "wimax-fixed",
+                                                                            "wimax-mobile",
+                                                                            "xbox",
+                                                                            "zigbee"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cleanair Devices",
+                                                            "description": "Cleanair Devices (Array, String)"
+                                                        },
+                                                        "cleanair_alarm_air_quality": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Alarm Air Quality",
+                                                            "description": "Cleanair Alarm Air Quality (Boolean)"
+                                                        },
+                                                        "cleanair_alarm_device": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Alarm Device",
+                                                            "description": "Cleanair Alarm Device (Boolean)"
+                                                        },
+                                                        "cleanair_alarm_devices": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "ble-beacon",
+                                                                            "bt-discovery",
+                                                                            "bt-link",
+                                                                            "canopy",
+                                                                            "cont-tx",
+                                                                            "dect-like",
+                                                                            "fh",
+                                                                            "inv",
+                                                                            "jammer",
+                                                                            "mw-oven",
+                                                                            "nonstd",
+                                                                            "si_fhss",
+                                                                            "superag",
+                                                                            "tdd-tx",
+                                                                            "video",
+                                                                            "wimax-fixed",
+                                                                            "wimax-mobile",
+                                                                            "xbox",
+                                                                            "zigbee"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cleanair Alarm Devices",
+                                                            "description": "Cleanair Alarm Devices (Array, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "band"
+                                                    ]
+                                                },
+                                                "title": "Dot11 Bands",
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -699497,11 +700799,445 @@
                                                 "required": [],
                                                 "title": "Mobility",
                                                 "description": "Mobility (Object)\n\nElements:\n- group_name\n- mac_address\n- group_keepalive_interval\n- group_keepalive_count\n- dscp\n- group_members"
+                                            },
+                                            "dot11_bands": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "band": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "24ghz",
+                                                                        "5ghz",
+                                                                        "6ghz"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Band",
+                                                            "description": "Band (String, String)"
+                                                        },
+                                                        "rate_1m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 1M",
+                                                            "description": "Rate 1M (String, String)"
+                                                        },
+                                                        "rate_2m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 2M",
+                                                            "description": "Rate 2M (String, String)"
+                                                        },
+                                                        "rate_5_5m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 5 5M",
+                                                            "description": "Rate 5 5M (String, String)"
+                                                        },
+                                                        "rate_11m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 11M",
+                                                            "description": "Rate 11M (String, String)"
+                                                        },
+                                                        "rate_6m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 6M",
+                                                            "description": "Rate 6M (String, String)"
+                                                        },
+                                                        "rate_9m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 9M",
+                                                            "description": "Rate 9M (String, String)"
+                                                        },
+                                                        "rate_12m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 12M",
+                                                            "description": "Rate 12M (String, String)"
+                                                        },
+                                                        "rate_18m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 18M",
+                                                            "description": "Rate 18M (String, String)"
+                                                        },
+                                                        "rate_24m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 24M",
+                                                            "description": "Rate 24M (String, String)"
+                                                        },
+                                                        "rate_36m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 36M",
+                                                            "description": "Rate 36M (String, String)"
+                                                        },
+                                                        "rate_48m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 48M",
+                                                            "description": "Rate 48M (String, String)"
+                                                        },
+                                                        "rate_54m": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "mandatory",
+                                                                        "supported",
+                                                                        "disable"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rate 54M",
+                                                            "description": "Rate 54M (String, String)"
+                                                        },
+                                                        "rx_sop_threshold": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "low",
+                                                                        "medium",
+                                                                        "high",
+                                                                        "custom"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "RX Sop Threshold",
+                                                            "description": "RX Sop Threshold (String, String)"
+                                                        },
+                                                        "rx_sop_threshold_custom": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -85,
+                                                                    "maximum": -60
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "RX Sop Threshold Custom",
+                                                            "description": "RX Sop Threshold Custom (Integer, String)"
+                                                        },
+                                                        "edca_parameters": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "wmm-default",
+                                                                        "fastlane",
+                                                                        "optimized-voice",
+                                                                        "optimized-video-voice",
+                                                                        "custom-voice",
+                                                                        "svp-voice",
+                                                                        "iot-low-latency"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Edca Parameters",
+                                                            "description": "Edca Parameters (String, String)"
+                                                        },
+                                                        "edca_parameters_client_load_based": {
+                                                            "type": "boolean",
+                                                            "title": "Edca Parameters Client Load Based",
+                                                            "description": "Edca Parameters Client Load Based (Boolean)"
+                                                        },
+                                                        "cac_voice_acm": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Voice Acm",
+                                                            "description": "Cac Voice Acm (Boolean)"
+                                                        },
+                                                        "cac_voice_max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 5,
+                                                                    "maximum": 85
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cac Voice Max Bandwidth",
+                                                            "description": "Cac Voice Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "cac_voice_sip": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Voice Sip",
+                                                            "description": "Cac Voice Sip (Boolean)"
+                                                        },
+                                                        "tsm": {
+                                                            "type": "boolean",
+                                                            "title": "Tsm",
+                                                            "description": "Tsm (Boolean)"
+                                                        },
+                                                        "dtpc": {
+                                                            "type": "boolean",
+                                                            "title": "Dtpc",
+                                                            "description": "Dtpc (Boolean)"
+                                                        },
+                                                        "cleanair_device": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Device",
+                                                            "description": "Cleanair Device (Boolean)"
+                                                        },
+                                                        "cleanair_devices": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "ble-beacon",
+                                                                            "bt-discovery",
+                                                                            "bt-link",
+                                                                            "canopy",
+                                                                            "cont-tx",
+                                                                            "dect-like",
+                                                                            "fh",
+                                                                            "inv",
+                                                                            "jammer",
+                                                                            "mw-oven",
+                                                                            "nonstd",
+                                                                            "si_fhss",
+                                                                            "superag",
+                                                                            "tdd-tx",
+                                                                            "video",
+                                                                            "wimax-fixed",
+                                                                            "wimax-mobile",
+                                                                            "xbox",
+                                                                            "zigbee"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cleanair Devices",
+                                                            "description": "Cleanair Devices (Array, String)"
+                                                        },
+                                                        "cleanair_alarm_air_quality": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Alarm Air Quality",
+                                                            "description": "Cleanair Alarm Air Quality (Boolean)"
+                                                        },
+                                                        "cleanair_alarm_device": {
+                                                            "type": "boolean",
+                                                            "title": "Cleanair Alarm Device",
+                                                            "description": "Cleanair Alarm Device (Boolean)"
+                                                        },
+                                                        "cleanair_alarm_devices": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "ble-beacon",
+                                                                            "bt-discovery",
+                                                                            "bt-link",
+                                                                            "canopy",
+                                                                            "cont-tx",
+                                                                            "dect-like",
+                                                                            "fh",
+                                                                            "inv",
+                                                                            "jammer",
+                                                                            "mw-oven",
+                                                                            "nonstd",
+                                                                            "si_fhss",
+                                                                            "superag",
+                                                                            "tdd-tx",
+                                                                            "video",
+                                                                            "wimax-fixed",
+                                                                            "wimax-mobile",
+                                                                            "xbox",
+                                                                            "zigbee"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cleanair Alarm Devices",
+                                                            "description": "Cleanair Alarm Devices (Array, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "band"
+                                                    ]
+                                                },
+                                                "title": "Dot11 Bands",
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
