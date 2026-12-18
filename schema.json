@@ -63079,24 +63079,21 @@
                                                             "description": "VRFs (List - Object)\n\nElements:\n- name (required)\n- ipv4_static_routes\n- physical_interfaces\n- etherchannel_interfaces\n- sub_interfaces\n- loopback_interfaces\n- virtual_tunnel_interfaces"
                                                         },
                                                         "bgp_general_settings": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "object",
-                                                                "additionalProperties": false,
-                                                                "properties": {
-                                                                    "as_number": {
-                                                                        "type": "string",
-                                                                        "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
-                                                                        "title": "AS Number",
-                                                                        "description": "AS Number (String)"
-                                                                    }
-                                                                },
-                                                                "required": [
-                                                                    "as_number"
-                                                                ]
+                                                            "type": "object",
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "as_number": {
+                                                                    "type": "string",
+                                                                    "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                                                                    "title": "AS Number",
+                                                                    "description": "AS Number (String)"
+                                                                }
                                                             },
+                                                            "required": [
+                                                                "as_number"
+                                                            ],
                                                             "title": "BGP General Settings",
-                                                            "description": "BGP General Settings (List - Object)\n\nElements:\n- as_number (required)"
+                                                            "description": "BGP General Settings (Object)\n\nElements:\n- as_number (required)"
                                                         }
                                                     },
                                                     "required": [
@@ -64612,11 +64609,144 @@
                                                 },
                                                 "title": "MAC Address Pools",
                                                 "description": "MAC Address Pools (List - Object)\n\nElements:\n- name (required)"
+                                            },
+                                            "time_ranges": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Time Ranges",
+                                                "description": "Time Ranges (List - Object)\n\nElements:\n- name (required)"
+                                            },
+                                            "vlan_tags": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Vlan Tags",
+                                                "description": "Vlan Tags (List - Object)\n\nElements:\n- name (required)"
+                                            },
+                                            "vlan_tag_groups": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Vlan Tag Groups",
+                                                "description": "Vlan Tag Groups (List - Object)\n\nElements:\n- name (required)"
+                                            },
+                                            "certificate_enrollments": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Certificate Enrollments",
+                                                "description": "Certificate Enrollments (List - Object)\n\nElements:\n- name (required)"
+                                            },
+                                            "cipher_suite_lists": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Cipher Suite Lists",
+                                                "description": "Cipher Suite Lists (List - Object)\n\nElements:\n- name (required)"
+                                            },
+                                            "distinguished_names": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Distinguished Names",
+                                                "description": "Distinguished Names (List - Object)\n\nElements:\n- name (required)"
+                                            },
+                                            "sla_monitors": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Sla Monitors",
+                                                "description": "Sla Monitors (List - Object)\n\nElements:\n- name (required)"
                                             }
                                         },
                                         "required": [],
                                         "title": "Objects",
-                                        "description": "Objects (Object)\n\nElements:\n- applications\n- url_categories\n- application_filters\n- application_filter_conditions\n- hosts\n- networks\n- ranges\n- network_groups\n- urls\n- url_groups\n- ports\n- icmpv4s\n- icmpv6s\n- port_groups\n- fqdns\n- fqdn_groups\n- dynamic_objects\n- sgts\n- security_zones\n- standard_access_lists\n- extended_access_lists\n- variable_sets\n- bfd_templates\n- file_types\n- file_categories\n- ipv4_address_pools\n- ipv6_address_pools\n- ise_sgts\n- endpoint_device_types\n- tunnel_zones\n- interface_groups\n- resource_profiles\n- as_paths\n- ipv4_prefix_lists\n- ipv6_prefix_lists\n- standard_community_lists\n- expanded_community_lists\n- extended_community_lists\n- policy_lists\n- route_maps\n- countries\n- continents\n- geolocations\n- service_accesses\n- ikev1_ipsec_proposals\n- ikev1_policies\n- ikev2_ipsec_proposals\n- ikev2_policies\n- trusted_certificate_authorities\n- internal_certificate_authorities\n- internal_certificates\n- external_certificates\n- certificate_maps\n- dns_server_groups\n- sinkholes\n- radius_server_groups\n- single_sign_on_servers\n- secure_client_images\n- secure_client_profiles\n- secure_client_posture_packages\n- secure_client_external_browser_packages\n- secure_client_customizations\n- secure_client_custom_attributes\n- group_policies\n- key_chains\n- mac_address_pools"
+                                        "description": "Objects (Object)\n\nElements:\n- applications\n- url_categories\n- application_filters\n- application_filter_conditions\n- hosts\n- networks\n- ranges\n- network_groups\n- urls\n- url_groups\n- ports\n- icmpv4s\n- icmpv6s\n- port_groups\n- fqdns\n- fqdn_groups\n- dynamic_objects\n- sgts\n- security_zones\n- standard_access_lists\n- extended_access_lists\n- variable_sets\n- bfd_templates\n- file_types\n- file_categories\n- ipv4_address_pools\n- ipv6_address_pools\n- ise_sgts\n- endpoint_device_types\n- tunnel_zones\n- interface_groups\n- resource_profiles\n- as_paths\n- ipv4_prefix_lists\n- ipv6_prefix_lists\n- standard_community_lists\n- expanded_community_lists\n- extended_community_lists\n- policy_lists\n- route_maps\n- countries\n- continents\n- geolocations\n- service_accesses\n- ikev1_ipsec_proposals\n- ikev1_policies\n- ikev2_ipsec_proposals\n- ikev2_policies\n- trusted_certificate_authorities\n- internal_certificate_authorities\n- internal_certificates\n- external_certificates\n- certificate_maps\n- dns_server_groups\n- sinkholes\n- radius_server_groups\n- single_sign_on_servers\n- secure_client_images\n- secure_client_profiles\n- secure_client_posture_packages\n- secure_client_external_browser_packages\n- secure_client_customizations\n- secure_client_custom_attributes\n- group_policies\n- key_chains\n- mac_address_pools\n- time_ranges\n- vlan_tags\n- vlan_tag_groups\n- certificate_enrollments\n- cipher_suite_lists\n- distinguished_names\n- sla_monitors"
                                     },
                                     "policies": {
                                         "type": "object",
@@ -64865,6 +64995,53 @@
                                         "required": [],
                                         "title": "Integrations",
                                         "description": "Integrations (Object)\n\nElements:\n- ad_ldap_realms\n- local_realms"
+                                    },
+                                    "vpns": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "site_to_site": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Site To Site",
+                                                "description": "Site To Site (List - Object)\n\nElements:\n- name (required)"
+                                            },
+                                            "remote_access": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string",
+                                                            "title": "Name",
+                                                            "description": "Name (String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Remote Access",
+                                                "description": "Remote Access (List - Object)\n\nElements:\n- name (required)"
+                                            }
+                                        },
+                                        "required": [],
+                                        "title": "Vpns",
+                                        "description": "Vpns (Object)\n\nElements:\n- site_to_site\n- remote_access"
                                     }
                                 },
                                 "required": [
@@ -64872,7 +65049,7 @@
                                 ]
                             },
                             "title": "Domains",
-                            "description": "Domains (List - Object)\n\nElements:\n- name (required)\n- devices\n- objects\n- policies\n- integrations"
+                            "description": "Domains (List - Object)\n\nElements:\n- name (required)\n- devices\n- objects\n- policies\n- integrations\n- vpns"
                         },
                         "smart_license": {
                             "type": "string",
