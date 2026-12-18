@@ -160104,6 +160104,104 @@
                                     "title": "Enable L3 Vni No Vlan",
                                     "description": "Enable L3 Vni No Vlan (Boolean)\n- Default value: false"
                                 },
+                                "vrf_vtep_loopback": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "ipv4": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "auto_provision": {
+                                                    "type": "boolean",
+                                                    "title": "Auto Provision",
+                                                    "description": "Auto Provision (Boolean)"
+                                                },
+                                                "pool": {
+                                                    "type": "string",
+                                                    "default": "10.5.0.0/22",
+                                                    "title": "Pool",
+                                                    "description": "Pool (String)\n- Default value: 10.5.0.0/22\n- IPv4 or IPv6 address"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "Ipv4",
+                                            "description": "Ipv4 (Object)\n\nElements:\n- auto_provision\n- pool"
+                                        },
+                                        "ipv6": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "auto_provision": {
+                                                    "type": "boolean",
+                                                    "title": "Auto Provision",
+                                                    "description": "Auto Provision (Boolean)"
+                                                },
+                                                "pool": {
+                                                    "type": "string",
+                                                    "default": "fd00::a05:0/112",
+                                                    "title": "Pool",
+                                                    "description": "Pool (String)\n- Default value: fd00::a05:0/112\n- IPv4 or IPv6 address"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "IPv6",
+                                            "description": "IPv6 (Object)\n\nElements:\n- auto_provision\n- pool"
+                                        }
+                                    },
+                                    "required": [],
+                                    "title": "VRF Vtep Loopback",
+                                    "description": "VRF Vtep Loopback (Object)\n\nElements:\n- ipv4\n- ipv6"
+                                },
+                                "vrf_vtep_unique_loopback": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "ipv4": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "auto_provision": {
+                                                    "type": "boolean",
+                                                    "title": "Auto Provision",
+                                                    "description": "Auto Provision (Boolean)"
+                                                },
+                                                "pool": {
+                                                    "type": "string",
+                                                    "default": "10.6.0.0/22",
+                                                    "title": "Pool",
+                                                    "description": "Pool (String)\n- Default value: 10.6.0.0/22\n- IPv4 or IPv6 address"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "Ipv4",
+                                            "description": "Ipv4 (Object)\n\nElements:\n- auto_provision\n- pool"
+                                        },
+                                        "ipv6": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "auto_provision": {
+                                                    "type": "boolean",
+                                                    "title": "Auto Provision",
+                                                    "description": "Auto Provision (Boolean)"
+                                                },
+                                                "pool": {
+                                                    "type": "string",
+                                                    "default": "fd00::a06:0/112",
+                                                    "title": "Pool",
+                                                    "description": "Pool (String)\n- Default value: fd00::a06:0/112\n- IPv4 or IPv6 address"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "IPv6",
+                                            "description": "IPv6 (Object)\n\nElements:\n- auto_provision\n- pool"
+                                        }
+                                    },
+                                    "required": [],
+                                    "title": "VRF Vtep Unique Loopback",
+                                    "description": "VRF Vtep Unique Loopback (Object)\n\nElements:\n- ipv4\n- ipv6"
+                                },
                                 "multisite_site_id": {
                                     "type": "integer",
                                     "minimum": 1,
@@ -160678,7 +160776,7 @@
                                 "spine_bgp_asn"
                             ],
                             "title": "Ebgp",
-                            "description": "Ebgp (Object)\n\nElements:\n- spine_bgp_asn (required)\n- super_spine_bgp_asn\n- bgp_asn_mode\n- leaf_bgp_asn\n- border_bgp_asn\n- leaf_same_bgp_asn\n- bgp_asn_auto_allocation\n- anycast_gateway_mac\n- overlay_mode\n- greenfield_cleanup\n- layer2_vni_range\n- layer3_vni_range\n- layer2_vlan_range\n- layer3_vlan_range\n- enable_l3_vni_no_vlan\n- multisite_site_id\n- vpc\n- ptp\n- snmp_server_host_trap\n- enable_nxapi_http\n- nxapi_http_port\n- enable_nxapi_https\n- nxapi_https_port\n- enable_pvlan\n- auth_proto\n- dns_servers\n- ntp_servers\n- syslog_servers\n- netflow\n- bootstrap\n- aaa_freeform\n- banner_freeform\n- leaf_pre_interface_freeform\n- leaf_post_interface_freeform\n- spine_pre_interface_freeform\n- spine_post_interface_freeform\n- tor_pre_interface_freeform\n- tor_post_interface_freeform\n- intra_fabric_link_freeform"
+                            "description": "Ebgp (Object)\n\nElements:\n- spine_bgp_asn (required)\n- super_spine_bgp_asn\n- bgp_asn_mode\n- leaf_bgp_asn\n- border_bgp_asn\n- leaf_same_bgp_asn\n- bgp_asn_auto_allocation\n- anycast_gateway_mac\n- overlay_mode\n- greenfield_cleanup\n- layer2_vni_range\n- layer3_vni_range\n- layer2_vlan_range\n- layer3_vlan_range\n- enable_l3_vni_no_vlan\n- vrf_vtep_loopback\n- vrf_vtep_unique_loopback\n- multisite_site_id\n- vpc\n- ptp\n- snmp_server_host_trap\n- enable_nxapi_http\n- nxapi_http_port\n- enable_nxapi_https\n- nxapi_https_port\n- enable_pvlan\n- auth_proto\n- dns_servers\n- ntp_servers\n- syslog_servers\n- netflow\n- bootstrap\n- aaa_freeform\n- banner_freeform\n- leaf_pre_interface_freeform\n- leaf_post_interface_freeform\n- spine_pre_interface_freeform\n- spine_post_interface_freeform\n- tor_pre_interface_freeform\n- tor_post_interface_freeform\n- intra_fabric_link_freeform"
                         },
                         "ibgp": {
                             "type": "object",
@@ -160856,6 +160954,104 @@
                                     "default": "false",
                                     "title": "Enable L3 Vni No Vlan",
                                     "description": "Enable L3 Vni No Vlan (Boolean)\n- Default value: false"
+                                },
+                                "vrf_vtep_loopback": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "ipv4": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "auto_provision": {
+                                                    "type": "boolean",
+                                                    "title": "Auto Provision",
+                                                    "description": "Auto Provision (Boolean)"
+                                                },
+                                                "pool": {
+                                                    "type": "string",
+                                                    "default": "10.5.0.0/22",
+                                                    "title": "Pool",
+                                                    "description": "Pool (String)\n- Default value: 10.5.0.0/22\n- IPv4 or IPv6 address"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "Ipv4",
+                                            "description": "Ipv4 (Object)\n\nElements:\n- auto_provision\n- pool"
+                                        },
+                                        "ipv6": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "auto_provision": {
+                                                    "type": "boolean",
+                                                    "title": "Auto Provision",
+                                                    "description": "Auto Provision (Boolean)"
+                                                },
+                                                "pool": {
+                                                    "type": "string",
+                                                    "default": "fd00::a05:0/112",
+                                                    "title": "Pool",
+                                                    "description": "Pool (String)\n- Default value: fd00::a05:0/112\n- IPv4 or IPv6 address"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "IPv6",
+                                            "description": "IPv6 (Object)\n\nElements:\n- auto_provision\n- pool"
+                                        }
+                                    },
+                                    "required": [],
+                                    "title": "VRF Vtep Loopback",
+                                    "description": "VRF Vtep Loopback (Object)\n\nElements:\n- ipv4\n- ipv6"
+                                },
+                                "vrf_vtep_unique_loopback": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "ipv4": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "auto_provision": {
+                                                    "type": "boolean",
+                                                    "title": "Auto Provision",
+                                                    "description": "Auto Provision (Boolean)"
+                                                },
+                                                "pool": {
+                                                    "type": "string",
+                                                    "default": "10.6.0.0/22",
+                                                    "title": "Pool",
+                                                    "description": "Pool (String)\n- Default value: 10.6.0.0/22\n- IPv4 or IPv6 address"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "Ipv4",
+                                            "description": "Ipv4 (Object)\n\nElements:\n- auto_provision\n- pool"
+                                        },
+                                        "ipv6": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "auto_provision": {
+                                                    "type": "boolean",
+                                                    "title": "Auto Provision",
+                                                    "description": "Auto Provision (Boolean)"
+                                                },
+                                                "pool": {
+                                                    "type": "string",
+                                                    "default": "fd00::a06:0/112",
+                                                    "title": "Pool",
+                                                    "description": "Pool (String)\n- Default value: fd00::a06:0/112\n- IPv4 or IPv6 address"
+                                                }
+                                            },
+                                            "required": [],
+                                            "title": "IPv6",
+                                            "description": "IPv6 (Object)\n\nElements:\n- auto_provision\n- pool"
+                                        }
+                                    },
+                                    "required": [],
+                                    "title": "VRF Vtep Unique Loopback",
+                                    "description": "VRF Vtep Unique Loopback (Object)\n\nElements:\n- ipv4\n- ipv6"
                                 },
                                 "multisite_site_id": {
                                     "type": "integer",
@@ -161601,7 +161797,7 @@
                                 "bgp_asn"
                             ],
                             "title": "Ibgp",
-                            "description": "Ibgp (Object)\n\nElements:\n- bgp_asn (required)\n- route_reflectors\n- anycast_gateway_mac\n- overlay_mode\n- greenfield_cleanup\n- layer2_vni_range\n- layer3_vni_range\n- layer2_vlan_range\n- layer3_vlan_range\n- enable_l3_vni_no_vlan\n- multisite_site_id\n- vpc\n- ptp\n- snmp_server_host_trap\n- enable_nxapi_http\n- nxapi_http_port\n- enable_nxapi_https\n- nxapi_https_port\n- enable_pvlan\n- spanning_tree\n- auth_proto\n- dns_servers\n- ntp_servers\n- syslog_servers\n- netflow\n- bootstrap\n- tcam_allocation\n- spine_ibgp_peer_template_freeform\n- leaf_ibgp_peer_template_freeform\n- aaa_freeform\n- banner_freeform\n- leaf_pre_interface_freeform\n- leaf_post_interface_freeform\n- spine_pre_interface_freeform\n- spine_post_interface_freeform\n- tor_pre_interface_freeform\n- tor_post_interface_freeform\n- intra_fabric_link_freeform\n- mpls_handoff\n- heartbeat_interval\n- enable_ngoam"
+                            "description": "Ibgp (Object)\n\nElements:\n- bgp_asn (required)\n- route_reflectors\n- anycast_gateway_mac\n- overlay_mode\n- greenfield_cleanup\n- layer2_vni_range\n- layer3_vni_range\n- layer2_vlan_range\n- layer3_vlan_range\n- enable_l3_vni_no_vlan\n- vrf_vtep_loopback\n- vrf_vtep_unique_loopback\n- multisite_site_id\n- vpc\n- ptp\n- snmp_server_host_trap\n- enable_nxapi_http\n- nxapi_http_port\n- enable_nxapi_https\n- nxapi_https_port\n- enable_pvlan\n- spanning_tree\n- auth_proto\n- dns_servers\n- ntp_servers\n- syslog_servers\n- netflow\n- bootstrap\n- tcam_allocation\n- spine_ibgp_peer_template_freeform\n- leaf_ibgp_peer_template_freeform\n- aaa_freeform\n- banner_freeform\n- leaf_pre_interface_freeform\n- leaf_post_interface_freeform\n- spine_pre_interface_freeform\n- spine_post_interface_freeform\n- tor_pre_interface_freeform\n- tor_post_interface_freeform\n- intra_fabric_link_freeform\n- mpls_handoff\n- heartbeat_interval\n- enable_ngoam"
                         },
                         "external": {
                             "type": "object",
@@ -166022,11 +166218,6 @@
                                                             "type": "string",
                                                             "title": "Queuing Policy",
                                                             "description": "Queuing Policy (String)"
-                                                        },
-                                                        "monitor": {
-                                                            "type": "boolean",
-                                                            "title": "Monitor",
-                                                            "description": "Monitor (Boolean)"
                                                         },
                                                         "freeform_config": {
                                                             "type": "string",
