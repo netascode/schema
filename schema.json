@@ -545539,6 +545539,224 @@
                                             "title": "Site Tags",
                                             "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                         },
+                                        "ap_tags": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "mac": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "MAC",
+                                                        "description": "MAC (String, String, String)"
+                                                    },
+                                                    "policy_tag": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Policy Tag",
+                                                        "description": "Policy Tag (String, String)"
+                                                    },
+                                                    "site_tag": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Site Tag",
+                                                        "description": "Site Tag (String, String)"
+                                                    },
+                                                    "rf_tag": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rf Tag",
+                                                        "description": "Rf Tag (String, String)"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "mac"
+                                                ]
+                                            },
+                                            "title": "Ap Tags",
+                                            "description": "Ap Tags (List - Object)\n\nElements:\n- mac (required)\n- policy_tag\n- site_tag\n- rf_tag"
+                                        },
+                                        "ap_filters": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Name",
+                                                        "description": "Name (String, String)"
+                                                    },
+                                                    "ap_name_regex": {
+                                                        "type": "string",
+                                                        "minLength": 1,
+                                                        "title": "Ap Name Regex",
+                                                        "description": "Ap Name Regex (String)\n- Minimum length: 1"
+                                                    },
+                                                    "tag_policy": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Tag Policy",
+                                                        "description": "Tag Policy (String, String)"
+                                                    },
+                                                    "tag_site": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Tag Site",
+                                                        "description": "Tag Site (String, String)"
+                                                    },
+                                                    "tag_rf": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Tag Rf",
+                                                        "description": "Tag Rf (String, String)"
+                                                    },
+                                                    "priority": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "maximum": 1023
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Priority",
+                                                        "description": "Priority (Integer, String)"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name"
+                                                ]
+                                            },
+                                            "title": "Ap Filters",
+                                            "description": "Ap Filters (List - Object)\n\nElements:\n- name (required)\n- ap_name_regex\n- tag_policy\n- tag_site\n- tag_rf\n- priority"
+                                        },
+                                        "tag_source_priorities": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "priority": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 2,
+                                                                "maximum": 3
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Priority",
+                                                        "description": "Priority (Integer, String)"
+                                                    },
+                                                    "source": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "filter",
+                                                                    "ap"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Source",
+                                                        "description": "Source (String, String)"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "priority",
+                                                    "source"
+                                                ]
+                                            },
+                                            "title": "Tag Source Priorities",
+                                            "description": "Tag Source Priorities (List - Object)\n\nElements:\n- priority (required)\n- source (required)"
+                                        },
                                         "mobility": {
                                             "type": "object",
                                             "additionalProperties": false,
@@ -546156,7 +546374,7 @@
                                     },
                                     "required": [],
                                     "title": "Wireless",
-                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility\n- dot11_bands"
+                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                 },
                                 "zone_pair_security": {
                                     "type": "array",
@@ -596403,6 +596621,224 @@
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
+                                            "ap_tags": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "mac": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "MAC",
+                                                            "description": "MAC (String, String, String)"
+                                                        },
+                                                        "policy_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Policy Tag",
+                                                            "description": "Policy Tag (String, String)"
+                                                        },
+                                                        "site_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Site Tag",
+                                                            "description": "Site Tag (String, String)"
+                                                        },
+                                                        "rf_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rf Tag",
+                                                            "description": "Rf Tag (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "mac"
+                                                    ]
+                                                },
+                                                "title": "Ap Tags",
+                                                "description": "Ap Tags (List - Object)\n\nElements:\n- mac (required)\n- policy_tag\n- site_tag\n- rf_tag"
+                                            },
+                                            "ap_filters": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "ap_name_regex": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "title": "Ap Name Regex",
+                                                            "description": "Ap Name Regex (String)\n- Minimum length: 1"
+                                                        },
+                                                        "tag_policy": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Policy",
+                                                            "description": "Tag Policy (String, String)"
+                                                        },
+                                                        "tag_site": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Site",
+                                                            "description": "Tag Site (String, String)"
+                                                        },
+                                                        "tag_rf": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Rf",
+                                                            "description": "Tag Rf (String, String)"
+                                                        },
+                                                        "priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 1023
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Priority",
+                                                            "description": "Priority (Integer, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Filters",
+                                                "description": "Ap Filters (List - Object)\n\nElements:\n- name (required)\n- ap_name_regex\n- tag_policy\n- tag_site\n- tag_rf\n- priority"
+                                            },
+                                            "tag_source_priorities": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 2,
+                                                                    "maximum": 3
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Priority",
+                                                            "description": "Priority (Integer, String)"
+                                                        },
+                                                        "source": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "filter",
+                                                                        "ap"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Source",
+                                                            "description": "Source (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "priority",
+                                                        "source"
+                                                    ]
+                                                },
+                                                "title": "Tag Source Priorities",
+                                                "description": "Tag Source Priorities (List - Object)\n\nElements:\n- priority (required)\n- source (required)"
+                                            },
                                             "mobility": {
                                                 "type": "object",
                                                 "additionalProperties": false,
@@ -597020,7 +597456,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -647302,6 +647738,224 @@
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
+                                            "ap_tags": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "mac": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "MAC",
+                                                            "description": "MAC (String, String, String)"
+                                                        },
+                                                        "policy_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Policy Tag",
+                                                            "description": "Policy Tag (String, String)"
+                                                        },
+                                                        "site_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Site Tag",
+                                                            "description": "Site Tag (String, String)"
+                                                        },
+                                                        "rf_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rf Tag",
+                                                            "description": "Rf Tag (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "mac"
+                                                    ]
+                                                },
+                                                "title": "Ap Tags",
+                                                "description": "Ap Tags (List - Object)\n\nElements:\n- mac (required)\n- policy_tag\n- site_tag\n- rf_tag"
+                                            },
+                                            "ap_filters": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "ap_name_regex": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "title": "Ap Name Regex",
+                                                            "description": "Ap Name Regex (String)\n- Minimum length: 1"
+                                                        },
+                                                        "tag_policy": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Policy",
+                                                            "description": "Tag Policy (String, String)"
+                                                        },
+                                                        "tag_site": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Site",
+                                                            "description": "Tag Site (String, String)"
+                                                        },
+                                                        "tag_rf": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Rf",
+                                                            "description": "Tag Rf (String, String)"
+                                                        },
+                                                        "priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 1023
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Priority",
+                                                            "description": "Priority (Integer, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Filters",
+                                                "description": "Ap Filters (List - Object)\n\nElements:\n- name (required)\n- ap_name_regex\n- tag_policy\n- tag_site\n- tag_rf\n- priority"
+                                            },
+                                            "tag_source_priorities": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 2,
+                                                                    "maximum": 3
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Priority",
+                                                            "description": "Priority (Integer, String)"
+                                                        },
+                                                        "source": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "filter",
+                                                                        "ap"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Source",
+                                                            "description": "Source (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "priority",
+                                                        "source"
+                                                    ]
+                                                },
+                                                "title": "Tag Source Priorities",
+                                                "description": "Tag Source Priorities (List - Object)\n\nElements:\n- priority (required)\n- source (required)"
+                                            },
                                             "mobility": {
                                                 "type": "object",
                                                 "additionalProperties": false,
@@ -647919,7 +648573,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -700620,6 +701274,224 @@
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
+                                            "ap_tags": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "mac": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "MAC",
+                                                            "description": "MAC (String, String, String)"
+                                                        },
+                                                        "policy_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Policy Tag",
+                                                            "description": "Policy Tag (String, String)"
+                                                        },
+                                                        "site_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Site Tag",
+                                                            "description": "Site Tag (String, String)"
+                                                        },
+                                                        "rf_tag": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rf Tag",
+                                                            "description": "Rf Tag (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "mac"
+                                                    ]
+                                                },
+                                                "title": "Ap Tags",
+                                                "description": "Ap Tags (List - Object)\n\nElements:\n- mac (required)\n- policy_tag\n- site_tag\n- rf_tag"
+                                            },
+                                            "ap_filters": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "ap_name_regex": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "title": "Ap Name Regex",
+                                                            "description": "Ap Name Regex (String)\n- Minimum length: 1"
+                                                        },
+                                                        "tag_policy": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Policy",
+                                                            "description": "Tag Policy (String, String)"
+                                                        },
+                                                        "tag_site": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Site",
+                                                            "description": "Tag Site (String, String)"
+                                                        },
+                                                        "tag_rf": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Rf",
+                                                            "description": "Tag Rf (String, String)"
+                                                        },
+                                                        "priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 1023
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Priority",
+                                                            "description": "Priority (Integer, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Filters",
+                                                "description": "Ap Filters (List - Object)\n\nElements:\n- name (required)\n- ap_name_regex\n- tag_policy\n- tag_site\n- tag_rf\n- priority"
+                                            },
+                                            "tag_source_priorities": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "priority": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 2,
+                                                                    "maximum": 3
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Priority",
+                                                            "description": "Priority (Integer, String)"
+                                                        },
+                                                        "source": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "filter",
+                                                                        "ap"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Source",
+                                                            "description": "Source (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "priority",
+                                                        "source"
+                                                    ]
+                                                },
+                                                "title": "Tag Source Priorities",
+                                                "description": "Tag Source Priorities (List - Object)\n\nElements:\n- priority (required)\n- source (required)"
+                                            },
                                             "mobility": {
                                                 "type": "object",
                                                 "additionalProperties": false,
@@ -701237,7 +702109,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
