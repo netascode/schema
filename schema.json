@@ -543486,6 +543486,11 @@
                                             "title": "Priming Controller",
                                             "description": "Priming Controller (Boolean)"
                                         },
+                                        "ap_tag_persistency": {
+                                            "type": "boolean",
+                                            "title": "Ap Tag Persistency",
+                                            "description": "Ap Tag Persistency (Boolean)"
+                                        },
                                         "feature_usage_enable": {
                                             "type": "boolean",
                                             "title": "Feature Usage Enable",
@@ -546344,6 +546349,112 @@
                                             "title": "Site Tags",
                                             "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                         },
+                                        "ap_locations": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Name",
+                                                        "description": "Name (String, String)"
+                                                    },
+                                                    "description": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Description",
+                                                        "description": "Description (String, String)"
+                                                    },
+                                                    "tag_policy": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Tag Policy",
+                                                        "description": "Tag Policy (String, String)"
+                                                    },
+                                                    "tag_site": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Tag Site",
+                                                        "description": "Tag Site (String, String)"
+                                                    },
+                                                    "tag_rf": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "maxLength": 32
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Tag Rf",
+                                                        "description": "Tag Rf (String, String)"
+                                                    },
+                                                    "aps": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ]
+                                                        },
+                                                        "title": "Aps",
+                                                        "description": "Aps (List - String)"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name"
+                                                ]
+                                            },
+                                            "title": "Ap Locations",
+                                            "description": "Ap Locations (List - Object)\n\nElements:\n- name (required)\n- description\n- tag_policy\n- tag_site\n- tag_rf\n- aps"
+                                        },
                                         "ap_tags": {
                                             "type": "array",
                                             "items": {
@@ -547471,7 +547582,7 @@
                                     },
                                     "required": [],
                                     "title": "Wireless",
-                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
+                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- ap_tag_persistency\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_locations\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                 },
                                 "zone_pair_security": {
                                     "type": "array",
@@ -595297,6 +595408,11 @@
                                                 "title": "Priming Controller",
                                                 "description": "Priming Controller (Boolean)"
                                             },
+                                            "ap_tag_persistency": {
+                                                "type": "boolean",
+                                                "title": "Ap Tag Persistency",
+                                                "description": "Ap Tag Persistency (Boolean)"
+                                            },
                                             "feature_usage_enable": {
                                                 "type": "boolean",
                                                 "title": "Feature Usage Enable",
@@ -598155,6 +598271,112 @@
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
+                                            "ap_locations": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "description": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Description",
+                                                            "description": "Description (String, String)"
+                                                        },
+                                                        "tag_policy": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Policy",
+                                                            "description": "Tag Policy (String, String)"
+                                                        },
+                                                        "tag_site": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Site",
+                                                            "description": "Tag Site (String, String)"
+                                                        },
+                                                        "tag_rf": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Rf",
+                                                            "description": "Tag Rf (String, String)"
+                                                        },
+                                                        "aps": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Aps",
+                                                            "description": "Aps (List - String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Locations",
+                                                "description": "Ap Locations (List - Object)\n\nElements:\n- name (required)\n- description\n- tag_policy\n- tag_site\n- tag_rf\n- aps"
+                                            },
                                             "ap_tags": {
                                                 "type": "array",
                                                 "items": {
@@ -599282,7 +599504,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- ap_tag_persistency\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_locations\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -647143,6 +647365,11 @@
                                                 "title": "Priming Controller",
                                                 "description": "Priming Controller (Boolean)"
                                             },
+                                            "ap_tag_persistency": {
+                                                "type": "boolean",
+                                                "title": "Ap Tag Persistency",
+                                                "description": "Ap Tag Persistency (Boolean)"
+                                            },
                                             "feature_usage_enable": {
                                                 "type": "boolean",
                                                 "title": "Feature Usage Enable",
@@ -650001,6 +650228,112 @@
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
+                                            "ap_locations": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "description": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Description",
+                                                            "description": "Description (String, String)"
+                                                        },
+                                                        "tag_policy": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Policy",
+                                                            "description": "Tag Policy (String, String)"
+                                                        },
+                                                        "tag_site": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Site",
+                                                            "description": "Tag Site (String, String)"
+                                                        },
+                                                        "tag_rf": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Rf",
+                                                            "description": "Tag Rf (String, String)"
+                                                        },
+                                                        "aps": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Aps",
+                                                            "description": "Aps (List - String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Locations",
+                                                "description": "Ap Locations (List - Object)\n\nElements:\n- name (required)\n- description\n- tag_policy\n- tag_site\n- tag_rf\n- aps"
+                                            },
                                             "ap_tags": {
                                                 "type": "array",
                                                 "items": {
@@ -651128,7 +651461,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- ap_tag_persistency\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_locations\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -701408,6 +701741,11 @@
                                                 "title": "Priming Controller",
                                                 "description": "Priming Controller (Boolean)"
                                             },
+                                            "ap_tag_persistency": {
+                                                "type": "boolean",
+                                                "title": "Ap Tag Persistency",
+                                                "description": "Ap Tag Persistency (Boolean)"
+                                            },
                                             "feature_usage_enable": {
                                                 "type": "boolean",
                                                 "title": "Feature Usage Enable",
@@ -704266,6 +704604,112 @@
                                                 "title": "Site Tags",
                                                 "description": "Site Tags (List - Object)\n\nElements:\n- name (required)\n- description\n- ap_join_profile\n- flex_profile\n- local_site\n- load"
                                             },
+                                            "ap_locations": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]{0,30}[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "description": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Description",
+                                                            "description": "Description (String, String)"
+                                                        },
+                                                        "tag_policy": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Policy",
+                                                            "description": "Tag Policy (String, String)"
+                                                        },
+                                                        "tag_site": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Site",
+                                                            "description": "Tag Site (String, String)"
+                                                        },
+                                                        "tag_rf": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 32
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Tag Rf",
+                                                            "description": "Tag Rf (String, String)"
+                                                        },
+                                                        "aps": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}\\.[0-9a-fA-F]{4}$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}$"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Aps",
+                                                            "description": "Aps (List - String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name"
+                                                    ]
+                                                },
+                                                "title": "Ap Locations",
+                                                "description": "Ap Locations (List - Object)\n\nElements:\n- name (required)\n- description\n- tag_policy\n- tag_site\n- tag_rf\n- aps"
+                                            },
                                             "ap_tags": {
                                                 "type": "array",
                                                 "items": {
@@ -705393,7 +705837,7 @@
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- ap_tag_persistency\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_locations\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
