@@ -547104,6 +547104,263 @@
                                                         "title": "Media Stream Video Redirect",
                                                         "description": "Media Stream Video Redirect (Boolean)"
                                                     },
+                                                    "rrm_group_mode": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "auto",
+                                                                    "leader",
+                                                                    "off"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Group Mode",
+                                                        "description": "Rrm Group Mode (String, String)"
+                                                    },
+                                                    "rrm_channel_dca_anchor_time": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "maximum": 23
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Channel Dca Anchor Time",
+                                                        "description": "Rrm Channel Dca Anchor Time (Integer, String)"
+                                                    },
+                                                    "rrm_channel_dca_interval": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "enum": [
+                                                                    0,
+                                                                    1,
+                                                                    2,
+                                                                    3,
+                                                                    4,
+                                                                    6,
+                                                                    8,
+                                                                    12,
+                                                                    24
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Channel Dca Interval",
+                                                        "description": "Rrm Channel Dca Interval (Integer, String)"
+                                                    },
+                                                    "rrm_channel_dca_sensitivity": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "low",
+                                                                    "medium",
+                                                                    "high"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Channel Dca Sensitivity",
+                                                        "description": "Rrm Channel Dca Sensitivity (String, String)"
+                                                    },
+                                                    "dca_channels_allowed": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 1,
+                                                                    "maximum": 233
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ]
+                                                        },
+                                                        "title": "Dca Channels Allowed",
+                                                        "description": "Dca Channels Allowed (List - String)"
+                                                    },
+                                                    "dca_channels_excluded": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 1,
+                                                                    "maximum": 233
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ]
+                                                        },
+                                                        "title": "Dca Channels Excluded",
+                                                        "description": "Dca Channels Excluded (List - String)"
+                                                    },
+                                                    "rrm_channel_dca_chan_width": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    20,
+                                                                    40,
+                                                                    80,
+                                                                    160,
+                                                                    "20",
+                                                                    "40",
+                                                                    "80",
+                                                                    "160",
+                                                                    "80+80",
+                                                                    "best"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Channel Dca Chan Width",
+                                                        "description": "Rrm Channel Dca Chan Width (String, String)"
+                                                    },
+                                                    "rrm_channel_dca_chan_width_max": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "WIDTH_20MHz",
+                                                                    "WIDTH_40Mhz",
+                                                                    "WIDTH_80Mhz",
+                                                                    "WIDTH_MAX"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Channel Dca Chan Width Max",
+                                                        "description": "Rrm Channel Dca Chan Width Max (String, String)"
+                                                    },
+                                                    "rrm_channel": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "load",
+                                                                        "foreign",
+                                                                        "noise"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Channel",
+                                                        "description": "Rrm Channel (Array, String)"
+                                                    },
+                                                    "rrm_channel_cleanair_event": {
+                                                        "type": "boolean",
+                                                        "title": "Rrm Channel Cleanair Event",
+                                                        "description": "Rrm Channel Cleanair Event (Boolean)"
+                                                    },
+                                                    "rrm_channel_zero_wait_dfs": {
+                                                        "type": "boolean",
+                                                        "title": "Rrm Channel Zero Wait Dfs",
+                                                        "description": "Rrm Channel Zero Wait Dfs (Boolean)"
+                                                    },
+                                                    "rrm_txpower": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "auto",
+                                                                    "once"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Txpower",
+                                                        "description": "Rrm Txpower (String, String)"
+                                                    },
+                                                    "rrm_txpower_max": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": -10,
+                                                                "maximum": 30
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Txpower Max",
+                                                        "description": "Rrm Txpower Max (Integer, String)"
+                                                    },
+                                                    "rrm_txpower_min": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": -10,
+                                                                "maximum": 30
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Txpower Min",
+                                                        "description": "Rrm Txpower Min (Integer, String)"
+                                                    },
+                                                    "rrm_tpc_tpcv1_chan_aware": {
+                                                        "type": "boolean",
+                                                        "title": "Rrm Tpc Tpcv1 Chan Aware",
+                                                        "description": "Rrm Tpc Tpcv1 Chan Aware (Boolean)"
+                                                    },
+                                                    "rrm_coverage": {
+                                                        "type": "boolean",
+                                                        "title": "Rrm Coverage",
+                                                        "description": "Rrm Coverage (Boolean)"
+                                                    },
+                                                    "rrm_monitor_measurement": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 60,
+                                                                "maximum": 3600
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Rrm Monitor Measurement",
+                                                        "description": "Rrm Monitor Measurement (Integer, String)"
+                                                    },
                                                     "tsm": {
                                                         "type": "boolean",
                                                         "title": "Tsm",
@@ -547209,7 +547466,7 @@
                                                 ]
                                             },
                                             "title": "Dot11 Bands",
-                                            "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
+                                            "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- rrm_group_mode\n- rrm_channel_dca_anchor_time\n- rrm_channel_dca_interval\n- rrm_channel_dca_sensitivity\n- dca_channels_allowed\n- dca_channels_excluded\n- rrm_channel_dca_chan_width\n- rrm_channel_dca_chan_width_max\n- rrm_channel\n- rrm_channel_cleanair_event\n- rrm_channel_zero_wait_dfs\n- rrm_txpower\n- rrm_txpower_max\n- rrm_txpower_min\n- rrm_tpc_tpcv1_chan_aware\n- rrm_coverage\n- rrm_monitor_measurement\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                         }
                                     },
                                     "required": [],
@@ -598658,6 +598915,263 @@
                                                             "title": "Media Stream Video Redirect",
                                                             "description": "Media Stream Video Redirect (Boolean)"
                                                         },
+                                                        "rrm_group_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "leader",
+                                                                        "off"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Group Mode",
+                                                            "description": "Rrm Group Mode (String, String)"
+                                                        },
+                                                        "rrm_channel_dca_anchor_time": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 23
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Anchor Time",
+                                                            "description": "Rrm Channel Dca Anchor Time (Integer, String)"
+                                                        },
+                                                        "rrm_channel_dca_interval": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "enum": [
+                                                                        0,
+                                                                        1,
+                                                                        2,
+                                                                        3,
+                                                                        4,
+                                                                        6,
+                                                                        8,
+                                                                        12,
+                                                                        24
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Interval",
+                                                            "description": "Rrm Channel Dca Interval (Integer, String)"
+                                                        },
+                                                        "rrm_channel_dca_sensitivity": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "low",
+                                                                        "medium",
+                                                                        "high"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Sensitivity",
+                                                            "description": "Rrm Channel Dca Sensitivity (String, String)"
+                                                        },
+                                                        "dca_channels_allowed": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 233
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Dca Channels Allowed",
+                                                            "description": "Dca Channels Allowed (List - String)"
+                                                        },
+                                                        "dca_channels_excluded": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 233
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Dca Channels Excluded",
+                                                            "description": "Dca Channels Excluded (List - String)"
+                                                        },
+                                                        "rrm_channel_dca_chan_width": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        20,
+                                                                        40,
+                                                                        80,
+                                                                        160,
+                                                                        "20",
+                                                                        "40",
+                                                                        "80",
+                                                                        "160",
+                                                                        "80+80",
+                                                                        "best"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Chan Width",
+                                                            "description": "Rrm Channel Dca Chan Width (String, String)"
+                                                        },
+                                                        "rrm_channel_dca_chan_width_max": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "WIDTH_20MHz",
+                                                                        "WIDTH_40Mhz",
+                                                                        "WIDTH_80Mhz",
+                                                                        "WIDTH_MAX"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Chan Width Max",
+                                                            "description": "Rrm Channel Dca Chan Width Max (String, String)"
+                                                        },
+                                                        "rrm_channel": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "load",
+                                                                            "foreign",
+                                                                            "noise"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel",
+                                                            "description": "Rrm Channel (Array, String)"
+                                                        },
+                                                        "rrm_channel_cleanair_event": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Channel Cleanair Event",
+                                                            "description": "Rrm Channel Cleanair Event (Boolean)"
+                                                        },
+                                                        "rrm_channel_zero_wait_dfs": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Channel Zero Wait Dfs",
+                                                            "description": "Rrm Channel Zero Wait Dfs (Boolean)"
+                                                        },
+                                                        "rrm_txpower": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "once"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower",
+                                                            "description": "Rrm Txpower (String, String)"
+                                                        },
+                                                        "rrm_txpower_max": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -10,
+                                                                    "maximum": 30
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower Max",
+                                                            "description": "Rrm Txpower Max (Integer, String)"
+                                                        },
+                                                        "rrm_txpower_min": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -10,
+                                                                    "maximum": 30
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower Min",
+                                                            "description": "Rrm Txpower Min (Integer, String)"
+                                                        },
+                                                        "rrm_tpc_tpcv1_chan_aware": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Tpc Tpcv1 Chan Aware",
+                                                            "description": "Rrm Tpc Tpcv1 Chan Aware (Boolean)"
+                                                        },
+                                                        "rrm_coverage": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Coverage",
+                                                            "description": "Rrm Coverage (Boolean)"
+                                                        },
+                                                        "rrm_monitor_measurement": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 60,
+                                                                    "maximum": 3600
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Monitor Measurement",
+                                                            "description": "Rrm Monitor Measurement (Integer, String)"
+                                                        },
                                                         "tsm": {
                                                             "type": "boolean",
                                                             "title": "Tsm",
@@ -598763,7 +599277,7 @@
                                                     ]
                                                 },
                                                 "title": "Dot11 Bands",
-                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- rrm_group_mode\n- rrm_channel_dca_anchor_time\n- rrm_channel_dca_interval\n- rrm_channel_dca_sensitivity\n- dca_channels_allowed\n- dca_channels_excluded\n- rrm_channel_dca_chan_width\n- rrm_channel_dca_chan_width_max\n- rrm_channel\n- rrm_channel_cleanair_event\n- rrm_channel_zero_wait_dfs\n- rrm_txpower\n- rrm_txpower_max\n- rrm_txpower_min\n- rrm_tpc_tpcv1_chan_aware\n- rrm_coverage\n- rrm_monitor_measurement\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
@@ -650247,6 +650761,263 @@
                                                             "title": "Media Stream Video Redirect",
                                                             "description": "Media Stream Video Redirect (Boolean)"
                                                         },
+                                                        "rrm_group_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "leader",
+                                                                        "off"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Group Mode",
+                                                            "description": "Rrm Group Mode (String, String)"
+                                                        },
+                                                        "rrm_channel_dca_anchor_time": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 23
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Anchor Time",
+                                                            "description": "Rrm Channel Dca Anchor Time (Integer, String)"
+                                                        },
+                                                        "rrm_channel_dca_interval": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "enum": [
+                                                                        0,
+                                                                        1,
+                                                                        2,
+                                                                        3,
+                                                                        4,
+                                                                        6,
+                                                                        8,
+                                                                        12,
+                                                                        24
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Interval",
+                                                            "description": "Rrm Channel Dca Interval (Integer, String)"
+                                                        },
+                                                        "rrm_channel_dca_sensitivity": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "low",
+                                                                        "medium",
+                                                                        "high"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Sensitivity",
+                                                            "description": "Rrm Channel Dca Sensitivity (String, String)"
+                                                        },
+                                                        "dca_channels_allowed": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 233
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Dca Channels Allowed",
+                                                            "description": "Dca Channels Allowed (List - String)"
+                                                        },
+                                                        "dca_channels_excluded": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 233
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Dca Channels Excluded",
+                                                            "description": "Dca Channels Excluded (List - String)"
+                                                        },
+                                                        "rrm_channel_dca_chan_width": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        20,
+                                                                        40,
+                                                                        80,
+                                                                        160,
+                                                                        "20",
+                                                                        "40",
+                                                                        "80",
+                                                                        "160",
+                                                                        "80+80",
+                                                                        "best"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Chan Width",
+                                                            "description": "Rrm Channel Dca Chan Width (String, String)"
+                                                        },
+                                                        "rrm_channel_dca_chan_width_max": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "WIDTH_20MHz",
+                                                                        "WIDTH_40Mhz",
+                                                                        "WIDTH_80Mhz",
+                                                                        "WIDTH_MAX"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Chan Width Max",
+                                                            "description": "Rrm Channel Dca Chan Width Max (String, String)"
+                                                        },
+                                                        "rrm_channel": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "load",
+                                                                            "foreign",
+                                                                            "noise"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel",
+                                                            "description": "Rrm Channel (Array, String)"
+                                                        },
+                                                        "rrm_channel_cleanair_event": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Channel Cleanair Event",
+                                                            "description": "Rrm Channel Cleanair Event (Boolean)"
+                                                        },
+                                                        "rrm_channel_zero_wait_dfs": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Channel Zero Wait Dfs",
+                                                            "description": "Rrm Channel Zero Wait Dfs (Boolean)"
+                                                        },
+                                                        "rrm_txpower": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "once"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower",
+                                                            "description": "Rrm Txpower (String, String)"
+                                                        },
+                                                        "rrm_txpower_max": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -10,
+                                                                    "maximum": 30
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower Max",
+                                                            "description": "Rrm Txpower Max (Integer, String)"
+                                                        },
+                                                        "rrm_txpower_min": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -10,
+                                                                    "maximum": 30
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower Min",
+                                                            "description": "Rrm Txpower Min (Integer, String)"
+                                                        },
+                                                        "rrm_tpc_tpcv1_chan_aware": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Tpc Tpcv1 Chan Aware",
+                                                            "description": "Rrm Tpc Tpcv1 Chan Aware (Boolean)"
+                                                        },
+                                                        "rrm_coverage": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Coverage",
+                                                            "description": "Rrm Coverage (Boolean)"
+                                                        },
+                                                        "rrm_monitor_measurement": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 60,
+                                                                    "maximum": 3600
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Monitor Measurement",
+                                                            "description": "Rrm Monitor Measurement (Integer, String)"
+                                                        },
                                                         "tsm": {
                                                             "type": "boolean",
                                                             "title": "Tsm",
@@ -650352,7 +651123,7 @@
                                                     ]
                                                 },
                                                 "title": "Dot11 Bands",
-                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- rrm_group_mode\n- rrm_channel_dca_anchor_time\n- rrm_channel_dca_interval\n- rrm_channel_dca_sensitivity\n- dca_channels_allowed\n- dca_channels_excluded\n- rrm_channel_dca_chan_width\n- rrm_channel_dca_chan_width_max\n- rrm_channel\n- rrm_channel_cleanair_event\n- rrm_channel_zero_wait_dfs\n- rrm_txpower\n- rrm_txpower_max\n- rrm_txpower_min\n- rrm_tpc_tpcv1_chan_aware\n- rrm_coverage\n- rrm_monitor_measurement\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
@@ -704255,6 +705026,263 @@
                                                             "title": "Media Stream Video Redirect",
                                                             "description": "Media Stream Video Redirect (Boolean)"
                                                         },
+                                                        "rrm_group_mode": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "leader",
+                                                                        "off"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Group Mode",
+                                                            "description": "Rrm Group Mode (String, String)"
+                                                        },
+                                                        "rrm_channel_dca_anchor_time": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "maximum": 23
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Anchor Time",
+                                                            "description": "Rrm Channel Dca Anchor Time (Integer, String)"
+                                                        },
+                                                        "rrm_channel_dca_interval": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "enum": [
+                                                                        0,
+                                                                        1,
+                                                                        2,
+                                                                        3,
+                                                                        4,
+                                                                        6,
+                                                                        8,
+                                                                        12,
+                                                                        24
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Interval",
+                                                            "description": "Rrm Channel Dca Interval (Integer, String)"
+                                                        },
+                                                        "rrm_channel_dca_sensitivity": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "low",
+                                                                        "medium",
+                                                                        "high"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Sensitivity",
+                                                            "description": "Rrm Channel Dca Sensitivity (String, String)"
+                                                        },
+                                                        "dca_channels_allowed": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 233
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Dca Channels Allowed",
+                                                            "description": "Dca Channels Allowed (List - String)"
+                                                        },
+                                                        "dca_channels_excluded": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 233
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "title": "Dca Channels Excluded",
+                                                            "description": "Dca Channels Excluded (List - String)"
+                                                        },
+                                                        "rrm_channel_dca_chan_width": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        20,
+                                                                        40,
+                                                                        80,
+                                                                        160,
+                                                                        "20",
+                                                                        "40",
+                                                                        "80",
+                                                                        "160",
+                                                                        "80+80",
+                                                                        "best"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Chan Width",
+                                                            "description": "Rrm Channel Dca Chan Width (String, String)"
+                                                        },
+                                                        "rrm_channel_dca_chan_width_max": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "WIDTH_20MHz",
+                                                                        "WIDTH_40Mhz",
+                                                                        "WIDTH_80Mhz",
+                                                                        "WIDTH_MAX"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel Dca Chan Width Max",
+                                                            "description": "Rrm Channel Dca Chan Width Max (String, String)"
+                                                        },
+                                                        "rrm_channel": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "load",
+                                                                            "foreign",
+                                                                            "noise"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Channel",
+                                                            "description": "Rrm Channel (Array, String)"
+                                                        },
+                                                        "rrm_channel_cleanair_event": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Channel Cleanair Event",
+                                                            "description": "Rrm Channel Cleanair Event (Boolean)"
+                                                        },
+                                                        "rrm_channel_zero_wait_dfs": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Channel Zero Wait Dfs",
+                                                            "description": "Rrm Channel Zero Wait Dfs (Boolean)"
+                                                        },
+                                                        "rrm_txpower": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "auto",
+                                                                        "once"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower",
+                                                            "description": "Rrm Txpower (String, String)"
+                                                        },
+                                                        "rrm_txpower_max": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -10,
+                                                                    "maximum": 30
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower Max",
+                                                            "description": "Rrm Txpower Max (Integer, String)"
+                                                        },
+                                                        "rrm_txpower_min": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -10,
+                                                                    "maximum": 30
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Txpower Min",
+                                                            "description": "Rrm Txpower Min (Integer, String)"
+                                                        },
+                                                        "rrm_tpc_tpcv1_chan_aware": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Tpc Tpcv1 Chan Aware",
+                                                            "description": "Rrm Tpc Tpcv1 Chan Aware (Boolean)"
+                                                        },
+                                                        "rrm_coverage": {
+                                                            "type": "boolean",
+                                                            "title": "Rrm Coverage",
+                                                            "description": "Rrm Coverage (Boolean)"
+                                                        },
+                                                        "rrm_monitor_measurement": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 60,
+                                                                    "maximum": 3600
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Rrm Monitor Measurement",
+                                                            "description": "Rrm Monitor Measurement (Integer, String)"
+                                                        },
                                                         "tsm": {
                                                             "type": "boolean",
                                                             "title": "Tsm",
@@ -704360,7 +705388,7 @@
                                                     ]
                                                 },
                                                 "title": "Dot11 Bands",
-                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- rrm_group_mode\n- rrm_channel_dca_anchor_time\n- rrm_channel_dca_interval\n- rrm_channel_dca_sensitivity\n- dca_channels_allowed\n- dca_channels_excluded\n- rrm_channel_dca_chan_width\n- rrm_channel_dca_chan_width_max\n- rrm_channel\n- rrm_channel_cleanair_event\n- rrm_channel_zero_wait_dfs\n- rrm_txpower\n- rrm_txpower_max\n- rrm_txpower_min\n- rrm_tpc_tpcv1_chan_aware\n- rrm_coverage\n- rrm_monitor_measurement\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
