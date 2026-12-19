@@ -543550,6 +543550,127 @@
                                             "title": "Network Assurance Icap Server Port",
                                             "description": "Network Assurance Icap Server Port (Integer, String)"
                                         },
+                                        "multicast": {
+                                            "type": "boolean",
+                                            "title": "Multicast",
+                                            "description": "Multicast (Boolean)"
+                                        },
+                                        "multicast_group": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "string"
+                                                },
+                                                {
+                                                    "type": "string",
+                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                }
+                                            ],
+                                            "title": "Multicast Group",
+                                            "description": "Multicast Group (String, String)"
+                                        },
+                                        "multicast_non_ip": {
+                                            "type": "boolean",
+                                            "title": "Multicast Non IP",
+                                            "description": "Multicast Non IP (Boolean)"
+                                        },
+                                        "broadcast": {
+                                            "type": "boolean",
+                                            "title": "Broadcast",
+                                            "description": "Broadcast (Boolean)"
+                                        },
+                                        "media_stream_multicast_direct": {
+                                            "type": "boolean",
+                                            "title": "Media Stream Multicast Direct",
+                                            "description": "Media Stream Multicast Direct (Boolean)"
+                                        },
+                                        "media_stream_groups": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^[!-~]([ -~]*[!-~])?$"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Name",
+                                                        "description": "Name (String, String)"
+                                                    },
+                                                    "start_ip": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Start IP",
+                                                        "description": "Start IP (String, String)"
+                                                    },
+                                                    "end_ip": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "End IP",
+                                                        "description": "End IP (String, String)"
+                                                    },
+                                                    "max_bandwidth": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 1,
+                                                                "maximum": 35000
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Max Bandwidth",
+                                                        "description": "Max Bandwidth (Integer, String)"
+                                                    },
+                                                    "violation": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "drop",
+                                                                    "fallback"
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Violation",
+                                                        "description": "Violation (String, String)"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "start_ip",
+                                                    "end_ip"
+                                                ]
+                                            },
+                                            "title": "Media Stream Groups",
+                                            "description": "Media Stream Groups (List - Object)\n\nElements:\n- name (required)\n- start_ip (required)\n- end_ip (required)\n- max_bandwidth\n- violation"
+                                        },
                                         "ap_packet_capture_profiles": {
                                             "type": "array",
                                             "items": {
@@ -546948,6 +547069,41 @@
                                                         "title": "Cac Voice Sip",
                                                         "description": "Cac Voice Sip (Boolean)"
                                                     },
+                                                    "cac_media_stream_acm": {
+                                                        "type": "boolean",
+                                                        "title": "Cac Media Stream Acm",
+                                                        "description": "Cac Media Stream Acm (Boolean)"
+                                                    },
+                                                    "cac_media_stream_max_bandwidth": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "integer",
+                                                                "minimum": 5,
+                                                                "maximum": 85
+                                                            },
+                                                            {
+                                                                "type": "string",
+                                                                "pattern": "^.*[\\$\\%]\\{.*$"
+                                                            }
+                                                        ],
+                                                        "title": "Cac Media Stream Max Bandwidth",
+                                                        "description": "Cac Media Stream Max Bandwidth (Integer, String)"
+                                                    },
+                                                    "media_stream_multicast_direct": {
+                                                        "type": "boolean",
+                                                        "title": "Media Stream Multicast Direct",
+                                                        "description": "Media Stream Multicast Direct (Boolean)"
+                                                    },
+                                                    "media_stream_multicast_direct_admission_besteffort": {
+                                                        "type": "boolean",
+                                                        "title": "Media Stream Multicast Direct Admission Besteffort",
+                                                        "description": "Media Stream Multicast Direct Admission Besteffort (Boolean)"
+                                                    },
+                                                    "media_stream_video_redirect": {
+                                                        "type": "boolean",
+                                                        "title": "Media Stream Video Redirect",
+                                                        "description": "Media Stream Video Redirect (Boolean)"
+                                                    },
                                                     "tsm": {
                                                         "type": "boolean",
                                                         "title": "Tsm",
@@ -547053,12 +547209,12 @@
                                                 ]
                                             },
                                             "title": "Dot11 Bands",
-                                            "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
+                                            "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                         }
                                     },
                                     "required": [],
                                     "title": "Wireless",
-                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
+                                    "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                 },
                                 "zone_pair_security": {
                                     "type": "array",
@@ -594948,6 +595104,127 @@
                                                 "title": "Network Assurance Icap Server Port",
                                                 "description": "Network Assurance Icap Server Port (Integer, String)"
                                             },
+                                            "multicast": {
+                                                "type": "boolean",
+                                                "title": "Multicast",
+                                                "description": "Multicast (Boolean)"
+                                            },
+                                            "multicast_group": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "Multicast Group",
+                                                "description": "Multicast Group (String, String)"
+                                            },
+                                            "multicast_non_ip": {
+                                                "type": "boolean",
+                                                "title": "Multicast Non IP",
+                                                "description": "Multicast Non IP (Boolean)"
+                                            },
+                                            "broadcast": {
+                                                "type": "boolean",
+                                                "title": "Broadcast",
+                                                "description": "Broadcast (Boolean)"
+                                            },
+                                            "media_stream_multicast_direct": {
+                                                "type": "boolean",
+                                                "title": "Media Stream Multicast Direct",
+                                                "description": "Media Stream Multicast Direct (Boolean)"
+                                            },
+                                            "media_stream_groups": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]*[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "start_ip": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Start IP",
+                                                            "description": "Start IP (String, String)"
+                                                        },
+                                                        "end_ip": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "End IP",
+                                                            "description": "End IP (String, String)"
+                                                        },
+                                                        "max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 1,
+                                                                    "maximum": 35000
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Max Bandwidth",
+                                                            "description": "Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "violation": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "drop",
+                                                                        "fallback"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Violation",
+                                                            "description": "Violation (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "start_ip",
+                                                        "end_ip"
+                                                    ]
+                                                },
+                                                "title": "Media Stream Groups",
+                                                "description": "Media Stream Groups (List - Object)\n\nElements:\n- name (required)\n- start_ip (required)\n- end_ip (required)\n- max_bandwidth\n- violation"
+                                            },
                                             "ap_packet_capture_profiles": {
                                                 "type": "array",
                                                 "items": {
@@ -598346,6 +598623,41 @@
                                                             "title": "Cac Voice Sip",
                                                             "description": "Cac Voice Sip (Boolean)"
                                                         },
+                                                        "cac_media_stream_acm": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Media Stream Acm",
+                                                            "description": "Cac Media Stream Acm (Boolean)"
+                                                        },
+                                                        "cac_media_stream_max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 5,
+                                                                    "maximum": 85
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cac Media Stream Max Bandwidth",
+                                                            "description": "Cac Media Stream Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "media_stream_multicast_direct": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct",
+                                                            "description": "Media Stream Multicast Direct (Boolean)"
+                                                        },
+                                                        "media_stream_multicast_direct_admission_besteffort": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct Admission Besteffort",
+                                                            "description": "Media Stream Multicast Direct Admission Besteffort (Boolean)"
+                                                        },
+                                                        "media_stream_video_redirect": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Video Redirect",
+                                                            "description": "Media Stream Video Redirect (Boolean)"
+                                                        },
                                                         "tsm": {
                                                             "type": "boolean",
                                                             "title": "Tsm",
@@ -598451,12 +598763,12 @@
                                                     ]
                                                 },
                                                 "title": "Dot11 Bands",
-                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -646381,6 +646693,127 @@
                                                 "title": "Network Assurance Icap Server Port",
                                                 "description": "Network Assurance Icap Server Port (Integer, String)"
                                             },
+                                            "multicast": {
+                                                "type": "boolean",
+                                                "title": "Multicast",
+                                                "description": "Multicast (Boolean)"
+                                            },
+                                            "multicast_group": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "Multicast Group",
+                                                "description": "Multicast Group (String, String)"
+                                            },
+                                            "multicast_non_ip": {
+                                                "type": "boolean",
+                                                "title": "Multicast Non IP",
+                                                "description": "Multicast Non IP (Boolean)"
+                                            },
+                                            "broadcast": {
+                                                "type": "boolean",
+                                                "title": "Broadcast",
+                                                "description": "Broadcast (Boolean)"
+                                            },
+                                            "media_stream_multicast_direct": {
+                                                "type": "boolean",
+                                                "title": "Media Stream Multicast Direct",
+                                                "description": "Media Stream Multicast Direct (Boolean)"
+                                            },
+                                            "media_stream_groups": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]*[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "start_ip": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Start IP",
+                                                            "description": "Start IP (String, String)"
+                                                        },
+                                                        "end_ip": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "End IP",
+                                                            "description": "End IP (String, String)"
+                                                        },
+                                                        "max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 1,
+                                                                    "maximum": 35000
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Max Bandwidth",
+                                                            "description": "Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "violation": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "drop",
+                                                                        "fallback"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Violation",
+                                                            "description": "Violation (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "start_ip",
+                                                        "end_ip"
+                                                    ]
+                                                },
+                                                "title": "Media Stream Groups",
+                                                "description": "Media Stream Groups (List - Object)\n\nElements:\n- name (required)\n- start_ip (required)\n- end_ip (required)\n- max_bandwidth\n- violation"
+                                            },
                                             "ap_packet_capture_profiles": {
                                                 "type": "array",
                                                 "items": {
@@ -649779,6 +650212,41 @@
                                                             "title": "Cac Voice Sip",
                                                             "description": "Cac Voice Sip (Boolean)"
                                                         },
+                                                        "cac_media_stream_acm": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Media Stream Acm",
+                                                            "description": "Cac Media Stream Acm (Boolean)"
+                                                        },
+                                                        "cac_media_stream_max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 5,
+                                                                    "maximum": 85
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cac Media Stream Max Bandwidth",
+                                                            "description": "Cac Media Stream Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "media_stream_multicast_direct": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct",
+                                                            "description": "Media Stream Multicast Direct (Boolean)"
+                                                        },
+                                                        "media_stream_multicast_direct_admission_besteffort": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct Admission Besteffort",
+                                                            "description": "Media Stream Multicast Direct Admission Besteffort (Boolean)"
+                                                        },
+                                                        "media_stream_video_redirect": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Video Redirect",
+                                                            "description": "Media Stream Video Redirect (Boolean)"
+                                                        },
                                                         "tsm": {
                                                             "type": "boolean",
                                                             "title": "Tsm",
@@ -649884,12 +650352,12 @@
                                                     ]
                                                 },
                                                 "title": "Dot11 Bands",
-                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
@@ -700233,6 +700701,127 @@
                                                 "title": "Network Assurance Icap Server Port",
                                                 "description": "Network Assurance Icap Server Port (Integer, String)"
                                             },
+                                            "multicast": {
+                                                "type": "boolean",
+                                                "title": "Multicast",
+                                                "description": "Multicast (Boolean)"
+                                            },
+                                            "multicast_group": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "type": "string",
+                                                        "pattern": "^.*[\\$\\%]\\{.*$"
+                                                    }
+                                                ],
+                                                "title": "Multicast Group",
+                                                "description": "Multicast Group (String, String)"
+                                            },
+                                            "multicast_non_ip": {
+                                                "type": "boolean",
+                                                "title": "Multicast Non IP",
+                                                "description": "Multicast Non IP (Boolean)"
+                                            },
+                                            "broadcast": {
+                                                "type": "boolean",
+                                                "title": "Broadcast",
+                                                "description": "Broadcast (Boolean)"
+                                            },
+                                            "media_stream_multicast_direct": {
+                                                "type": "boolean",
+                                                "title": "Media Stream Multicast Direct",
+                                                "description": "Media Stream Multicast Direct (Boolean)"
+                                            },
+                                            "media_stream_groups": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "name": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^[!-~]([ -~]*[!-~])?$"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Name",
+                                                            "description": "Name (String, String)"
+                                                        },
+                                                        "start_ip": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Start IP",
+                                                            "description": "Start IP (String, String)"
+                                                        },
+                                                        "end_ip": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "End IP",
+                                                            "description": "End IP (String, String)"
+                                                        },
+                                                        "max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 1,
+                                                                    "maximum": 35000
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Max Bandwidth",
+                                                            "description": "Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "violation": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "drop",
+                                                                        "fallback"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Violation",
+                                                            "description": "Violation (String, String)"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "start_ip",
+                                                        "end_ip"
+                                                    ]
+                                                },
+                                                "title": "Media Stream Groups",
+                                                "description": "Media Stream Groups (List - Object)\n\nElements:\n- name (required)\n- start_ip (required)\n- end_ip (required)\n- max_bandwidth\n- violation"
+                                            },
                                             "ap_packet_capture_profiles": {
                                                 "type": "array",
                                                 "items": {
@@ -703631,6 +704220,41 @@
                                                             "title": "Cac Voice Sip",
                                                             "description": "Cac Voice Sip (Boolean)"
                                                         },
+                                                        "cac_media_stream_acm": {
+                                                            "type": "boolean",
+                                                            "title": "Cac Media Stream Acm",
+                                                            "description": "Cac Media Stream Acm (Boolean)"
+                                                        },
+                                                        "cac_media_stream_max_bandwidth": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": 5,
+                                                                    "maximum": 85
+                                                                },
+                                                                {
+                                                                    "type": "string",
+                                                                    "pattern": "^.*[\\$\\%]\\{.*$"
+                                                                }
+                                                            ],
+                                                            "title": "Cac Media Stream Max Bandwidth",
+                                                            "description": "Cac Media Stream Max Bandwidth (Integer, String)"
+                                                        },
+                                                        "media_stream_multicast_direct": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct",
+                                                            "description": "Media Stream Multicast Direct (Boolean)"
+                                                        },
+                                                        "media_stream_multicast_direct_admission_besteffort": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Multicast Direct Admission Besteffort",
+                                                            "description": "Media Stream Multicast Direct Admission Besteffort (Boolean)"
+                                                        },
+                                                        "media_stream_video_redirect": {
+                                                            "type": "boolean",
+                                                            "title": "Media Stream Video Redirect",
+                                                            "description": "Media Stream Video Redirect (Boolean)"
+                                                        },
                                                         "tsm": {
                                                             "type": "boolean",
                                                             "title": "Tsm",
@@ -703736,12 +704360,12 @@
                                                     ]
                                                 },
                                                 "title": "Dot11 Bands",
-                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
+                                                "description": "Dot11 Bands (List - Object)\n\nElements:\n- band (required)\n- rate_1m\n- rate_2m\n- rate_5_5m\n- rate_11m\n- rate_6m\n- rate_9m\n- rate_12m\n- rate_18m\n- rate_24m\n- rate_36m\n- rate_48m\n- rate_54m\n- rx_sop_threshold\n- rx_sop_threshold_custom\n- edca_parameters\n- edca_parameters_client_load_based\n- cac_voice_acm\n- cac_voice_max_bandwidth\n- cac_voice_sip\n- cac_media_stream_acm\n- cac_media_stream_max_bandwidth\n- media_stream_multicast_direct\n- media_stream_multicast_direct_admission_besteffort\n- media_stream_video_redirect\n- tsm\n- dtpc\n- cleanair_device\n- cleanair_devices\n- cleanair_alarm_air_quality\n- cleanair_alarm_device\n- cleanair_alarm_devices"
                                             }
                                         },
                                         "required": [],
                                         "title": "Wireless",
-                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
+                                        "description": "Wireless (Object)\n\nElements:\n- management_interface_type\n- management_interface_id\n- country\n- rf_network\n- probe_limit\n- probe_limit_interval\n- load_balance_ap_method\n- client_onboarding_event\n- mgmt_via_wireless\n- ipv6_client\n- exclusionlist\n- security_dot1x_eapol_key_timeout\n- security_dot1x_eapol_key_retries\n- security_dot1x_group_key_interval\n- security_dot1x_max_login_ignore_identity_response\n- wps_mfp\n- wps_mfp_ap_impersonation\n- wps_rogue_network_assurance_enable\n- ap_upgrade_staggered\n- ap_upgrade_staggered_client_deauth\n- ap_upgrade_staggered_client_steering\n- ap_fra_interval\n- priming_controller\n- feature_usage_enable\n- nmsp_enable\n- nmsp_notification_interval_rssi_rfid\n- location_expiry_tags\n- network_assurance_enable\n- network_assurance_url\n- network_assurance_icap_server_port\n- multicast\n- multicast_group\n- multicast_non_ip\n- broadcast\n- media_stream_multicast_direct\n- media_stream_groups\n- ap_packet_capture_profiles\n- ap_join_profiles\n- multi_bssid_profiles\n- rf_profiles\n- wlan_profiles\n- policy_profiles\n- policy_tags\n- rf_tags\n- flex_profiles\n- mesh_profiles\n- site_tags\n- ap_tags\n- ap_filters\n- tag_source_priorities\n- mobility\n- dot11_bands"
                                     },
                                     "zone_pair_security": {
                                         "type": "array",
