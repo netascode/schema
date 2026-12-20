@@ -37316,7 +37316,7 @@
                                 "properties": {
                                     "name": {
                                         "type": "string",
-                                        "pattern": "^[\\w\\d_\\-\\.]+$",
+                                        "pattern": "^[A-Za-z0-9_\\-]{1,150}$",
                                         "title": "Name",
                                         "description": "Name (String)"
                                     },
@@ -37338,7 +37338,7 @@
                                             "properties": {
                                                 "name": {
                                                     "type": "string",
-                                                    "pattern": "^[\\w\\d_\\-\\. ]+$",
+                                                    "pattern": "^[A-Za-z0-9_\\-]{1,150}$",
                                                     "title": "Name",
                                                     "description": "Name (String)"
                                                 },
@@ -37355,7 +37355,7 @@
                                                         "properties": {
                                                             "name": {
                                                                 "type": "string",
-                                                                "pattern": "^[\\w\\d_\\-\\. ]+$",
+                                                                "pattern": "^[A-Za-z0-9_\\-]{1,150}$",
                                                                 "title": "Name",
                                                                 "description": "Name (String)"
                                                             },
@@ -37372,7 +37372,7 @@
                                                                     "properties": {
                                                                         "name": {
                                                                             "type": "string",
-                                                                            "pattern": "^[\\w\\d_\\-\\. ]+$",
+                                                                            "pattern": "^[A-Za-z0-9_\\-]{1,150}$",
                                                                             "title": "Name",
                                                                             "description": "Name (String)"
                                                                         },
@@ -37389,7 +37389,7 @@
                                                                                 "properties": {
                                                                                     "name": {
                                                                                         "type": "string",
-                                                                                        "pattern": "^[\\w\\d_\\-\\. ]+$",
+                                                                                        "pattern": "^[A-Za-z0-9_\\-]{1,150}$",
                                                                                         "title": "Name",
                                                                                         "description": "Name (String)"
                                                                                     },
@@ -37406,7 +37406,7 @@
                                                                                             "properties": {
                                                                                                 "name": {
                                                                                                     "type": "string",
-                                                                                                    "pattern": "^[\\w\\d_\\-\\. ]+$",
+                                                                                                    "pattern": "^[A-Za-z0-9_\\-]{1,150}$",
                                                                                                     "title": "Name",
                                                                                                     "description": "Name (String)"
                                                                                                 },
@@ -39902,6 +39902,24 @@
                                                         "title": "Use PACs Stateless Session Resume",
                                                         "description": "Use PACs Stateless Session Resume (Boolean)\n- Default value: false"
                                                     },
+                                                    "use_pacs_authorization_pac_ttl": {
+                                                        "type": "integer",
+                                                        "minimum": 1,
+                                                        "title": "Use PACs Authorization PAC TTL",
+                                                        "description": "Use PACs Authorization PAC TTL (Integer)\n- Minimum value: 1"
+                                                    },
+                                                    "use_pacs_authorization_pac_ttl_units": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "SECONDS",
+                                                            "MINUTES",
+                                                            "HOURS",
+                                                            "DAYS",
+                                                            "WEEKS"
+                                                        ],
+                                                        "title": "Use PACs Authorization PAC TTL Units",
+                                                        "description": "Use PACs Authorization PAC TTL Units (String)\n- Allowed values: SECONDS, MINUTES, HOURS, DAYS, WEEKS"
+                                                    },
                                                     "enable_eap_chaining": {
                                                         "type": "boolean",
                                                         "default": "false",
@@ -39911,7 +39929,7 @@
                                                 },
                                                 "required": [],
                                                 "title": "EAP Fast",
-                                                "description": "EAP Fast (Object)\n\nElements:\n- eap_ms_chap_v2\n- eap_ms_chap_v2_pwd_change\n- eap_ms_chap_v2_pwd_change_retries\n- eap_gtc\n- eap_gtc_pwd_change\n- eap_gtc_pwd_change_retries\n- eap_tls\n- eap_tls_auth_of_expired_certs\n- use_pacs\n- use_pacs_tunnel_pac_ttl\n- use_pacs_tunnel_pac_ttl_units\n- use_pacs_use_proactive_pac_update_precentage\n- use_pacs_allow_anonym_provisioning\n- use_pacs_allow_authen_provisioning\n- use_pacs_accept_client_cert\n- use_pacs_server_returns\n- use_pacs_allow_machine_authentication\n- use_pacs_machine_pac_ttl\n- use_pacs_machine_pac_ttl_units\n- use_pacs_stateless_session_resume\n- enable_eap_chaining"
+                                                "description": "EAP Fast (Object)\n\nElements:\n- eap_ms_chap_v2\n- eap_ms_chap_v2_pwd_change\n- eap_ms_chap_v2_pwd_change_retries\n- eap_gtc\n- eap_gtc_pwd_change\n- eap_gtc_pwd_change_retries\n- eap_tls\n- eap_tls_auth_of_expired_certs\n- use_pacs\n- use_pacs_tunnel_pac_ttl\n- use_pacs_tunnel_pac_ttl_units\n- use_pacs_use_proactive_pac_update_precentage\n- use_pacs_allow_anonym_provisioning\n- use_pacs_allow_authen_provisioning\n- use_pacs_accept_client_cert\n- use_pacs_server_returns\n- use_pacs_allow_machine_authentication\n- use_pacs_machine_pac_ttl\n- use_pacs_machine_pac_ttl_units\n- use_pacs_stateless_session_resume\n- use_pacs_authorization_pac_ttl\n- use_pacs_authorization_pac_ttl_units\n- enable_eap_chaining"
                                             },
                                             "peap": {
                                                 "type": "object",
